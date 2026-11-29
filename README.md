@@ -8,10 +8,9 @@
 | `cod-ship.com/tr/` | `tr/index.html` | Türkçe | **üretilir**: `node scripts/site-dil-sayfa.mjs` (ya da eski `site-tr-sayfa.mjs`) |
 | `cod-ship.com/es/` | `es/index.html` | İspanyolca (İspanya + Kolombiya, nötr, "tú") | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
 
-Görseller `gorsel/` (İngilizce takım) ve `gorsel/tr/` (Türkçe takım) altında. **İspanyolca takım yok:**
-`es/` sayfası (ve kökte ES düğmesi) şimdilik İngilizce ekran görüntülerini ve İngilizce `og-kapak.jpg`'yi
-kullanır. İspanyolca ekran görüntüleri ayrı iş; hazır olunca `gorsel/es/` açılır, üreticideki
-`DILLER.es.gorselKlasor`/`ogImage` ve sayfadaki `dilUygula` görsel satırı ona çevrilir.
+Görseller `gorsel/` (İngilizce takım), `gorsel/tr/` (Türkçe takım) ve `gorsel/es/` (İspanyolca takım,
+29.11.2026) altında. `es/` sayfası ve kökte ES düğmesi `gorsel/es/`'i, `og:image` `gorsel/es/og-kapak.jpg`'yi kullanır.
+Üretim: `python3 scripts/tanitim-gorsel.py --site [--dil=es]` (s-*.webp ve og-kapak.jpg da bununla; aşağıdaki tablo).
 Tasarımın rakip incelemesi: `docs/site-rakip-inceleme.md` (24.11.2026).
 
 ## Dil (24.11.2026'dan beri ana dil İngilizce)
@@ -55,12 +54,12 @@ HTML'i okuduğu için Türkçe sayfanın da metni HTML'de olmalı; bu yüzden `t
 - Yorum metinleri (`<p lang="tr">`) `data-t` taşımaz: her dilde olduğu gibi (Türkçe) kalır.
 
 **Görseller de dile göre değişir.** `<img data-gorsel="s-blok.webp" data-alt="alt.blok">`:
-dil değişince `src` `gorsel/` ↔ `gorsel/tr/` arasında, `alt` sözlükten değişir. Görsel
-eklersen **iki klasörde de** aynı dosya adı bulunmalı.
+dil değişince `src` `gorsel/` ↔ `gorsel/tr/` ↔ `gorsel/es/` arasında, `alt` sözlükten değişir. Görsel
+eklersen **üç klasörde de** aynı dosya adı bulunmalı.
 
 | Dosya (`s-*.webp`) | Kaynak (`docs/app-store-gorseller/yeni-2026-11-22/kaynak/`) |
 |---|---|
-| s-blok | blok-{tr,en}-secili.png (620 genişlik) |
+| s-blok | blok-{tr,en,es}-secili.png (620 genişlik) |
 | s-upsell, s-hediye | upsell-pencere-*, hediye-* |
 | s-tesekkur | tesekkur-teklif-* |
 | s-ucret, s-ucret-onizleme | ucret-*, ucret-onizleme-* |
@@ -68,7 +67,7 @@ eklersen **iki klasörde de** aynı dosya adı bulunmalı.
 | s-analitik | analitik-* (üstten 1400 px kırpıldı) |
 | s-abtest, s-pano | abtest-*, pano-* |
 | s-whatsapp | whatsapp-* |
-| og-kapak.jpg | ../{tr,en}-0-kapak.png |
+| og-kapak.jpg | ../{tr,en,es}-0-kapak.png |
 
 Dönüştürme: `cwebp -q 82 -m 6 -resize GENISLIK 0`. Panel ekranlarındaki rakamlar örnek veridir
 (App Store görsel takımıyla aynı); sayfa metninde kullanım rakamı yok.

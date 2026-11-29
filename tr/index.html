@@ -876,7 +876,7 @@
 
 <!-- ─────────────────── sekmeli özellik vitrini ────────────────
      Her sekmede GERÇEK ekran: docs/app-store-gorseller/yeni-2026-11-22/kaynak
-     → gorsel/tr/s-*.webp (TR) ve gorsel/s-*.webp (EN). Panel ekranlarında
+     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES) ve gorsel/s-*.webp (EN). Panel ekranlarında
      örnek veri var (App Store görsellerindeki takımın aynısı). -->
 <section id="ozellikler">
   <div class="kap">
@@ -1850,10 +1850,10 @@ function dilUygula(d, kaydet){
   });
   document.documentElement.lang = d;
   document.title = SAYFA_BASLIK[d];
-  /* Ekran görüntüleri de dile uyar: Türkçe takım gorsel/tr/, İngilizce gorsel/.
-     İspanyolca takım henüz yok: İspanyolcada İngilizce takım (README). */
+  /* Ekran görüntüleri de dile uyar: İngilizce takım gorsel/, Türkçe gorsel/tr/,
+     İspanyolca gorsel/es/ (29.11.2026). */
   document.querySelectorAll("[data-gorsel]").forEach(img => {
-    img.src = KOK + (d === "tr" ? "gorsel/tr/" : "gorsel/") + img.dataset.gorsel;
+    img.src = KOK + (d === "en" ? "gorsel/" : "gorsel/" + d + "/") + img.dataset.gorsel;
     const a = s[img.dataset.alt];
     if (a != null) img.alt = a;
   });
