@@ -212,7 +212,7 @@
     filter:blur(40px);animation:don 14s linear infinite}
   @keyframes don{to{transform:rotate(360deg)}}
   .telefon{
-    position:relative;width:min(304px,84vw);aspect-ratio:304/560;
+    position:relative;width:304px;aspect-ratio:304/560;
     background:#0f1f1b;border-radius:46px;padding:11px;
     box-shadow:var(--golge-buyuk),0 0 0 1.5px #2c443d inset;
     animation:sal 8s ease-in-out infinite;
@@ -2096,7 +2096,7 @@ const IT = {
   "demo.c4":"Checkout di Shopify",
   "demo.c5":"Commissione + conferma WhatsApp",
   "demo.h":"Scegli il tuo pacchetto",
-  "demo.sub":"Il pagamento alla consegna è disponibile al checkout.",
+  "demo.sub":"Contrassegno disponibile al checkout.",
   "demo.k1":"1 pezzo",
   "demo.r1":"10% di sconto",
   "demo.k2":"2 pezzi",
@@ -2104,13 +2104,13 @@ const IT = {
   "demo.r2":"18% di sconto",
   "demo.k3":"3 pezzi",
   "demo.kazan2":"Risparmi",
-  "demo.ek":"Aggiungi un kit di manutenzione al tuo ordine",
+  "demo.ek":"Aggiungi un kit di manutenzione",
   "demo.ekAlt":"Prezzo speciale solo per questo ordine",
   "demo.ara":"Subtotale",
   "demo.kargo":"La spedizione è calcolata al checkout.",
   "demo.btn":"Procedi al checkout",
   "demo.trust":"Inserisci i dati di consegna al checkout.",
-  "demo.upH":"Aggiungi anche questo, scontato del 20%",
+  "demo.upH":"Aggiungi anche questo con 20% di sconto",
   "demo.upP":"Prezzo speciale solo per questo ordine. Un tocco lo aggiunge al carrello e ti porta al checkout.",
   "demo.upT":"L'offerta scade tra",
   "demo.upU":"Set di cucchiai in bambù",
@@ -2943,6 +2943,22 @@ if (azHareket) {
   } else { demoGorunur = true; demoDevam(); }
   document.addEventListener("visibilitychange", () => document.hidden ? demoDur() : demoDevam());
 }
+
+/* Telefon dar ekranda içeriğiyle birlikte orantılı küçülür (30.11.2026).
+   Telefon her zaman 304×560 düzende çizilir; yalnız görünüşü küçülür.
+   Önceden genişlik 84vw'ye iniyor, yazılar küçülmediği için 320 px
+   ekranda alt satırlar kesiliyordu. */
+(() => {
+  const tel = document.querySelector(".telefon");
+  if (!tel) return;
+  const olc = () => {
+    const alan = Math.min(window.innerWidth * 0.84, tel.parentElement.clientWidth);
+    const z = Math.min(1, alan / 304);
+    tel.style.zoom = z < 0.999 ? z.toFixed(3) : "";
+  };
+  olc();
+  window.addEventListener("resize", olc);
+})();
 </script>
 </body>
 </html>
