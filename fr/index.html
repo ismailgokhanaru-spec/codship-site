@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="tr" href="https://cod-ship.com/tr/">
 <link rel="alternate" hreflang="es" href="https://cod-ship.com/es/">
 <link rel="alternate" hreflang="fr" href="https://cod-ship.com/fr/">
+<link rel="alternate" hreflang="it" href="https://cod-ship.com/it/">
 <link rel="alternate" hreflang="x-default" href="https://cod-ship.com/">
 <link rel="icon" href="../gorsel/simge-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../gorsel/simge-192.png">
@@ -22,6 +23,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1F8A70">
 <style>
@@ -148,6 +150,9 @@
   .btn.ikincil:hover{border-color:var(--yesil);box-shadow:none}
   .btn.kucuk{padding:9px 18px;font-size:14px}
   @media(max-width:520px){.bar .btn.kucuk{display:none}}
+  /* Beş dil düğmesi (TR/EN/ES/FR/IT) dar telefonda sığsın (30.11.2026). */
+  @media(max-width:420px){.bar{gap:12px}.dil button{padding:7px 8px}}
+  @media(max-width:360px){.bar{gap:8px}.logo{font-size:17px;gap:7px}.logo svg{width:28px;height:28px}.dil button{padding:7px 6px}}
 
   /* ── hero ──────────────────────────────────────────── */
   .hero{padding:64px 0 40px;position:relative;overflow-x:clip}
@@ -246,7 +251,7 @@
   .d-kart-ad{flex:1;display:flex;flex-direction:column}
   .d-kart-ad b{font-size:11.5px}
   .d-kazan{font-size:9.5px;font-weight:700;color:#1a2b27;display:flex;gap:3px}
-  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz{order:-1}
+  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz{order:-1}
   .d-fiyat{text-align:right;display:flex;flex-direction:column;font-weight:700;font-size:11.5px}
   .d-fiyat s{font-weight:400;color:#8a9692;font-size:9.5px}
   .d-rozet{position:absolute;top:-8px;right:9px;background:#1a2b27;color:#fff;font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px}
@@ -685,11 +690,12 @@
       <a href="#yorumlar" data-t="nav.reviews">Avis</a>
       <a href="#sss" data-t="nav.faq">FAQ</a>
     </nav>
-    <div class="dil" role="group" aria-label="Dil / Language / Idioma / Langue">
+    <div class="dil" role="group" aria-label="Dil / Language / Idioma / Langue / Lingua">
       <button type="button" data-dil="tr" aria-pressed="false">TR</button>
       <button type="button" data-dil="en" aria-pressed="false">EN</button>
       <button type="button" data-dil="es" aria-pressed="false">ES</button>
       <button type="button" data-dil="fr" aria-pressed="true">FR</button>
+      <button type="button" data-dil="it" aria-pressed="false">IT</button>
     </div>
     <a class="btn kucuk magaza" href="https://apps.shopify.com/codship-cod-form-upsells?locale=fr" data-t="nav.cta">Installer gratuitement</a>
   </div>
@@ -879,7 +885,7 @@
 
 <!-- ─────────────────── sekmeli özellik vitrini ────────────────
      Her sekmede GERÇEK ekran: docs/app-store-gorseller/yeni-2026-11-22/kaynak
-     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR) ve gorsel/s-*.webp (EN). Panel ekranlarında
+     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT) ve gorsel/s-*.webp (EN). Panel ekranlarında
      örnek veri var (App Store görsellerindeki takımın aynısı). -->
 <section id="ozellikler">
   <div class="kap">
@@ -2052,42 +2058,303 @@ const FR = {
   "serit":["Offres par quantité","Upsell et downsell","Offre sur la page de remerciement","Frais de paiement à la livraison","Masquer le paiement à la livraison par des règles","Confirmation WhatsApp","Test A/B","Rapport de taux de livraison","Événements serveur Meta et TikTok","22 langues"]
 };
 
+/* İtalyanca (30.11.2026; İtalya, satıcıya "tu" — Shopify'ın İtalyanca arayüzü ve
+   panel app/lib/i18n/it.ts de öyle). Anahtarlar TR/ES/FR ile aynı; eksik anahtarda
+   üretici durur. it/index.html `node scripts/site-dil-sayfa.mjs` ile üretilir.
+   Terim: app/lib/i18n/it.ts (pagamento alla consegna, kısa yerde contrassegno;
+   checkout; pagina di ringraziamento; pacchetto; piano; commissione contrassegno;
+   pannello). Free/Growth/Pro çevrilmez; upsell/downsell/order bump İngilizce.
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/it.json ve
+   extensions/cod-thankyou/locales/it.json metinleri. Yüzde boşluksuz (10%),
+   tutar 69,99 € (useGrouping yok). */
+const IT = {
+  "demo.zaman":"L'offerta termina tra",
+  "demo.hediye":"Aggiungi ancora 60,01 € e ricevi una borsa di tela in omaggio",
+  "fact.n4":"25%",
+  "nav.feat":"Funzionalità",
+  "nav.how":"Come funziona",
+  "nav.price":"Prezzi",
+  "nav.reviews":"Recensioni",
+  "nav.faq":"FAQ",
+  "nav.cta":"Installa gratis",
+  "hero.badge":"Disponibile sullo Shopify App Store",
+  "hero.rating":"<b>5,0</b> · 4 recensioni",
+  "hero.h1":"<span class=\"vurgu\">Ordini più grandi</span> da ogni cliente che paga alla consegna.",
+  "hero.sub":"Sconti per quantità, upsell e omaggi nella tua pagina prodotto. Commissione per il pagamento alla consegna, regole per nasconderlo e conferma dell'ordine su WhatsApp dopo la vendita. Ogni ordine passa sempre dal checkout nativo di Shopify.",
+  "hero.cta1":"Installa gratis su Shopify",
+  "hero.cta2":"Scopri le funzionalità",
+  "hero.g1":"Gratis fino a 60 ordini al mese",
+  "hero.g2":"Nessun costo di attivazione",
+  "hero.g3":"I dati dei clienti restano nel checkout di Shopify",
+  "demo.c1":"Offerta per quantità",
+  "demo.c2":"Order bump",
+  "demo.c3":"Finestra di upsell",
+  "demo.c4":"Checkout di Shopify",
+  "demo.c5":"Commissione + conferma WhatsApp",
+  "demo.h":"Scegli il tuo pacchetto",
+  "demo.sub":"Il pagamento alla consegna è disponibile al checkout.",
+  "demo.k1":"1 pezzo",
+  "demo.r1":"10% di sconto",
+  "demo.k2":"2 pezzi",
+  "demo.kazan":"Risparmi",
+  "demo.r2":"18% di sconto",
+  "demo.k3":"3 pezzi",
+  "demo.kazan2":"Risparmi",
+  "demo.ek":"Aggiungi un kit di manutenzione al tuo ordine",
+  "demo.ekAlt":"Prezzo speciale solo per questo ordine",
+  "demo.ara":"Subtotale",
+  "demo.kargo":"La spedizione è calcolata al checkout.",
+  "demo.btn":"Procedi al checkout",
+  "demo.trust":"Inserisci i dati di consegna al checkout.",
+  "demo.upH":"Aggiungi anche questo, scontato del 20%",
+  "demo.upP":"Prezzo speciale solo per questo ordine. Un tocco lo aggiunge al carrello e ti porta al checkout.",
+  "demo.upT":"L'offerta scade tra",
+  "demo.upU":"Set di cucchiai in bambù",
+  "demo.upR":"20% di sconto",
+  "demo.upY":"Sì, aggiungi",
+  "demo.upN":"No grazie, vai al checkout",
+  "demo.co":"Checkout di Shopify",
+  "demo.coIletisim":"Contatto",
+  "demo.coTeslimat":"Consegna",
+  "demo.coNot":"Il cliente inserisce qui i suoi dati, nel modulo di Shopify.",
+  "demo.coOdeme":"Pagamento",
+  "demo.coKart":"Carta di credito",
+  "demo.coKapida":"Pagamento alla consegna",
+  "demo.coKapidaNot":"Paghi alla consegna. Al tuo ordine viene aggiunta una commissione per il pagamento alla consegna.",
+  "demo.coToplam":"Totale",
+  "demo.coBtn":"Completa l'ordine",
+  "demo.tyNo":"Ordine #1042",
+  "demo.ty":"Grazie!",
+  "demo.tyUcret":"Commissione per pagamento alla consegna",
+  "demo.tyToplam":"Totale da pagare alla consegna",
+  "demo.tyBaslik":"Pagamento alla consegna",
+  "demo.tyMetin":"Pagherai questo ordine alla consegna. È stata aggiunta una commissione per il pagamento alla consegna: tieni pronto il totale per il corriere.",
+  "demo.waT":"Conferma il tuo ordine su WhatsApp",
+  "demo.waP":"Confermalo con un tocco così possiamo preparare il tuo ordine rapidamente.",
+  "demo.waB":"Conferma su WhatsApp",
+  "demo.a1":"Pagina prodotto",
+  "demo.a2":"Upsell",
+  "demo.a3":"Checkout",
+  "demo.a4":"Pagina di ringraziamento",
+  "fact.f1":"lingue per il blocco della pagina prodotto",
+  "fact.f2":"lingue per il pannello di amministrazione",
+  "fact.f3":"ordini al mese con il piano Free",
+  "fact.f4":"di sconto con la fatturazione annuale",
+  "how.eyebrow":"Come funziona",
+  "how.title":"Operativo in tre passaggi. Il tuo flusso degli ordini non cambia.",
+  "how.sub":"Codship non sostituisce il tuo checkout. Vende l'offerta nella pagina prodotto e passa l'ordine a Shopify.",
+  "how.s1t":"Installa l'app dallo Shopify App Store",
+  "how.s1p":"Installazione con un clic. Gratis fino a 60 ordini al mese; i piani a pagamento vengono aggiunti alla tua fattura Shopify.",
+  "how.s2t":"Configura le tue offerte",
+  "how.s2p":"Crea le fasce di quantità, il prodotto aggiuntivo e la finestra di upsell nel pannello di amministrazione; aggiungi il blocco alla pagina prodotto dall'editor del tema. Senza codice.",
+  "how.s3t":"L'ordine si completa in Shopify",
+  "how.s3p":"Il cliente sceglie il pagamento alla consegna nel checkout di Shopify ed effettua l'ordine. Segui gli ordini consegnati e il denaro incassato nel pannello di amministrazione.",
+  "feat.eyebrow":"Funzionalità",
+  "feat.title":"Tutto ciò che serve a un negozio con pagamento alla consegna, in un'unica app",
+  "feat.sub":"Il cliente sceglie l'offerta nella pagina prodotto e conclude nel checkout di Shopify. Vedi quali campagne portano ordini che vengono davvero consegnati.",
+  "tab.t1":"Offerte per quantità",
+  "tab.t2":"Upsell e downsell",
+  "tab.t3":"Pagina di ringraziamento",
+  "tab.t4":"Commissione contrassegno",
+  "tab.t5":"Nascondi con regole",
+  "tab.t6":"Analisi e test A/B",
+  "tab.t7":"Conferma WhatsApp",
+  "tab.p1h":"Schede pacchetto che rendono evidente il risparmio",
+  "tab.p1p":"Il cliente sceglie 1, 2 o 3 pezzi e ogni scheda mostra lo sconto e quanto risparmia. Un solo pulsante aggiunge il pacchetto al carrello e apre il checkout di Shopify.",
+  "tab.p1b1":"Sconti a fasce di quantità, badge di sconto e riga del risparmio",
+  "tab.p1b2":"Casella del prodotto aggiuntivo non selezionata (order bump) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"Omaggi nei pacchetti, conto alla rovescia e colori personalizzati <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"Proponi un prodotto in più sulla strada verso il checkout",
+  "tab.p2p":"Quando il cliente tocca il pulsante del checkout, una finestra gli propone un prodotto scontato. Se rifiuta, compare una seconda offerta più economica (downsell). Il prodotto accettato va al checkout nello stesso carrello.",
+  "tab.p2b1":"Conto alla rovescia e selettore di varianti",
+  "tab.p2b2":"Downsell dopo un rifiuto",
+  "tab.p2b3":"Omaggio in base al totale del carrello, con barra di avanzamento",
+  "tab.p3h":"Una seconda occasione dopo l'ordine, nella pagina di ringraziamento",
+  "tab.p3p":"Dopo che l'ordine è stato effettuato, nella pagina di ringraziamento compare un'offerta speciale. Con un tocco il prodotto viene aggiunto allo stesso ordine e pagato alla consegna insieme a esso.",
+  "tab.p3b1":"Aggiunto allo stesso ordine, senza spedizione separata",
+  "tab.p3b2":"Conto alla rovescia per l'offerta",
+  "tab.p3b3":"La commissione per il pagamento alla consegna e il totale da pagare sono spiegati nella stessa pagina",
+  "tab.url3":"Pagina di ringraziamento",
+  "tab.p4h":"Una commissione sugli ordini in contrassegno non pagati",
+  "tab.p4p":"Imposta una commissione fissa o percentuale. Viene aggiunta solo agli ordini non pagati effettuati con pagamento alla consegna, mai agli ordini pagati online. Il cliente vede nella pagina di ringraziamento quanto deve pagare al corriere.",
+  "tab.p4b1":"Gratis sopra un totale dell'ordine che scegli tu",
+  "tab.p4b2":"La commissione compare nella pagina di ringraziamento e nella descrizione del metodo di pagamento",
+  "tab.p4b3":"Se vuoi, collega il pagamento alla consegna a un'opzione di spedizione a pagamento in Shopify",
+  "tab.p5h":"Nascondi il pagamento alla consegna dove non lo vuoi",
+  "tab.p5p":"Il pagamento alla consegna viene nascosto nel checkout di Shopify in base alle collezioni nel carrello, al totale dell'ordine, al paese, alle carte regalo o alla tariffa di spedizione scelta. Gli ordini a rischio vengono bloccati prima di essere effettuati.",
+  "tab.p5b1":"Totale dell'ordine minimo e massimo",
+  "tab.p5b2":"Prodotto, collezione, paese, sconto e altro ancora",
+  "tab.p5b3":"Le regole vengono eseguite nel checkout, sull'infrastruttura di Shopify",
+  "tab.p6h":"Vedi il denaro davvero incassato, non solo gli ordini",
+  "tab.p6p":"Le piattaforme pubblicitarie contano gli ordini; la consegna ti dice se il denaro è entrato. Codship mostra gli ordini consegnati, in transito, in attesa e rifiutati, i ricavi dalle offerte e la campagna da cui arriva ogni ordine.",
+  "tab.p6b1":"Tasso di consegna e denaro incassato per campagna",
+  "tab.p6b2":"Test A/B di due versioni del blocco; il vincitore viene dichiarato con il 95% di confidenza",
+  "tab.p6b3":"Tag automatici sugli ordini in contrassegno",
+  "tab.p7h":"Fai confermare gli ordini su WhatsApp",
+  "tab.p7p":"I clienti che pagano alla consegna vedono un pulsante nella pagina di ringraziamento. Apre un messaggio pronto da inviare al numero WhatsApp del tuo negozio, con il numero d'ordine, i prodotti e l'importo da pagare alla consegna. Il cliente che lo invia ha confermato l'ordine.",
+  "tab.p7b1":"Gli ordini falsi si riconoscono facilmente",
+  "tab.p7b2":"Imposti tu il messaggio e il testo del pulsante",
+  "tab.p7b3":"Incluso nel piano Free",
+  "tab.url7":"Pagina di ringraziamento",
+  "dash.eyebrow":"Pannello",
+  "dash.title":"Scopri quali offerte portano davvero denaro",
+  "dash.sub":"Denaro incassato, ricavi dalle offerte, commissioni contrassegno aggiunte e tasso di consegna. Il pannello di amministrazione è disponibile in 21 lingue, tra cui l'italiano.",
+  "dash.k1t":"I dati dei clienti restano in Shopify",
+  "dash.k1p":"Il blocco non chiede mai nome, telefono o indirizzo. Il cliente li inserisce nel checkout di Shopify; l'ordine compare come un normale ordine Shopify.",
+  "dash.k2t":"Eventi lato server di Meta e TikTok",
+  "dash.k2p":"Gli eventi di conversione vengono inviati anche dal server, non solo dal browser, così la tua piattaforma pubblicitaria non perde nessun ordine. <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"Assistenza via chat dal vivo",
+  "dash.k3p":"Chat di assistenza dal vivo nel pannello di amministrazione con tutti i piani, più assistenza prioritaria con Pro.",
+  "int.eyebrow":"Funziona con",
+  "int.title":"Costruito sugli elementi nativi di Shopify",
+  "int.sub":"Il tema, il checkout e la pagina di ringraziamento appartengono a Shopify; Codship si collega a essi invece di sostituirli.",
+  "int.e1t":"Editor del tema",
+  "int.e1p":"Il blocco si aggiunge alla pagina prodotto come blocco app e adotta l'aspetto del tuo tema.",
+  "int.e2t":"Checkout di Shopify",
+  "int.e2p":"I dati dei clienti e il pagamento restano in Shopify. Le regole del pagamento alla consegna vengono eseguite nel checkout, sull'infrastruttura di Shopify.",
+  "int.e3t":"Pagina di ringraziamento",
+  "int.e3p":"La spiegazione della commissione, l'offerta da aggiungere all'ordine e il pulsante WhatsApp si trovano nella pagina di ringraziamento di Shopify.",
+  "int.e4t":"API Conversioni di Meta",
+  "int.e4p":"L'evento di acquisto viene inviato a Meta dal server. <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"L'evento di acquisto viene inviato a TikTok dal server. <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"Il cliente conferma l'ordine al numero WhatsApp del tuo negozio con un messaggio pronto da inviare.",
+  "int.lang":"Il blocco si apre nella lingua del tuo negozio (22 lingue, incluso l'arabo da destra a sinistra); il pannello di amministrazione è disponibile in 21 lingue.",
+  "rev.eyebrow":"Recensioni",
+  "rev.title":"Cosa dicono i negozi",
+  "rev.score":"<b>5,0</b> · 4 recensioni sullo Shopify App Store",
+  "rev.five1":"5 su 5",
+  "rev.r1":"Turchia · 16 novembre 2026",
+  "rev.five2":"5 su 5",
+  "rev.r2":"Regno Unito · 14 novembre 2026",
+  "rev.five3":"5 su 5",
+  "rev.r3":"Turchia · 16 novembre 2026",
+  "rev.note":"Le recensioni sono mostrate esattamente come sono state scritte sullo Shopify App Store (in turco).",
+  "rev.link":"Tutte le recensioni sull'App Store",
+  "price.eyebrow":"Prezzi",
+  "price.title":"Inizia gratis. Cambia piano quando cresci.",
+  "price.sub":"Fatturato da Shopify in USD e aggiunto alla tua normale fattura Shopify. Nessun costo di attivazione.",
+  "price.monthly":"Mensile",
+  "price.yearly":"Annuale",
+  "price.save":"25% di sconto",
+  "price.p0name":"Free",
+  "price.p0q":"60 ordini al mese",
+  "price.p0f1":"Offerte per quantità e schede pacchetto",
+  "price.p0f2":"Upsell, downsell e offerta nella pagina di ringraziamento",
+  "price.p0f3":"Omaggio in base al totale del carrello",
+  "price.p0f4":"Commissione contrassegno e regole di limitazione",
+  "price.p0f5":"Pulsante di conferma dell'ordine su WhatsApp",
+  "price.p0f6":"Tag automatici degli ordini, stato del pagamento",
+  "price.p0f7":"Test A/B e assistenza via chat dal vivo",
+  "price.cta0":"Installa gratis",
+  "price.badge":"Per i negozi in crescita",
+  "price.mo":"/mese",
+  "price.yr":"/anno",
+  "price.eq1":"Pari a $7.50 al mese",
+  "price.p1q":"420 ordini al mese",
+  "price.p1f1":"Tutto il piano Free",
+  "price.p1f2":"Prodotto aggiuntivo (order bump)",
+  "price.p1f3":"Omaggi nei pacchetti e colori personalizzati",
+  "price.p1f4":"Eventi lato server di Meta e TikTok",
+  "price.cta1":"Installa e scegli Growth",
+  "price.mo2":"/mese",
+  "price.yr2":"/anno",
+  "price.eq2":"Pari a $21.00 al mese",
+  "price.p2q":"Ordini illimitati",
+  "price.p2f1":"Tutto il piano Growth",
+  "price.p2f2":"Nessun costo per ordini extra",
+  "price.p2f3":"Assistenza prioritaria",
+  "price.cta2":"Installa e scegli Pro",
+  "price.note":"<b>Oltre il limite mensile:</b> con Growth mensile, ogni ordine oltre i 420 costa $0.05, con un tetto di $50. Pro non ha limiti di ordini né costi per ordini extra. I piani Free e annuali non addebitano mai ordini extra; una volta esaurita la quota, il blocco resta nascosto fino alla fine del mese e i clienti continuano ad acquistare con il carrello e il checkout normali.",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"Domande frequenti",
+  "faq.q1":"L'app raccoglie i dati dei miei clienti?",
+  "faq.a1":"No. Il blocco non chiede mai nome, telefono, email o indirizzo. Il cliente li inserisce nel checkout di Shopify, nel modulo di Shopify. L'app conserva solo il numero d'ordine, l'importo, l'offerta scelta e l'esito della consegna per i report.",
+  "faq.q2":"Gli ordini restano normali in Shopify?",
+  "faq.a2":"Sì. Il cliente effettua l'ordine nel checkout di Shopify scegliendo il pagamento alla consegna; Codship non crea ordini. Compaiono nell'elenco degli ordini, nei report e nel flusso di evasione come qualsiasi altro ordine.",
+  "faq.q3":"La commissione per il pagamento alla consegna compare nel totale del checkout?",
+  "faq.a3":"Shopify non permette alle app di modificare il totale del checkout. Codship aggiunge la commissione all'ordine in contrassegno come riga separata, pochi secondi dopo che è stato effettuato; il cliente vede la commissione nella descrizione del metodo di pagamento e nella pagina di ringraziamento. Se preferisci, puoi collegare il pagamento alla consegna a un'opzione di spedizione a pagamento che crei in Shopify; la commissione compare allora nel checkout come spedizione.",
+  "faq.q4":"Dove si sceglie il pagamento alla consegna?",
+  "faq.a4":"Nel checkout di Shopify. Attivi il metodo di pagamento manuale “Contrassegno (COD)” nelle impostazioni Pagamenti del tuo negozio e il cliente lo sceglie nel checkout. Codship non elabora pagamenti.",
+  "faq.q5":"Devo saper programmare per configurarlo?",
+  "faq.a5":"No. Installa l'app dall'App Store, configura le offerte nel pannello di amministrazione e aggiungi il blocco alla pagina prodotto dall'editor del tema. Il pannello ti guida passo dopo passo.",
+  "faq.q6":"Cosa succede se raggiungo il limite del mio piano?",
+  "faq.a6":"Con Growth mensile, gli ordini continuano ad arrivare a $0.05 ciascuno, con un tetto di $50. Pro non ha limiti di ordini. Con Free e Growth annuale, il blocco resta nascosto fino alla fine del mese e i clienti continuano con il carrello e il checkout normali. In ogni caso, nessuna vendita va persa.",
+  "faq.q7":"C'è una prova gratuita?",
+  "faq.a7":"I piani a pagamento non hanno un periodo di prova; in compenso, il piano Free non ha limiti di tempo e include tutte le funzionalità principali fino a 60 ordini al mese. Passa a Growth o Pro dal pannello di amministrazione quando sei pronto.",
+  "faq.q8":"Quali lingue sono supportate?",
+  "faq.a8":"Il pannello di amministrazione è disponibile in 21 lingue e il blocco che vedono i tuoi clienti in 22, tra cui l'italiano e l'arabo da destra a sinistra.",
+  "faq.q9":"Come si annulla l'abbonamento?",
+  "faq.a9":"Disinstalla l'app dal pannello di controllo di Shopify. Shopify annulla l'abbonamento da solo; non serve nessuna email e non c'è preavviso.",
+  "close.title":"Ottieni di più da ogni ordine in contrassegno",
+  "close.sub":"Gratis fino a 60 ordini al mese. Nessun costo di attivazione, nessun codice; il tuo flusso degli ordini resta in Shopify.",
+  "close.cta":"Installa gratis su Shopify",
+  "foot.tag":"Offerte e upsell per il pagamento alla consegna nei negozi Shopify.",
+  "foot.product":"Prodotto",
+  "foot.feat":"Funzionalità",
+  "foot.price":"Prezzi",
+  "foot.legal":"Note legali",
+  "foot.l1":"Informativa sulla privacy",
+  "foot.l2":"Accordo sul trattamento dei dati (DPA)",
+  "foot.l3":"Come trattiamo i dati",
+  "foot.l4":"Richiesta relativa ai dati",
+  "foot.contact":"Contatti",
+  "foot.copy":"© 2026 Codship. Non affiliato a Shopify Inc. né da essa approvato. Shopify è un marchio di Shopify Inc.",
+  "alt.blok":"Schede pacchetto, casella del prodotto aggiuntivo e pulsante del checkout nella pagina prodotto",
+  "alt.upsell":"Anteprima dal vivo della finestra di upsell: l'offerta e la seconda offerta dopo un rifiuto",
+  "alt.hediye":"Omaggio in base al totale del carrello: prima e dopo la soglia",
+  "alt.tesekkur":"Offerta speciale per l'ordine nella pagina di ringraziamento",
+  "alt.ucret":"Impostazioni della commissione contrassegno e anteprima della pagina di ringraziamento nel pannello di amministrazione",
+  "alt.ucretOn":"Commissione per il pagamento alla consegna e totale da pagare nella pagina di ringraziamento",
+  "alt.kurallar":"Elenco delle regole che nascondono il pagamento alla consegna",
+  "alt.analitik":"Analisi: denaro incassato, esiti di consegna, ordini giornalieri",
+  "alt.kaynaklar":"Da dove arrivano gli ordini: tasso di consegna per fonte",
+  "alt.whatsapp":"Pulsante Conferma su WhatsApp nella pagina di ringraziamento",
+  "alt.pano":"Pannello di Codship: ordini, incassato, ricavi dalle offerte, tasso di consegna",
+  "alt.abtest":"Test A/B: due versioni e la vincitrice",
+  "serit":["Offerte per quantità","Upsell e downsell","Offerta nella pagina di ringraziamento","Commissione per il pagamento alla consegna","Nascondi il contrassegno con regole","Conferma WhatsApp","Test A/B","Report sul tasso di consegna","Eventi lato server di Meta e TikTok","22 lingue"]
+};
+
 const MAGAZA = "https://apps.shopify.com/codship-cod-form-upsells";
 
 /* Sayfanın kendi dili HTML'de yazılı: kök sayfa (index.html) İngilizce,
-   tr/index.html Türkçe, es/index.html İspanyolca, fr/index.html Fransızca.
-   Dil sayfaları elle yazılmaz; bu dosyadan `node scripts/site-dil-sayfa.mjs`
-   ile üretilir (README). Öbür dillerin metni sözlükten gelir: TR, ES ve FR sözlükleri
+   tr/index.html Türkçe, es/index.html İspanyolca, fr/index.html Fransızca,
+   it/index.html İtalyanca. Dil sayfaları elle yazılmaz; bu dosyadan
+   `node scripts/site-dil-sayfa.mjs` ile üretilir (README). Öbür dillerin metni
+   sözlükten gelir: TR, ES, FR ve IT sözlükleri
    yukarıda; dil sayfalarında İngilizce metin üretici tarafından
    EN_HAZIR'a gömülür. */
-const DILLER = ["tr", "en", "es", "fr"];
+const DILLER = ["tr", "en", "es", "fr", "it"];
 const SAYFA_DILI = DILLER.includes(document.documentElement.lang) ? document.documentElement.lang : "en";
 const KOK = document.documentElement.dataset.kok || "";
 const EN_HAZIR = {"nav.feat":"Features","nav.how":"How it works","nav.price":"Pricing","nav.reviews":"Reviews","nav.faq":"FAQ","nav.cta":"Install free","hero.badge":"Live on the Shopify App Store","hero.rating":"<b>5.0</b> · 4 reviews","hero.h1":"<span class=\"vurgu\">Bigger orders</span> from every cash on delivery customer.","hero.sub":"Quantity breaks, upsells and free gifts on your product page. COD fees, rules that hide COD and WhatsApp order confirmation after the sale. Every order still goes through the native Shopify checkout.","hero.cta1":"Install free on Shopify","hero.cta2":"Explore features","hero.g1":"Free up to 60 orders a month","hero.g2":"No setup fee","hero.g3":"Customer data stays in Shopify checkout","demo.c1":"Quantity offer","demo.c2":"Order bump","demo.c3":"Upsell window","demo.c4":"Shopify checkout","demo.c5":"Fee + WhatsApp confirmation","demo.zaman":"Offer ends in","demo.h":"Choose your bundle","demo.sub":"Cash on delivery is available at checkout.","demo.k1":"1 item","demo.r1":"Save 10%","demo.k2":"2 items","demo.kazan":"Save","demo.r2":"Save 18%","demo.k3":"3 items","demo.kazan2":"Save","demo.ek":"Add a care kit to your order","demo.ekAlt":"A special price for this order only","demo.hediye":"Add $60.01 more to get a tote bag free","demo.ara":"Subtotal","demo.kargo":"Shipping is calculated at checkout.","demo.btn":"Continue to checkout","demo.trust":"You enter your delivery details at checkout.","demo.upH":"Add this too, 20% off","demo.upP":"A special price for this order only. One tap adds it to your cart and takes you to checkout.","demo.upT":"Offer ends in","demo.upU":"Bamboo spoon set","demo.upR":"20% off","demo.upY":"Yes, add it","demo.upN":"No thanks, go to checkout","demo.co":"Shopify checkout","demo.coIletisim":"Contact","demo.coTeslimat":"Delivery","demo.coNot":"The customer enters their details here, in Shopify's own form.","demo.coOdeme":"Payment","demo.coKart":"Credit card","demo.coKapida":"Cash on delivery","demo.coKapidaNot":"Pay when it arrives. A cash on delivery fee is added to the order.","demo.coToplam":"Total","demo.coBtn":"Complete order","demo.tyNo":"Order #1042","demo.ty":"Thank you!","demo.tyUcret":"Cash on delivery fee","demo.tyToplam":"Total to pay on delivery","demo.tyBaslik":"Paying on delivery","demo.tyMetin":"You'll pay for this order when it arrives. A cash on delivery fee has been added, so please have the total ready for the courier.","demo.waT":"Confirm your order on WhatsApp","demo.waP":"Confirm with one tap so we can prepare your order quickly.","demo.waB":"Confirm on WhatsApp","demo.a1":"Product page","demo.a2":"Upsell","demo.a3":"Checkout","demo.a4":"Thank-you page","fact.f1":"languages for the product page block","fact.f2":"languages for the admin","fact.f3":"orders a month on the free plan","fact.n4":"25%","fact.f4":"off with yearly billing","how.eyebrow":"How it works","how.title":"Live in three steps. Your order flow doesn't change.","how.sub":"Codship doesn't replace your checkout. It sells the offer on the product page and hands the order to Shopify.","how.s1t":"Install from the Shopify App Store","how.s1p":"One-click install. Free up to 60 orders a month; paid plans are added to your Shopify bill.","how.s2t":"Set up your offers","how.s2p":"Build quantity tiers, an add-on and the upsell window in the admin; add the block to your product page in the theme editor. No code.","how.s3t":"The order is completed in Shopify","how.s3p":"The customer chooses cash on delivery in Shopify checkout and places the order. You follow delivered orders and collected cash in the admin.","feat.eyebrow":"Features","feat.title":"Everything a cash on delivery store needs, in one app","feat.sub":"Customers pick the offer on the product page and finish in Shopify checkout. You see which campaigns bring orders that actually get delivered.","tab.t1":"Quantity offers","tab.t2":"Upsell & downsell","tab.t3":"Thank-you page","tab.t4":"COD fee","tab.t5":"Hide with rules","tab.t6":"Analytics & A/B test","tab.t7":"WhatsApp confirmation","tab.p1h":"Bundle cards that make the savings obvious","tab.p1p":"Customers choose 1, 2 or 3 items, and every card spells out the discount and how much they save. One button adds the bundle to the cart and opens Shopify checkout.","tab.p1b1":"Tiered quantity discounts, discount badge and a savings line","tab.p1b2":"An unticked add-on box (order bump) <span class=\"plan-etiket\">Growth</span>","tab.p1b3":"Free gifts in bundles, countdown and custom colors <span class=\"plan-etiket\">Growth</span>","tab.p2h":"Offer one more product on the way to checkout","tab.p2p":"When the customer taps the checkout button, a window offers a discounted product. If they decline, a second, cheaper offer (downsell) appears. An accepted product goes to checkout in the same cart.","tab.p2b1":"Countdown and variant picker","tab.p2b2":"Downsell after a decline","tab.p2b3":"Gift by cart value, with a progress bar","tab.p3h":"A second chance after the order, on the thank-you page","tab.p3p":"After the order is placed, a special offer appears on the thank-you page. One tap adds the product to the same order, paid on delivery together with it.","tab.p3b1":"Added to the same order, no separate shipment","tab.p3b2":"Countdown for the offer","tab.p3b3":"The cash on delivery fee and the total to pay are explained on the same page","tab.url3":"Thank-you page","tab.p4h":"A fee on unpaid cash-on-delivery orders","tab.p4p":"Set a fixed or percentage fee. It is only added to unpaid orders placed with cash on delivery, never to orders paid online. The customer sees what to pay the courier on the thank-you page.","tab.p4b1":"Free above an order total you choose","tab.p4b2":"The fee is shown on the thank-you page and in the payment method description","tab.p4b3":"Optionally link cash on delivery to a paid shipping option in Shopify","tab.p5h":"Hide cash on delivery where you don't want it","tab.p5p":"Cash on delivery is hidden in Shopify checkout based on collections in the cart, order total, country, gift cards or the chosen shipping rate. Risky orders are stopped before they happen.","tab.p5b1":"Minimum and maximum order total","tab.p5b2":"Product, collection, country, discount and more","tab.p5b3":"Rules run in checkout on Shopify's own infrastructure","tab.p6h":"See delivered cash, not just orders","tab.p6p":"Ad managers count orders; delivery tells you whether the money came in. Codship shows delivered, in-transit, awaiting and refused orders, offer revenue and the campaign each order came from.","tab.p6b1":"Delivery rate and collected cash per campaign","tab.p6b2":"A/B test two versions of the block; the winner is declared at 95% confidence","tab.p6b3":"Automatic order tags on cash-on-delivery orders","tab.p7h":"Have orders confirmed on WhatsApp","tab.p7p":"Cash-on-delivery customers see a button on the thank-you page. It opens a ready message to your store's WhatsApp number with the order number, items and amount to pay on delivery. A customer who sends it has confirmed the order.","tab.p7b1":"Fake orders are easy to spot","tab.p7b2":"You set the message and button text","tab.p7b3":"Included in the free plan","tab.url7":"Thank-you page","dash.eyebrow":"Admin","dash.title":"See which offers actually bring in cash","dash.sub":"Collected cash, offer revenue, cash on delivery fees added and delivery rate. The admin is available in 21 languages.","dash.k1t":"Customer details stay in Shopify","dash.k1p":"The block never asks for a name, phone or address. Customers enter them in Shopify checkout; the order shows up as a regular Shopify order.","dash.k2t":"Meta and TikTok server events","dash.k2p":"Conversion events are also sent from the server, not only the browser, so your ad manager doesn't miss orders. <span class=\"plan-etiket\">Growth</span>","dash.k3t":"Live chat support","dash.k3p":"Live support chat inside the admin on every plan, plus priority support on Pro.","int.eyebrow":"Works with","int.title":"Built on Shopify's native building blocks","int.sub":"The theme, checkout and thank-you page belong to Shopify; Codship plugs into them instead of replacing them.","int.e1t":"Theme editor","int.e1p":"The block is added to the product page as an app block and takes on your theme's look.","int.e2t":"Shopify checkout","int.e2p":"Customer details and payment stay in Shopify. Cash on delivery rules run in checkout on Shopify's infrastructure.","int.e3t":"Thank-you page","int.e3p":"Fee explanation, add-to-order offer and the WhatsApp button live on Shopify's thank-you page.","int.e4t":"Meta Conversions API","int.e4p":"The purchase event goes to Meta from the server. <span class=\"plan-etiket\">Growth</span>","int.e5t":"TikTok Events API","int.e5p":"The purchase event goes to TikTok from the server. <span class=\"plan-etiket\">Growth</span>","int.e6t":"WhatsApp","int.e6p":"Customers confirm their order to your store's WhatsApp number with a ready message.","int.lang":"The block opens in your storefront's language (22 languages, including right-to-left Arabic); the admin is in 21 languages.","rev.eyebrow":"Reviews","rev.title":"What stores say","rev.score":"<b>5.0</b> · 4 reviews on the Shopify App Store","rev.five1":"5 out of 5","rev.r1":"Türkiye · November 16, 2026","rev.five2":"5 out of 5","rev.r2":"United Kingdom · November 14, 2026","rev.five3":"5 out of 5","rev.r3":"Türkiye · November 16, 2026","rev.note":"Reviews are shown exactly as written on the Shopify App Store (in Turkish).","rev.link":"All reviews on the App Store","price.eyebrow":"Pricing","price.title":"Start free. Upgrade when you grow.","price.sub":"Billed by Shopify in USD, added to your existing Shopify bill. No setup fee.","price.monthly":"Monthly","price.yearly":"Yearly","price.save":"25% off","price.p0name":"Free","price.p0q":"60 orders a month","price.p0f1":"Quantity offers and bundle cards","price.p0f2":"Upsell, downsell and thank-you page offer","price.p0f3":"Gift by cart value","price.p0f4":"Cash on delivery fee and limit rules","price.p0f5":"WhatsApp order confirmation button","price.p0f6":"Automatic order tags, payment status","price.p0f7":"A/B testing and live chat support","price.cta0":"Install free","price.badge":"For growing stores","price.mo":"/mo","price.yr":"/yr","price.eq1":"Works out to $7.50 a month","price.p1q":"420 orders a month","price.p1f1":"Everything in Free","price.p1f2":"Order bump (add-on box)","price.p1f3":"Free gifts in bundles and custom colors","price.p1f4":"Meta and TikTok server events","price.cta1":"Install and choose Growth","price.mo2":"/mo","price.yr2":"/yr","price.eq2":"Works out to $21.00 a month","price.p2q":"Unlimited orders","price.p2f1":"Everything in Growth","price.p2f2":"No overage fees","price.p2f3":"Priority support","price.cta2":"Install and choose Pro","price.note":"<b>Above your monthly limit:</b> on monthly Growth, each order after 420 costs $0.05, capped at $50. Pro has no order limit and no overage fee. Free and yearly plans never charge overage; when the quota is used up, the block is hidden until the end of the month and customers keep shopping through the normal cart and checkout.","faq.eyebrow":"FAQ","faq.title":"Frequently asked questions","faq.q1":"Does the app collect my customers' details?","faq.a1":"No. The block never asks for a name, phone, email or address. Customers enter those in Shopify checkout, in Shopify's own form. The app only keeps the order number, amount, chosen offer and delivery outcome for reports.","faq.q2":"Do orders still look normal in Shopify?","faq.a2":"Yes. The customer places the order in Shopify checkout by choosing cash on delivery; Codship doesn't create orders. They appear in your order list, reports and fulfillment flow like any other order.","faq.q3":"Does the cash on delivery fee show in the checkout total?","faq.a3":"Shopify doesn't let apps change the checkout total. Codship adds the fee to the cash-on-delivery order as a separate line a few seconds after it is placed; the customer sees the fee in the payment method description and on the thank-you page. If you prefer, you can link cash on delivery to a paid shipping option you create in Shopify; the fee then shows in checkout as shipping.","faq.q4":"Where is cash on delivery chosen?","faq.a4":"In Shopify checkout. You turn on the manual \"Cash on Delivery\" method in your store's Payments settings, and the customer picks it in checkout. Codship takes no payments.","faq.q5":"Do I need to code to set it up?","faq.a5":"No. Install from the App Store, set up offers in the admin and add the block to your product page in the theme editor. The admin walks you through the steps.","faq.q6":"What happens if I reach my plan limit?","faq.a6":"On monthly Growth, orders keep going through at $0.05 each, capped at $50. Pro has no order limit. On Free and yearly Growth, the block is hidden until the end of the month and customers continue with the normal cart and checkout. Either way, no sale is lost.","faq.q7":"Is there a free trial?","faq.a7":"Paid plans have no trial period; instead, the Free plan has no time limit and includes all core features up to 60 orders a month. Upgrade to Growth or Pro from the admin when you're ready.","faq.q8":"Which languages are supported?","faq.a8":"The admin is available in 21 languages; the block your customers see comes in 22, including Turkish and right-to-left Arabic.","faq.q9":"How do I cancel?","faq.a9":"Uninstall the app from your Shopify admin. Shopify cancels the subscription itself; no email needed and no notice period.","close.title":"Get more from every cash on delivery order","close.sub":"Free up to 60 orders a month. No setup fee, no code; your order flow stays in Shopify.","close.cta":"Install free on Shopify","foot.tag":"Cash-on-delivery offers and upsells for Shopify stores.","foot.product":"Product","foot.feat":"Features","foot.price":"Pricing","foot.legal":"Legal","foot.l1":"Privacy policy","foot.l2":"Data processing addendum (DPA)","foot.l3":"How we process data","foot.l4":"Data request","foot.contact":"Contact","foot.copy":"© 2026 Codship. Not affiliated with or endorsed by Shopify Inc. Shopify is a trademark of Shopify Inc.","alt.blok":"Bundle cards, add-on box and checkout button on the product page","alt.upsell":"Live preview of the upsell window: the offer and the second offer after a decline","alt.hediye":"Gift by cart value: before and after the threshold","alt.tesekkur":"Special offer for the order on the thank-you page","alt.ucret":"Cash on delivery fee settings and thank-you page preview in the admin","alt.ucretOn":"Cash on delivery fee and total to pay on the thank-you page","alt.kurallar":"List of rules that hide cash on delivery","alt.analitik":"Analytics: collected cash, delivery outcomes, daily orders","alt.kaynaklar":"Where orders come from: delivery rate by source","alt.whatsapp":"Confirm on WhatsApp button on the thank-you page","alt.pano":"Codship dashboard: orders, collected, offer revenue, delivery rate","alt.abtest":"A/B test: two versions and the winner"}; /*EN_HAZIR*/
 const TOPLANAN = {};
 document.querySelectorAll("[data-t]").forEach(el => { TOPLANAN[el.dataset.t] = el.innerHTML; });
 document.querySelectorAll("[data-alt]").forEach(el => { TOPLANAN[el.dataset.alt] = el.alt; });
-const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR };
-const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit };
+const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT };
+const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit };
 
 const SAYFA_BASLIK = {
   en: "Codship — COD fees, quantity offers and upsells for Shopify",
   tr: "Codship — Kapıda ödeme mağazaları için adet teklifleri ve upsell",
   es: "Codship — Pago contra entrega en Shopify: ofertas por cantidad y upsells",
-  fr: "Codship — Paiement à la livraison sur Shopify\u00a0: offres par quantité et upsells"
+  fr: "Codship — Paiement à la livraison sur Shopify\u00a0: offres par quantité et upsells",
+  it: "Codship — Pagamento alla consegna su Shopify: offerte per quantità e upsell"
 };
 
 /* ── demo tutarları ─────────────────────────────────────────
    Türkçede ₺ ve virgül (699,90 ₺), İngilizcede $ — README'deki görsel
    kuralıyla aynı. İspanyolcada İngilizceyle aynı rakamlar, avro ve virgül
-   (69,99 €); Fransızcada da aynı rakamlar, avro, virgül ve bölünmez boşluk
-   (69,99 €). Hesaplar: 2 adet %10, 3 adet %18 indirim. */
+   (69,99 €); Fransızcada ve İtalyancada da aynı rakamlar, avro, virgül ve
+   bölünmez boşluk (69,99 €). Hesaplar: 2 adet %10, 3 adet %18 indirim. */
 const TUTAR = {
   tr:{p0:699.90,p1:1259.82,o1:1399.80,s1:139.98,p2:1721.75,o2:2099.70,s2:377.95,ek:99.90,up:119.20,upo:149.00,ucret:150.00},
   en:{p0:69.99,p1:125.98,o1:139.98,s1:14.00,p2:172.18,o2:209.97,s2:37.79,ek:9.99,up:11.92,upo:14.90,ucret:5.00}
 };
 TUTAR.es = { ...TUTAR.en };
 TUTAR.fr = { ...TUTAR.en };
+TUTAR.it = { ...TUTAR.en };
 for (const d of DILLER) {
   const t = TUTAR[d];
   t.top = +(t.p1 + t.ek + t.up).toFixed(2);
@@ -2098,7 +2365,8 @@ const bicimTR = new Intl.NumberFormat("tr-TR",{minimumFractionDigits:2,maximumFr
 const bicimEN = new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const bicimES = new Intl.NumberFormat("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 const bicimFR = new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
-const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : bicimTR.format(n) + " ₺";
+const bicimIT = new Intl.NumberFormat("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
+const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : bicimTR.format(n) + " ₺";
 function tutarlariBas(){
   document.querySelectorAll("[data-tutar]").forEach(el => { el.textContent = para(TUTAR[dil][el.dataset.tutar]); });
   araGoster(araDeger);
@@ -2115,13 +2383,13 @@ function dilUygula(d, kaydet){
   document.documentElement.lang = d;
   document.title = SAYFA_BASLIK[d];
   /* Ekran görüntüleri de dile uyar: İngilizce takım gorsel/, Türkçe gorsel/tr/,
-     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/ (30.11.2026). */
+     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/ (30.11.2026). */
   document.querySelectorAll("[data-gorsel]").forEach(img => {
     img.src = KOK + (d === "en" ? "gorsel/" : "gorsel/" + d + "/") + img.dataset.gorsel;
     const a = s[img.dataset.alt];
     if (a != null) img.alt = a;
   });
-  /* App Store bağlantıları: Türkçede ?locale=tr, İspanyolcada ?locale=es, Fransızcada ?locale=fr */
+  /* App Store bağlantıları: Türkçede ?locale=tr, İspanyolcada ?locale=es, Fransızcada ?locale=fr, İtalyancada ?locale=it */
   const ek = d === "en" ? "" : "?locale=" + d;
   document.querySelectorAll("a.magaza").forEach(a => { a.href = MAGAZA + ek; });
   document.querySelectorAll("a.magaza-yorum").forEach(a => { a.href = MAGAZA + "/reviews" + ek; });
@@ -2152,7 +2420,7 @@ let araDeger = TUTAR[SAYFA_DILI].p0;
 let sureSn = 897;
 /* Sepet tutarına göre hediye çubuğu (gerçek bloktaki gift_bar / gift_won metinleri). */
 /* Paket tasarruf özeti (gerçek bloktaki paket_summary). */
-const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande` };
+const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Il tuo vantaggio totale su questo ordine: ${k}` };
 let seciliKart = 0;
 function tasarrufGoster(){
   const el = document.getElementById("d-tasarruf");
@@ -2163,7 +2431,8 @@ const HEDIYE = {
   tr: { esik: 1300, bar: k => `${k} daha ekleyin, bez çanta hediye`, won: "Bez çanta hediye kazandınız" },
   en: { esik: 130, bar: k => `Add ${k} more to get a tote bag free`, won: "You've earned a tote bag as a free gift" },
   es: { esik: 130, bar: k => `Añade ${k} más y llévate una bolsa de tela gratis`, won: "Has conseguido una bolsa de tela de regalo" },
-  fr: { esik: 130, bar: k => `Ajoutez encore ${k} pour recevoir un sac en toile en cadeau`, won: "Vous recevez un sac en toile en cadeau" }
+  fr: { esik: 130, bar: k => `Ajoutez encore ${k} pour recevoir un sac en toile en cadeau`, won: "Vous recevez un sac en toile en cadeau" },
+  it: { esik: 130, bar: k => `Aggiungi ancora ${k} e ricevi una borsa di tela in omaggio`, won: "Ricevi una borsa di tela in omaggio" }
 };
 function araGoster(n){
   araDeger = n; araEl.textContent = para(n);
@@ -2334,7 +2603,7 @@ function say(el){
   const adim = now => {
     const k = Math.min(1,(now - t0)/sure), e = 1 - Math.pow(1-k,3), v = Math.round(hedef*e);
     /* Türkçede yüzde işareti önde (%25), İngilizcede sonda (25%), İspanyolcada boşlukla (25 %),
-       Fransızcada bölünmez boşlukla (25 %). */
+       Fransızcada bölünmez boşlukla (25 %), İtalyancada İngilizce gibi boşluksuz (25%). */
     el.textContent = yuzde ? (dil === "tr" ? "%" + v : dil === "es" ? v + " %" : dil === "fr" ? v + "\u00a0%" : v + "%") : v;
     if (k < 1) requestAnimationFrame(adim);
   };
@@ -2378,12 +2647,12 @@ addEventListener("scroll", barKontrol, { passive: true });
 /* ── ilk dil ── */
 let secili = null;
 try { secili = localStorage.getItem("codship-dil"); } catch(e){}
-/* tr/, es/ ve fr/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
+/* tr/, es/, fr/ ve it/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
    o dilde diye gelir). Kökte: önce ziyaretçinin seçimi, yoksa tarayıcı dili. */
 if (SAYFA_DILI !== "en") secili = SAYFA_DILI;
 else if (!DILLER.includes(secili)) {
   const tarayici = (navigator.language || "en").toLowerCase();
-  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : "en";
+  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : "en";
 }
 document.querySelectorAll(".dil button").forEach(b => b.addEventListener("click", () => dilUygula(b.dataset.dil, true)));
 
