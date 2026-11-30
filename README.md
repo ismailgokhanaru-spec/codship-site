@@ -1,6 +1,6 @@
 # cod-ship.com — tanıtım sayfası
 
-Beş sayfa, derleme yok, dış kaynak yok (CDN font/JS yok):
+Altı sayfa, derleme yok, dış kaynak yok (CDN font/JS yok):
 
 | Adres | Dosya | Dil | Nasıl yazılır |
 |---|---|---|---|
@@ -9,12 +9,13 @@ Beş sayfa, derleme yok, dış kaynak yok (CDN font/JS yok):
 | `cod-ship.com/es/` | `es/index.html` | İspanyolca (İspanya + Kolombiya, nötr, "tú") | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
 | `cod-ship.com/fr/` | `fr/index.html` | Fransızca (Fransa + Fas + Cezayir + Batı Afrika, satıcıya "vous") | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
 | `cod-ship.com/it/` | `it/index.html` | İtalyanca (İtalya, satıcıya "tu") | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
+| `cod-ship.com/de/` | `de/index.html` | Almanca (Almanya + Avusturya + İsviçre, satıcıya "du") | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
 
 Görseller `gorsel/` (İngilizce takım), `gorsel/tr/` (Türkçe takım), `gorsel/es/` (İspanyolca takım,
-29.11.2026), `gorsel/fr/` (Fransızca takım, 30.11.2026) ve `gorsel/it/` (İtalyanca takım, 30.11.2026) altında. `es/`, `fr/` ve `it/`
-sayfaları ve kökteki ES/FR/IT düğmeleri
+29.11.2026), `gorsel/fr/` (Fransızca takım, 30.11.2026), `gorsel/it/` (İtalyanca takım, 30.11.2026) ve `gorsel/de/` (Almanca takım,
+30.11.2026) altında. `es/`, `fr/`, `it/` ve `de/` sayfaları ve kökteki ES/FR/IT/DE düğmeleri
 kendi klasörünü, `og:image` o klasördeki `og-kapak.jpg`'yi kullanır.
-Üretim: `python3 scripts/tanitim-gorsel.py --site [--dil=es|fr|it]` (s-*.webp ve og-kapak.jpg da bununla; aşağıdaki tablo).
+Üretim: `python3 scripts/tanitim-gorsel.py --site [--dil=es|fr|it|de]` (s-*.webp ve og-kapak.jpg da bununla; aşağıdaki tablo).
 Tasarımın rakip incelemesi: `docs/site-rakip-inceleme.md` (24.11.2026).
 
 ## Dil (24.11.2026'dan beri ana dil İngilizce)
@@ -25,9 +26,9 @@ Türkçe karşılıklar dosyanın sonundaki `const TR = { … }` sözlüğünde.
 HTML'i okuduğu için Türkçe sayfanın da metni HTML'de olmalı; bu yüzden `tr/index.html`
 üretilir (Türkçe HTML + `lang="tr"` + İngilizce metin `EN_HAZIR` içinde gömülü).
 
-- **İngilizce metni değiştirirsen TR, ES, FR ve IT sözlüklerini de değiştir**, sonra
-  `node scripts/site-dil-sayfa.mjs` çalıştır (tr + es + fr + it; tek dil: `… site-dil-sayfa.mjs it`).
-  `tr/`, `es/`, `fr/` ve `it/index.html`'i elle düzenleme. Güncellik denetimi:
+- **İngilizce metni değiştirirsen TR, ES, FR, IT ve DE sözlüklerini de değiştir**, sonra
+  `node scripts/site-dil-sayfa.mjs` çalıştır (tr + es + fr + it + de; tek dil: `… site-dil-sayfa.mjs de`).
+  `tr/`, `es/`, `fr/`, `it/` ve `de/index.html`'i elle düzenleme. Güncellik denetimi:
   `node scripts/site-dil-sayfa.mjs --kontrol` (güncel olmayan varsa 1 ile çıkar).
 - İspanyolca sözlük `const ES = { … }`, `SERIT_EN` satırının **altında** (TR sözlüğü
   `const TR … const SERIT_EN` arasında kalsın; üretici ve aşağıdaki denetim buna bakıyor).
@@ -53,6 +54,20 @@ HTML'i okuduğu için Türkçe sayfanın da metni HTML'de olmalı; bu yüzden `t
   "2 pz" kısaltması demoda "2 pezzi" yazıldı). Yüzde İngilizce gibi boşluksuz (10%, 25%). Demo tutarları 69,99 €
   (avro önünde bölünmez boşluk, useGrouping yok). Kartlardaki "Risparmi" tutarın önünde (CSS `order:-1`, en/fr ile aynı).
   IT için eksik anahtar denetimi: yukarıdaki ES komutunda `const ES = {` yerine `const IT = {`.
+- Almanca sözlük `const DE = { … }`, IT sözlüğünün **altında** (30.11.2026). Satıcıya "du" (Shopify'ın Almanca
+  arayüzü ve panel `app/lib/i18n/de.ts` de öyle). Terim kaynağı `app/lib/i18n/de.ts`: COD → "Nachnahme" ("Nachnahmegebühr",
+  "Nachnahmebestellung", "Nachnahme-Shop"); checkout → "Checkout" / "Shopify-Checkout"; thank-you → "Danke-Seite" (tireli;
+  "Dankeseite" değil); bundle → "Paket"; plan → "Tarif" ("Free-Tarif"); uygulama paneli → "Dashboard"; Shopify admin →
+  "Shopify-Admin"; theme editor → "Theme-Editor"; teslim oranı → "Zustellquote"; Shopify'daki manuel yöntemin adı
+  „Nachnahme (COD)“. Free/Growth/Pro çevrilmez; Upsell/Downsell/Order Bump İngilizce kalır (Almanca ad gibi büyük harfle).
+  Demo telefonu gerçek bloğun `extensions/cod-form/locales/de.json` ve `extensions/cod-thankyou/locales/de.json` metinleri
+  ("Wähle dein Paket", "1 Stück", "Spare 10 %", "Weiter zur Kasse", "Nein danke, zur Kasse"; blok bu düğmelerde "Kasse"
+  diyor, demo bloğun aynısı — sayfanın kendi metni "Checkout"). Yüzde ve avro bölünmez boşlukla (10 %, 25 %, 69,99 €;
+  sözlükte `\u00a0`, useGrouping yok). Kartlardaki "Spare" tutarın önünde (CSS `order:-1`, en/fr/it ile aynı).
+  Almanca uzun bileşik kelimeler: demo telefonu sabit genişlikte (≈254 px iç), Almanca satırlar sığsın diye ek ürün
+  metni kısa ("Pflegeset dazu bestellen" / "Sonderpreis für diese Bestellung"); kapanış başlığında "Nachnahmebestellung"
+  320 px'te taşıyordu, "Bestellung per Nachnahme" yazıldı. Metin değiştirirsen 320/375 px'te taşma ölç.
+  DE için eksik anahtar denetimi: yukarıdaki ES komutunda `const ES = {` yerine `const DE = {`.
 - Anahtarların tamamının Türkçesi var mı (boş dizi basmalı):
   ```
   node -e 'const s=require("fs").readFileSync("site/index.html","utf8");const k=[...s.matchAll(/data-(?:t|alt)="([^"]+)"/g)].map(m=>m[1]);const tr=s.slice(s.indexOf("const TR = {"),s.indexOf("const SERIT_EN"));const e=new Set([...tr.matchAll(/"([a-z]+\.[A-Za-z0-9]+)"\s*:/g)].map(m=>m[1]));console.log([...new Set(k)].filter(x=>!e.has(x)))'
@@ -63,21 +78,23 @@ HTML'i okuduğu için Türkçe sayfanın da metni HTML'de olmalı; bu yüzden `t
   ```
   Üretici de eksik anahtarda durur (hangi dilde hangi anahtar eksik, yazar).
 - Kök sayfada açılış dili: ziyaretçinin önceki seçimi (`localStorage` `codship-dil`, yalnız
-  TR/EN/ES/FR/IT düğmesine basınca yazılır), yoksa tarayıcı dili `tr` ile başlıyorsa Türkçe, `es` ile
-  başlıyorsa İspanyolca, `fr` ile başlıyorsa Fransızca, `it` ile başlıyorsa İtalyanca, değilse İngilizce. `tr/`, `es/`,
-  `fr/` ve `it/` adresleri her zaman kendi dilinde açılır. TR/EN/ES/FR/IT düğmesi beş sayfada da yerinde çevirir.
-- `<head>`: beş sayfada `canonical` (kendi adresi) ve `hreflang` en / tr / es / fr / it / x-default=en;
-  `og:locale` sayfanın dili, öbürleri `og:locale:alternate`. Türkçe, İspanyolca, Fransızca ve İtalyanca
+  TR/EN/ES/FR/IT/DE düğmesine basınca yazılır), yoksa tarayıcı dili `tr` ile başlıyorsa Türkçe, `es` ile
+  başlıyorsa İspanyolca, `fr` ile başlıyorsa Fransızca, `it` ile başlıyorsa İtalyanca, `de` ile başlıyorsa Almanca, değilse İngilizce.
+  `tr/`, `es/`, `fr/`, `it/` ve `de/` adresleri her zaman kendi dilinde açılır. TR/EN/ES/FR/IT/DE düğmesi altı sayfada da
+  yerinde çevirir. Altı düğme 314–1100 px arası her genişlikte sığıyor (1 px adımla ölçüldü; CSS 460/400 px kuralları).
+- `<head>`: altı sayfada `canonical` (kendi adresi) ve `hreflang` en / tr / es / fr / it / de / x-default=en;
+  `og:locale` sayfanın dili, öbürleri `og:locale:alternate`. Türkçe, İspanyolca, Fransızca, İtalyanca ve Almanca
   `title`/`description`/`og` metinleri üreticideki (`scripts/site-dil-sayfa.mjs`) `DILLER.*.META`'da.
 - Dili değişen başka şeyler: App Store bağlantıları (`a.magaza`, `a.magaza-yorum`;
-  Türkçede `?locale=tr`, İspanyolcada `?locale=es`, Fransızcada `?locale=fr`, İtalyancada `?locale=it`), demo tutarları
-  (`TUTAR`: Türkçede ₺ ve virgül, İngilizcede $, İspanyolca, Fransızca ve İtalyancada €), şerit (`SERIT_EN` / `TR.serit` /
-  `ES.serit` / `FR.serit` / `IT.serit`), yüzde yazımı (25% / %25 / 25 % / 25 % bölünmez boşlukla / İtalyancada 25%).
+  Türkçede `?locale=tr`, İspanyolcada `?locale=es`, Fransızcada `?locale=fr`, İtalyancada `?locale=it`, Almancada `?locale=de`), demo tutarları
+  (`TUTAR`: Türkçede ₺ ve virgül, İngilizcede $, İspanyolca, Fransızca, İtalyanca ve Almancada €), şerit (`SERIT_EN` / `TR.serit` /
+  `ES.serit` / `FR.serit` / `IT.serit` / `DE.serit`), yüzde yazımı (25% / %25 / 25 % / 25 % bölünmez boşlukla / İtalyancada
+  25% / Almancada 25 % bölünmez boşlukla).
 - Yorum metinleri (`<p lang="tr">`) `data-t` taşımaz: her dilde olduğu gibi (Türkçe) kalır.
 
 **Görseller de dile göre değişir.** `<img data-gorsel="s-blok.webp" data-alt="alt.blok">`:
-dil değişince `src` `gorsel/` ↔ `gorsel/tr/` ↔ `gorsel/es/` ↔ `gorsel/fr/` ↔ `gorsel/it/` arasında, `alt` sözlükten
-değişir. Görsel eklersen **beş klasörde de** aynı dosya adı bulunmalı.
+dil değişince `src` `gorsel/` ↔ `gorsel/tr/` ↔ `gorsel/es/` ↔ `gorsel/fr/` ↔ `gorsel/it/` ↔ `gorsel/de/` arasında, `alt`
+sözlükten değişir. Görsel eklersen **altı klasörde de** aynı dosya adı bulunmalı.
 
 | Dosya (`s-*.webp`) | Kaynak (`docs/app-store-gorseller/yeni-2026-11-22/kaynak/`) |
 |---|---|
@@ -144,14 +161,14 @@ durur, altında "Türkçe yazıldı" notu var.
 
 Yeni yorum gelince: aynı `<article class="yorum">` kalıbıyla ekle, hero rozetindeki ve bölüm
 başlığındaki "5.0 · 3 reviews" sayısını (EN HTML + TR sözlük: `hero.rating`, `rev.score`) güncelle,
-`tr/`, `es/`, `fr/` ve `it/` sayfalarını yeniden üret (ES, FR ve IT sözlüklerinde de `hero.rating`, `rev.score`). Built for Shopify rozeti **yok**; koyma.
+`tr/`, `es/`, `fr/`, `it/` ve `de/` sayfalarını yeniden üret (ES, FR, IT ve DE sözlüklerinde de `hero.rating`, `rev.score`). Built for Shopify rozeti **yok**; koyma.
 
 ## Bağlantılar
 
 | Yer | Adres |
 |---|---|
-| Kurulum düğmeleri | `https://apps.shopify.com/codship-cod-form-upsells` (TR: `?locale=tr`, ES: `?locale=es`, FR: `?locale=fr`, IT: `?locale=it`) |
-| Yorum bağlantıları | `…/codship-cod-form-upsells/reviews` (TR: `?locale=tr`, ES: `?locale=es`, FR: `?locale=fr`, IT: `?locale=it`) |
+| Kurulum düğmeleri | `https://apps.shopify.com/codship-cod-form-upsells` (TR: `?locale=tr`, ES: `?locale=es`, FR: `?locale=fr`, IT: `?locale=it`, DE: `?locale=de`) |
+| Yorum bağlantıları | `…/codship-cod-form-upsells/reviews` (TR: `?locale=tr`, ES: `?locale=es`, FR: `?locale=fr`, IT: `?locale=it`, DE: `?locale=de`) |
 | Yasal | `https://app.cod-ship.com/{gizlilik,dpa,veri-isleme,veri-talebi}` (24.11'de 200) |
 
 App Store'daki demo mağaza bağlantısı süreli şifre-atlama jetonu taşıdığı için siteye konmadı.
@@ -162,7 +179,7 @@ App Store'daki demo mağaza bağlantısı süreli şifre-atlama jetonu taşıdı
 cd site && python3 -m http.server 8765
 ```
 
-Sonra `http://127.0.0.1:8765/`, `/tr/`, `/es/`, `/fr/` ve `/it/`. `file://` ile açma (göreli yollar).
+Sonra `http://127.0.0.1:8765/`, `/tr/`, `/es/`, `/fr/`, `/it/` ve `/de/`. `file://` ile açma (göreli yollar).
 Önizleme görüntüleri: `docs/site-yeni-onizleme/`.
 
 ## Neden Remix uygulamasının içinde değil
@@ -172,7 +189,7 @@ sürümünü gerektirmesin diye ayrı tutuldu.
 
 ## Yayına alırken
 
-Statik barındırmanın herhangi biri yeter. `tr/`, `es/`, `fr/` ve `it/` klasörleri (ve `gorsel/fr/`, `gorsel/it/`) de yüklenmeli. `cod-ship.com` GoDaddy'de;
+Statik barındırmanın herhangi biri yeter. `tr/`, `es/`, `fr/`, `it/` ve `de/` klasörleri (ve `gorsel/fr/`, `gorsel/it/`, `gorsel/de/`) de yüklenmeli. `cod-ship.com` GoDaddy'de;
 DNS'te **MX/SPF/DKIM kayıtlarına dokunma** — mail oradan geçiyor. Yayın Gökhan onayıyla.
 
 ## Bilerek yapmadıklarımız
