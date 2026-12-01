@@ -17,6 +17,7 @@
 <link rel="alternate" hreflang="pt-BR" href="https://cod-ship.com/pt-br/">
 <link rel="alternate" hreflang="pt-PT" href="https://cod-ship.com/pt-pt/">
 <link rel="alternate" hreflang="nl" href="https://cod-ship.com/nl/">
+<link rel="alternate" hreflang="cs" href="https://cod-ship.com/cs/">
 <link rel="alternate" hreflang="x-default" href="https://cod-ship.com/">
 <link rel="icon" href="../gorsel/simge-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../gorsel/simge-192.png">
@@ -34,6 +35,7 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="pt_PT">
 <meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="cs_CZ">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1F8A70">
 <style>
@@ -138,7 +140,7 @@
   /* 980: menü + yedi dil düğmesi + Almanca "Kostenlos installieren" 961–966 px'te barı taşırıyordu (01.12.2026). */
   @media(max-width:980px){nav{display:none}.dil{margin-left:auto}}
 
-  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on dil).
+  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir dil).
      Görünen hap yalnız seçili dilin kodunu gösterir; üstünde görünmez yerel <select> durur: tıklama,
      dokunma ve klavye doğrudan ona gider, liste tarayıcının/telefonun kendi menüsüyle açılır ve dil
      adlarını tam yazar ("Português (Brasil)" / "Português (Portugal)"). font-size 16px: iOS odakta
@@ -174,7 +176,8 @@
   /* Dar telefonda bar: "Install free" 540 px altında gizli (dil seçici solda boşluk bırakıyor ama
      uzun çeviriler — "Zainstaluj za darmo", "Kostenlos installieren" — 540 px altında sığmıyor).
      Dokuz dilde 314–1400 px arası 1 px adımla ölçüldü (01.12.2026, dil seçici açılır listeye geçince); NL ile on
-     dilde on sayfada 300–1400 px arası yeniden ölçüldü: taşma ve yatay kaydırma yok (01.12.2026). */
+     dilde on sayfada 300–1400 px arası yeniden ölçüldü: taşma ve yatay kaydırma yok (01.12.2026); CS sayfası da
+     aynı aralıkta 1 px adımla ölçüldü, taşma yok (01.12.2026). */
   @media(max-width:540px){.bar .btn.kucuk{display:none}}
   @media(max-width:480px){.bar{gap:12px}}
   @media(max-width:412px){.bar{gap:8px}.logo{font-size:17px;gap:7px}.logo svg{width:28px;height:28px}.dil{padding:8px 9px}}
@@ -277,7 +280,7 @@
   .d-kart-ad{flex:1;display:flex;flex-direction:column}
   .d-kart-ad b{font-size:11.5px}
   .d-kazan{font-size:9.5px;font-weight:700;color:#1a2b27;display:flex;gap:3px}
-  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz,html[lang="de"] .d-kazan .kz,html[lang="pl"] .d-kazan .kz,html[lang="pt-BR"] .d-kazan .kz,html[lang="pt-PT"] .d-kazan .kz,html[lang="nl"] .d-kazan .kz{order:-1}
+  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz,html[lang="de"] .d-kazan .kz,html[lang="pl"] .d-kazan .kz,html[lang="pt-BR"] .d-kazan .kz,html[lang="pt-PT"] .d-kazan .kz,html[lang="nl"] .d-kazan .kz,html[lang="cs"] .d-kazan .kz{order:-1}
   .d-fiyat{text-align:right;display:flex;flex-direction:column;font-weight:700;font-size:11.5px}
   .d-fiyat s{font-weight:400;color:#8a9692;font-size:9.5px}
   .d-rozet{position:absolute;top:-8px;right:9px;background:#1a2b27;color:#fff;font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px}
@@ -720,7 +723,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
       <span id="dil-kod" aria-hidden="true">FR</span>
       <svg class="dil-ok" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal">
+      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal / Jazyk">
         <option value="tr" lang="tr">Türkçe</option>
         <option value="en" lang="en">English</option>
         <option value="es" lang="es">Español</option>
@@ -731,6 +734,7 @@
         <option value="pt-br" lang="pt-BR">Português (Brasil)</option>
         <option value="pt-pt" lang="pt-PT">Português (Portugal)</option>
         <option value="nl" lang="nl">Nederlands</option>
+        <option value="cs" lang="cs">Čeština</option>
       </select>
     </div>
     <a class="btn kucuk magaza" href="https://apps.shopify.com/codship-cod-form-upsells?locale=fr" data-t="nav.cta">Installer gratuitement</a>
@@ -921,7 +925,7 @@
 
 <!-- ─────────────────── sekmeli özellik vitrini ────────────────
      Her sekmede GERÇEK ekran: docs/app-store-gorseller/yeni-2026-11-22/kaynak
-     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT), gorsel/de/s-*.webp (DE), gorsel/pl/s-*.webp (PL), gorsel/pt-br/s-*.webp (PT-BR), gorsel/pt-pt/s-*.webp (PT-PT), gorsel/nl/s-*.webp (NL) ve gorsel/s-*.webp (EN). Panel ekranlarında
+     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT), gorsel/de/s-*.webp (DE), gorsel/pl/s-*.webp (PL), gorsel/pt-br/s-*.webp (PT-BR), gorsel/pt-pt/s-*.webp (PT-PT), gorsel/nl/s-*.webp (NL), gorsel/cs/s-*.webp (CS) ve gorsel/s-*.webp (EN). Panel ekranlarında
      örnek veri var (App Store görsellerindeki takımın aynısı). -->
 <section id="ozellikler">
   <div class="kap">
@@ -3663,18 +3667,284 @@ const NL = {
   "serit":["Staffelaanbiedingen","Upsell en downsell","Aanbieding op de bedankpagina","Rembourskosten","Rembours verbergen met regels","Bevestiging via WhatsApp","A/B-tests","Rapport over het bezorgpercentage","Gebeurtenissen via de server voor Meta en TikTok","22 talen"]
 };
 
+/* Çekçe (01.12.2026; Çekya, satıcıya "ty" — Shopify'ın Çekçe yönetici arayüzü gibi; müşteri demosu blok gibi "vy").
+   Anahtarlar NL ile aynı; eksik anahtarda üretici durur. cs/index.html `node scripts/site-dil-sayfa.mjs` ile üretilir.
+   Terim: docs/app-store-cs.md + app/lib/i18n/cs.ts (cash on delivery → "dobírka" / "platba na dobírku",
+   "objednávka na dobírku", "poplatek za dobírku"; checkout → "pokladna" ("pokladna Shopify", "v pokladně");
+   thank-you page → "stránka s poděkováním"; bundle → "balíček" ("karty balíčků"); hediye → "dárek"; plan → "tarif"
+   ("tarif Free"); quantity offer → "množstevní nabídka" / "množstevní sleva"; "editor motivu"; teslim oranı →
+   "míra doručení"; tahsil edilen → "vybrané peníze" (panel "Vybráno"); Shopify admin → "administrace Shopify";
+   uygulama paneli → "aplikace" (bölüm etiketi "Přehled"); gift card → "dárková karta"; "štítky objednávek";
+   "živý chat s podporou"; "prioritní podpora"; geri sayım "odpočet"; Shopify'daki manuel yöntemin adı
+   „Dobírka (COD)“). Free/Growth/Pro çevrilmez; upsell/downsell/order bump İngilizce ("okno upsellu"). Tırnak „…“.
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/cs.json ve extensions/cod-thankyou/locales/cs.json
+   metinleri ("Vyberte si balíček", "1 kus" / "2 ks", "Ušetříte 10 %", "Pokračovat do pokladny", "Ne, děkuji, do
+   pokladny", "Celkem k úhradě při doručení", "Potvrdit přes WhatsApp"); tasarruf özeti bloktaki paket_summary
+   ("Vaše celková úspora u této objednávky: …") dar kutuya sığsın diye kısaltıldı: "Celková úspora: …".
+   Yüzde Çekçe kuralı ve blok gibi bölünmez boşlukla (10 %, 25 %). Demo tutarları İngilizceyle aynı rakamlar,
+   koruna sonda, virgül ve bölünmez boşlukla (69,99 Kč; useGrouping yok; Lehçedeki zł ile aynı yaklaşım); plan
+   fiyatları öbür diller gibi `$7.50`. Çoğul: 4 "recenze", 21/22 "jazyků". */
+const CS = {
+  "demo.zaman":"Nabídka končí za",
+  "demo.hediye":"Nakupte ještě za 60,01 Kč a získáte bavlněnou tašku zdarma",
+  "fact.n4":"25 %",
+  "nav.feat":"Funkce",
+  "nav.how":"Jak to funguje",
+  "nav.price":"Ceník",
+  "nav.reviews":"Recenze",
+  "nav.faq":"FAQ",
+  "nav.cta":"Nainstalovat zdarma",
+  "hero.badge":"K dispozici v Shopify App Store",
+  "hero.rating":"<b>5,0</b> · 4 recenze",
+  "hero.h1":"<span class=\"vurgu\">Větší objednávky</span> od každého zákazníka, který platí na dobírku.",
+  "hero.sub":"Množstevní slevy, upselly a dárky zdarma na stránce produktu. Poplatek za dobírku, pravidla, která dobírku skryjí, a potvrzení objednávky přes WhatsApp po nákupu. Každá objednávka dál prochází standardní pokladnou Shopify.",
+  "hero.cta1":"Nainstalovat zdarma v Shopify",
+  "hero.cta2":"Prohlédnout funkce",
+  "hero.g1":"Zdarma do 60 objednávek měsíčně",
+  "hero.g2":"Žádný poplatek za instalaci",
+  "hero.g3":"Údaje zákazníků zůstávají v pokladně Shopify",
+  "demo.c1":"Množstevní nabídka",
+  "demo.c2":"Order bump",
+  "demo.c3":"Okno upsellu",
+  "demo.c4":"Pokladna Shopify",
+  "demo.c5":"Poplatek + potvrzení přes WhatsApp",
+  "demo.h":"Vyberte si balíček",
+  "demo.sub":"Na dobírku můžete zaplatit v pokladně.",
+  "demo.k1":"1 kus",
+  "demo.r1":"Ušetříte 10 %",
+  "demo.k2":"2 ks",
+  "demo.kazan":"Ušetříte",
+  "demo.r2":"Ušetříte 18 %",
+  "demo.k3":"3 ks",
+  "demo.kazan2":"Ušetříte",
+  "demo.ek":"Přidejte si sadu péče",
+  "demo.ekAlt":"Zvláštní cena jen pro tuto objednávku",
+  "demo.ara":"Mezisoučet",
+  "demo.kargo":"Doprava se vypočítá v pokladně.",
+  "demo.btn":"Pokračovat do pokladny",
+  "demo.trust":"Doručovací údaje zadáte v pokladně.",
+  "demo.upH":"Přidejte si i tohle, o 20 % levněji",
+  "demo.upP":"Zvláštní cena jen pro tuto objednávku. Jedním klepnutím ho přidáte do košíku a přejdete do pokladny.",
+  "demo.upT":"Nabídka končí za",
+  "demo.upU":"Sada bambusových lžic",
+  "demo.upR":"Sleva 20 %",
+  "demo.upY":"Ano, přidat",
+  "demo.upN":"Ne, děkuji, do pokladny",
+  "demo.co":"Pokladna Shopify",
+  "demo.coIletisim":"Kontakt",
+  "demo.coTeslimat":"Doručení",
+  "demo.coNot":"Tady zákazník zadá své údaje, ve vlastním formuláři Shopify.",
+  "demo.coOdeme":"Platba",
+  "demo.coKart":"Platební karta",
+  "demo.coKapida":"Dobírka",
+  "demo.coKapidaNot":"Platíte při doručení. K objednávce se připočte poplatek za dobírku.",
+  "demo.coToplam":"Celkem",
+  "demo.coBtn":"Dokončit objednávku",
+  "demo.tyNo":"Objednávka #1042",
+  "demo.ty":"Děkujeme!",
+  "demo.tyUcret":"Poplatek za dobírku",
+  "demo.tyToplam":"Celkem k úhradě při doručení",
+  "demo.tyBaslik":"Platba při doručení",
+  "demo.tyMetin":"Za tuto objednávku zaplatíte při doručení. Byl připočten poplatek za dobírku, připravte si proto pro kurýra celkovou částku.",
+  "demo.waT":"Potvrďte objednávku přes WhatsApp",
+  "demo.waP":"Potvrďte ji jedním klepnutím, abychom ji mohli rychle připravit.",
+  "demo.waB":"Potvrdit přes WhatsApp",
+  "demo.a1":"Stránka produktu",
+  "demo.a2":"Upsell",
+  "demo.a3":"Pokladna",
+  "demo.a4":"Stránka s poděkováním",
+  "fact.f1":"jazyků bloku na stránce produktu",
+  "fact.f2":"jazyků v aplikaci",
+  "fact.f3":"objednávek měsíčně v tarifu Free",
+  "fact.f4":"sleva při roční platbě",
+  "how.eyebrow":"Jak to funguje",
+  "how.title":"Spuštěno ve třech krocích. Tvůj proces objednávky se nemění.",
+  "how.sub":"Codship nenahrazuje tvou pokladnu. Prodá nabídku na stránce produktu a předá objednávku Shopify.",
+  "how.s1t":"Nainstaluj aplikaci z Shopify App Store",
+  "how.s1p":"Instalace jedním kliknutím. Zdarma do 60 objednávek měsíčně; placené tarify se účtují na tvé faktuře Shopify.",
+  "how.s2t":"Nastav své nabídky",
+  "how.s2p":"V aplikaci nastav množstevní stupně, doplňkový produkt a okno upsellu; v editoru motivu přidej blok na stránku produktu. Bez kódu.",
+  "how.s3t":"Objednávka se dokončí v Shopify",
+  "how.s3p":"Zákazník v pokladně Shopify zvolí dobírku a odešle objednávku. Doručené objednávky a vybrané peníze sleduješ v aplikaci.",
+  "feat.eyebrow":"Funkce",
+  "feat.title":"Vše, co obchod s dobírkou potřebuje, v jedné aplikaci",
+  "feat.sub":"Zákazníci si vyberou nabídku na stránce produktu a nákup dokončí v pokladně Shopify. Uvidíš, které kampaně přinášejí objednávky, které se opravdu doručí.",
+  "tab.t1":"Množstevní nabídky",
+  "tab.t2":"Upsell a downsell",
+  "tab.t3":"Stránka s poděkováním",
+  "tab.t4":"Poplatek za dobírku",
+  "tab.t5":"Skrytí pomocí pravidel",
+  "tab.t6":"Analýzy a A/B test",
+  "tab.t7":"Potvrzení přes WhatsApp",
+  "tab.p1h":"Karty balíčků, které hned ukážou úsporu",
+  "tab.p1p":"Zákazníci volí 1, 2 nebo 3 kusy a každá karta ukazuje slevu a kolik ušetří. Jedno tlačítko vloží balíček do košíku a otevře pokladnu Shopify.",
+  "tab.p1b1":"Množstevní slevy, štítek se slevou a řádek s úsporou",
+  "tab.p1b2":"Nezaškrtnuté políčko s doplňkovým produktem (order bump) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"Dárky zdarma v balíčcích, odpočet a vlastní barvy <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"Nabídni další produkt cestou do pokladny",
+  "tab.p2p":"Když zákazník klepne na tlačítko do pokladny, okno mu nabídne produkt se slevou. Pokud ho odmítne, objeví se druhá, levnější nabídka (downsell). Přijatý produkt jde ve stejném košíku do pokladny.",
+  "tab.p2b1":"Odpočet a výběr varianty",
+  "tab.p2b2":"Downsell po odmítnutí",
+  "tab.p2b3":"Dárek od určité hodnoty košíku s ukazatelem postupu",
+  "tab.p3h":"Druhá šance po objednávce, na stránce s poděkováním",
+  "tab.p3p":"Po odeslání objednávky se na stránce s poděkováním zobrazí speciální nabídka. Jedno klepnutí přidá produkt do stejné objednávky; zákazník ho zaplatí při doručení spolu s objednávkou.",
+  "tab.p3b1":"Přidá se do stejné objednávky, bez samostatné zásilky",
+  "tab.p3b2":"Odpočet pro nabídku",
+  "tab.p3b3":"Poplatek za dobírku a částka k úhradě jsou vysvětleny na stejné stránce",
+  "tab.url3":"Stránka s poděkováním",
+  "tab.p4h":"Poplatek u nezaplacených objednávek na dobírku",
+  "tab.p4p":"Nastav pevný nebo procentní poplatek. Připočte se jen k nezaplaceným objednávkám na dobírku, nikdy k objednávkám zaplaceným online. Na stránce s poděkováním zákazník vidí, kolik má zaplatit kurýrovi.",
+  "tab.p4b1":"Zdarma od hodnoty objednávky, kterou si zvolíš",
+  "tab.p4b2":"Poplatek je uveden na stránce s poděkováním a v popisu platební metody",
+  "tab.p4b3":"Dobírku můžeš případně spojit s placenou možností dopravy v Shopify",
+  "tab.p5h":"Skryj dobírku tam, kde ji nechceš",
+  "tab.p5p":"Dobírka se v pokladně Shopify skryje podle kolekcí v košíku, hodnoty objednávky, země, dárkových karet nebo zvolené sazby za dopravu. Rizikové objednávky zastavíš dřív, než vzniknou.",
+  "tab.p5b1":"Minimální a maximální hodnota objednávky",
+  "tab.p5b2":"Produkt, kolekce, země, sleva a další",
+  "tab.p5b3":"Pravidla běží v pokladně, na vlastní infrastruktuře Shopify",
+  "tab.p6h":"Sleduj vybrané peníze, ne jen objednávky",
+  "tab.p6p":"Reklamní platformy počítají objednávky; teprve doručení ukáže, jestli peníze opravdu dorazily. Codship ukazuje objednávky doručené, na cestě, čekající a odmítnuté, tržby z nabídek a kampaň, ze které každá objednávka přišla.",
+  "tab.p6b1":"Míra doručení a vybrané peníze podle kampaně",
+  "tab.p6b2":"A/B test se dvěma verzemi bloku; vítěz se určí při 95% spolehlivosti",
+  "tab.p6b3":"Automatické štítky u objednávek na dobírku",
+  "tab.p7h":"Nech si objednávky potvrdit přes WhatsApp",
+  "tab.p7p":"Zákazníci, kteří platí na dobírku, uvidí na stránce s poděkováním tlačítko. Otevře připravenou zprávu na WhatsApp číslo tvého obchodu s číslem objednávky, položkami a částkou k úhradě při doručení. Zákazník, který zprávu odešle, objednávku potvrdil.",
+  "tab.p7b1":"Falešné objednávky snadno rozpoznáš",
+  "tab.p7b2":"Text zprávy i tlačítka si nastavíš sám",
+  "tab.p7b3":"Součást tarifu Free",
+  "tab.url7":"Stránka s poděkováním",
+  "dash.eyebrow":"Přehled",
+  "dash.title":"Zjisti, které nabídky opravdu vydělávají",
+  "dash.sub":"Vybrané peníze, tržby z nabídek, připočtené poplatky za dobírku a míra doručení. Aplikace je dostupná ve 21 jazycích, včetně češtiny.",
+  "dash.k1t":"Údaje zákazníků zůstávají v Shopify",
+  "dash.k1p":"Blok nikdy nežádá jméno, telefonní číslo ani adresu. Zákazníci je zadávají v pokladně Shopify; objednávka se objeví jako běžná objednávka Shopify.",
+  "dash.k2t":"Serverové události pro Meta a TikTok",
+  "dash.k2p":"Konverzní události se odesílají i ze serveru, nejen z prohlížeče, takže tvé reklamní platformě žádná objednávka neunikne. <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"Živý chat s podporou",
+  "dash.k3p":"Živý chat s podporou přímo v aplikaci u každého tarifu, u Pro navíc prioritní podpora.",
+  "int.eyebrow":"Funguje s",
+  "int.title":"Postaveno na standardních součástech Shopify",
+  "int.sub":"Motiv, pokladna i stránka s poděkováním patří Shopify; Codship se na ně napojuje, místo aby je nahrazoval.",
+  "int.e1t":"Editor motivu",
+  "int.e1p":"Blok se na stránku produktu přidá jako blok aplikace a převezme styl tvého motivu.",
+  "int.e2t":"Pokladna Shopify",
+  "int.e2p":"Údaje zákazníků i platba zůstávají v Shopify. Pravidla pro dobírku běží v pokladně, na infrastruktuře Shopify.",
+  "int.e3t":"Stránka s poděkováním",
+  "int.e3p":"Vysvětlení poplatku, nabídka na přidání produktu do objednávky a tlačítko WhatsApp jsou na stránce s poděkováním Shopify.",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"Událost nákupu jde do Mety přes server. <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"Událost nákupu jde do TikToku přes server. <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"Zákazníci potvrzují objednávku připravenou zprávou na WhatsApp číslo tvého obchodu.",
+  "int.lang":"Blok se otevře v jazyce tvého obchodu (22 jazyků, včetně arabštiny psané zprava doleva); samotná aplikace je dostupná ve 21 jazycích.",
+  "rev.eyebrow":"Recenze",
+  "rev.title":"Co říkají obchody",
+  "rev.score":"<b>5,0</b> · 4 recenze v Shopify App Store",
+  "rev.five1":"5 z 5",
+  "rev.r1":"Turecko · 16. listopadu 2026",
+  "rev.five2":"5 z 5",
+  "rev.r2":"Spojené království · 14. listopadu 2026",
+  "rev.five3":"5 z 5",
+  "rev.r3":"Turecko · 16. listopadu 2026",
+  "rev.note":"Recenze zobrazujeme přesně tak, jak byly napsány v Shopify App Store (turecky).",
+  "rev.link":"Všechny recenze v App Store",
+  "price.eyebrow":"Ceník",
+  "price.title":"Začni zdarma. Přejdi výš, až porosteš.",
+  "price.sub":"Účtuje Shopify v USD, na tvé stávající faktuře Shopify. Žádný poplatek za instalaci.",
+  "price.monthly":"Měsíčně",
+  "price.yearly":"Ročně",
+  "price.save":"Sleva 25 %",
+  "price.p0name":"Free",
+  "price.p0q":"60 objednávek měsíčně",
+  "price.p0f1":"Množstevní nabídky a karty balíčků",
+  "price.p0f2":"Upsell, downsell a nabídka na stránce s poděkováním",
+  "price.p0f3":"Dárek od určité hodnoty košíku",
+  "price.p0f4":"Poplatek za dobírku a pravidla pro omezení dobírky",
+  "price.p0f5":"Tlačítko pro potvrzení objednávky přes WhatsApp",
+  "price.p0f6":"Automatické štítky objednávek, stav platby",
+  "price.p0f7":"A/B testy a živý chat s podporou",
+  "price.cta0":"Nainstalovat zdarma",
+  "price.badge":"Pro rostoucí obchody",
+  "price.mo":"/měs.",
+  "price.yr":"/rok",
+  "price.eq1":"Vychází na $7.50 měsíčně",
+  "price.p1q":"420 objednávek měsíčně",
+  "price.p1f1":"Vše z tarifu Free",
+  "price.p1f2":"Order bump (políčko s doplňkovým produktem)",
+  "price.p1f3":"Dárky zdarma v balíčcích a vlastní barvy",
+  "price.p1f4":"Serverové události pro Meta a TikTok",
+  "price.cta1":"Nainstalovat a zvolit Growth",
+  "price.mo2":"/měs.",
+  "price.yr2":"/rok",
+  "price.eq2":"Vychází na $21.00 měsíčně",
+  "price.p2q":"Neomezené objednávky",
+  "price.p2f1":"Vše z tarifu Growth",
+  "price.p2f2":"Žádné poplatky za překročení",
+  "price.p2f3":"Prioritní podpora",
+  "price.cta2":"Nainstalovat a zvolit Pro",
+  "price.note":"<b>Nad měsíčním limitem:</b> u měsíčního tarifu Growth stojí každá objednávka nad 420 $0.05, maximálně $50. Pro nemá limit objednávek ani poplatky za překročení. Tarif Free a roční tarify nikdy neúčtují poplatky za překročení; když se limit vyčerpá, blok je do konce měsíce skrytý a zákazníci dál nakupují přes běžný košík a pokladnu.",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"Časté dotazy",
+  "faq.q1":"Shromažďuje aplikace údaje mých zákazníků?",
+  "faq.a1":"Ne. Blok nikdy nežádá jméno, telefonní číslo, e-mail ani adresu. Zákazníci je zadávají v pokladně Shopify, ve vlastním formuláři Shopify. Pro přehledy aplikace uchovává jen číslo objednávky, částku, zvolenou nabídku a výsledek doručení.",
+  "faq.q2":"Vypadají objednávky v Shopify úplně normálně?",
+  "faq.a2":"Ano. Zákazník odešle objednávku v pokladně Shopify tak, že zvolí dobírku; Codship objednávky nevytváří. Objeví se v seznamu objednávek, v přehledech i při vyřizování jako každá jiná objednávka.",
+  "faq.q3":"Je poplatek za dobírku v celkové částce v pokladně?",
+  "faq.a3":"Shopify aplikacím nedovoluje měnit celkovou částku v pokladně. Codship připočte poplatek k objednávce na dobírku jako samostatnou položku několik sekund po jejím odeslání; zákazník poplatek vidí v popisu platební metody a na stránce s poděkováním. Pokud to chceš jinak, můžeš dobírku spojit s placenou možností dopravy, kterou vytvoříš v Shopify; poplatek se pak v pokladně zobrazí jako doprava.",
+  "faq.q4":"Kde se dobírka volí?",
+  "faq.a4":"V pokladně Shopify. V nastavení plateb svého obchodu zapneš ruční platební metodu „Dobírka (COD)“ a zákazník ji zvolí v pokladně. Codship platby nezpracovává.",
+  "faq.q5":"Musím umět programovat, abych to nastavil?",
+  "faq.a5":"Ne. Nainstaluj aplikaci z App Store, v aplikaci nastav své nabídky a v editoru motivu přidej blok na stránku produktu. Aplikace tě nastavením provede krok za krokem.",
+  "faq.q6":"Co se stane, když dosáhnu limitu svého tarifu?",
+  "faq.a6":"U měsíčního tarifu Growth objednávky dál procházejí za $0.05 za objednávku, maximálně $50. Pro nemá limit objednávek. U tarifu Free a ročního Growth je blok do konce měsíce skrytý a zákazníci pokračují přes běžný košík a pokladnu. Tak či tak o žádný prodej nepřijdeš.",
+  "faq.q7":"Je k dispozici zkušební období zdarma?",
+  "faq.a7":"Placené tarify zkušební období nemají; tarif Free ale nemá časový limit a obsahuje všechny základní funkce až do 60 objednávek měsíčně. Na Growth nebo Pro přejdeš v aplikaci, až budeš připraven.",
+  "faq.q8":"Které jazyky jsou podporované?",
+  "faq.a8":"Aplikace je dostupná ve 21 jazycích a blok, který vidí tvoji zákazníci, ve 22, včetně češtiny a arabštiny (zprava doleva).",
+  "faq.q9":"Jak předplatné zruším?",
+  "faq.a9":"Odinstaluj aplikaci v administraci Shopify. Shopify předplatné zruší samo; nemusíš psát e-mail a není žádná výpovědní lhůta.",
+  "close.title":"Získej víc z každé objednávky na dobírku",
+  "close.sub":"Zdarma do 60 objednávek měsíčně. Žádný poplatek za instalaci, žádný kód; proces objednávky zůstává v Shopify.",
+  "close.cta":"Nainstalovat zdarma v Shopify",
+  "foot.tag":"Nabídky a upselly pro obchody Shopify s dobírkou.",
+  "foot.product":"Produkt",
+  "foot.feat":"Funkce",
+  "foot.price":"Ceník",
+  "foot.legal":"Právní informace",
+  "foot.l1":"Zásady ochrany osobních údajů",
+  "foot.l2":"Smlouva o zpracování osobních údajů (DPA)",
+  "foot.l3":"Jak zpracováváme údaje",
+  "foot.l4":"Žádost o údaje",
+  "foot.contact":"Kontakt",
+  "foot.copy":"© 2026 Codship. Není přidružen ke společnosti Shopify Inc. ani jí schválen. Shopify je ochranná známka společnosti Shopify Inc.",
+  "alt.blok":"Karty balíčků, políčko s doplňkovým produktem a tlačítko do pokladny na stránce produktu",
+  "alt.upsell":"Živý náhled okna upsellu: nabídka a druhá nabídka po odmítnutí",
+  "alt.hediye":"Dárek od určité hodnoty košíku: před dosažením hranice a po něm",
+  "alt.tesekkur":"Speciální nabídka k objednávce na stránce s poděkováním",
+  "alt.ucret":"Nastavení poplatku za dobírku a náhled stránky s poděkováním v aplikaci",
+  "alt.ucretOn":"Poplatek za dobírku a částka k úhradě na stránce s poděkováním",
+  "alt.kurallar":"Seznam pravidel, která skrývají dobírku",
+  "alt.analitik":"Analýzy: vybrané peníze, výsledky doručení, objednávky po dnech",
+  "alt.kaynaklar":"Odkud objednávky přicházejí: míra doručení podle zdroje",
+  "alt.whatsapp":"Tlačítko „Potvrdit přes WhatsApp“ na stránce s poděkováním",
+  "alt.pano":"Přehled Codship: objednávky, vybráno, tržby z nabídek, míra doručení",
+  "alt.abtest":"A/B test: dvě verze a vítěz",
+  "serit":["Množstevní nabídky","Upsell a downsell","Nabídka na stránce s poděkováním","Poplatek za dobírku","Skrytí dobírky pomocí pravidel","Potvrzení přes WhatsApp","A/B testy","Přehled míry doručení","Serverové události pro Meta a TikTok","22 jazyků"]
+};
+
 const MAGAZA = "https://apps.shopify.com/codship-cod-form-upsells";
 
 /* Sayfanın kendi dili HTML'de yazılı: kök sayfa (index.html) İngilizce,
    tr/index.html Türkçe, es/index.html İspanyolca, fr/index.html Fransızca,
    it/index.html İtalyanca, de/index.html Almanca, pl/index.html Lehçe, pt-br/index.html
-   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe. Dil sayfaları
+   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe, cs/index.html Çekçe. Dil sayfaları
    elle yazılmaz; bu dosyadan `node scripts/site-dil-sayfa.mjs` ile üretilir (README).
-   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT ve NL sözlükleri
+   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL ve CS sözlükleri
    yukarıda; dil sayfalarında İngilizce metin üretici tarafından
    EN_HAZIR'a gömülür. Dil anahtarı klasör adıyla aynı, küçük harf ("pt-br");
    <html lang>, hreflang ve App Store ?locale= için BCP 47 yazımı ("pt-BR") LANG_KOD'dan. */
-const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl"];
+const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs"];
 const LANG_KOD = { "pt-br": "pt-BR", "pt-pt": "pt-PT" };
 const langKod = d => LANG_KOD[d] || d;
 /* Dil seçicideki kısa kod (görünen hap). */
@@ -3687,8 +3957,8 @@ const EN_HAZIR = {"nav.feat":"Features","nav.how":"How it works","nav.price":"Pr
 const TOPLANAN = {};
 document.querySelectorAll("[data-t]").forEach(el => { TOPLANAN[el.dataset.t] = el.innerHTML; });
 document.querySelectorAll("[data-alt]").forEach(el => { TOPLANAN[el.dataset.alt] = el.alt; });
-const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL };
-const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit };
+const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS };
+const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit };
 
 const SAYFA_BASLIK = {
   en: "Codship — COD fees, quantity offers and upsells for Shopify",
@@ -3700,7 +3970,8 @@ const SAYFA_BASLIK = {
   pl: "Codship — Płatność przy odbiorze w Shopify: oferty ilościowe i upsell",
   "pt-br": "Codship — Pagamento na entrega na Shopify: ofertas por quantidade e upsells",
   "pt-pt": "Codship — Pagamento à cobrança na Shopify: ofertas por quantidade e upsells",
-  nl: "Codship — Rembours in Shopify: staffelaanbiedingen en upsells"
+  nl: "Codship — Rembours in Shopify: staffelaanbiedingen en upsells",
+  cs: "Codship — Dobírka v Shopify: množstevní nabídky a upselly"
 };
 
 /* ── demo tutarları ─────────────────────────────────────────
@@ -3710,7 +3981,8 @@ const SAYFA_BASLIK = {
    virgül ve bölünmez boşluk (69,99 €). Lehçede aynı rakamlar, złoty, virgül ve
    bölünmez boşluk (69,99 zł). Brezilya Portekizcesinde aynı rakamlar, real önde ve bölünmez
    boşlukla (R$ 69,99); Avrupa Portekizcesinde avro sonda (69,99 €). Felemenkçede aynı rakamlar,
-   avro önde, virgül ve bölünmez boşluk (€ 69,99). Hesaplar: 2 adet %10, 3 adet %18 indirim. */
+   avro önde, virgül ve bölünmez boşluk (€ 69,99). Çekçede aynı rakamlar,
+   koruna sonda, virgül ve bölünmez boşluk (69,99 Kč). Hesaplar: 2 adet %10, 3 adet %18 indirim. */
 const TUTAR = {
   tr:{p0:699.90,p1:1259.82,o1:1399.80,s1:139.98,p2:1721.75,o2:2099.70,s2:377.95,ek:99.90,up:119.20,upo:149.00,ucret:150.00},
   en:{p0:69.99,p1:125.98,o1:139.98,s1:14.00,p2:172.18,o2:209.97,s2:37.79,ek:9.99,up:11.92,upo:14.90,ucret:5.00}
@@ -3723,6 +3995,7 @@ TUTAR.pl = { ...TUTAR.en };
 TUTAR["pt-br"] = { ...TUTAR.en };
 TUTAR["pt-pt"] = { ...TUTAR.en };
 TUTAR.nl = { ...TUTAR.en };
+TUTAR.cs = { ...TUTAR.en };
 for (const d of DILLER) {
   const t = TUTAR[d];
   t.top = +(t.p1 + t.ek + t.up).toFixed(2);
@@ -3738,7 +4011,8 @@ const bicimDE = new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFr
 const bicimPL = new Intl.NumberFormat("pl-PL",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 const bicimPT = new Intl.NumberFormat("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 const bicimNL = new Intl.NumberFormat("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
-const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : bicimTR.format(n) + " ₺";
+const bicimCS = new Intl.NumberFormat("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
+const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : bicimTR.format(n) + " ₺";
 function tutarlariBas(){
   document.querySelectorAll("[data-tutar]").forEach(el => { el.textContent = para(TUTAR[dil][el.dataset.tutar]); });
   araGoster(araDeger);
@@ -3755,14 +4029,14 @@ function dilUygula(d, kaydet){
   document.documentElement.lang = langKod(d);
   document.title = SAYFA_BASLIK[d];
   /* Ekran görüntüleri de dile uyar: İngilizce takım gorsel/, Türkçe gorsel/tr/,
-     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/ (01.12.2026). */
+     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/ (01.12.2026). */
   document.querySelectorAll("[data-gorsel]").forEach(img => {
     img.src = KOK + (d === "en" ? "gorsel/" : "gorsel/" + d + "/") + img.dataset.gorsel;
     const a = s[img.dataset.alt];
     if (a != null) img.alt = a;
   });
   /* App Store bağlantıları: Türkçede ?locale=tr, İspanyolcada ?locale=es, Fransızcada ?locale=fr, İtalyancada ?locale=it,
-     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl */
+     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl, Çekçede ?locale=cs */
   const ek = d === "en" ? "" : "?locale=" + langKod(d);
   document.querySelectorAll("a.magaza").forEach(a => { a.href = MAGAZA + ek; });
   document.querySelectorAll("a.magaza-yorum").forEach(a => { a.href = MAGAZA + "/reviews" + ek; });
@@ -3794,7 +4068,7 @@ let araDeger = TUTAR[SAYFA_DILI].p0;
 let sureSn = 897;
 /* Sepet tutarına göre hediye çubuğu (gerçek bloktaki gift_bar / gift_won metinleri). */
 /* Paket tasarruf özeti (gerçek bloktaki paket_summary). */
-const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}` };
+const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}` };
 let seciliKart = 0;
 function tasarrufGoster(){
   const el = document.getElementById("d-tasarruf");
@@ -3811,7 +4085,8 @@ const HEDIYE = {
   pl: { esik: 130, bar: k => `Dodaj produkty za jeszcze ${k}, a torbę płócienną dostaniesz gratis`, won: "Torba płócienna gratis w tym zamówieniu" },
   "pt-br": { esik: 130, bar: k => `Adicione mais ${k} e ganhe de brinde uma bolsa de tecido`, won: "Você ganhou um brinde: bolsa de tecido" },
   "pt-pt": { esik: 130, bar: k => `Adicione mais ${k} e receba de brinde um saco de tecido`, won: "Ganhou um brinde: saco de tecido" },
-  nl: { esik: 130, bar: k => `Voeg nog ${k} toe en ontvang gratis een katoenen tas`, won: "Je hebt een katoenen tas als gratis cadeau verdiend" }
+  nl: { esik: 130, bar: k => `Voeg nog ${k} toe en ontvang gratis een katoenen tas`, won: "Je hebt een katoenen tas als gratis cadeau verdiend" },
+  cs: { esik: 130, bar: k => `Nakupte ještě za ${k} a získáte bavlněnou tašku zdarma`, won: "Získali jste bavlněnou tašku zdarma" }
 };
 function araGoster(n){
   araDeger = n; araEl.textContent = para(n);
@@ -3982,8 +4257,8 @@ function say(el){
   const adim = now => {
     const k = Math.min(1,(now - t0)/sure), e = 1 - Math.pow(1-k,3), v = Math.round(hedef*e);
     /* Türkçede yüzde işareti önde (%25), İngilizcede sonda (25%), İspanyolcada boşlukla (25 %),
-       Fransızcada ve Almancada bölünmez boşlukla (25 %), İtalyancada, Lehçede, Portekizcede ve Felemenkçede İngilizce gibi boşluksuz (25%). */
-    el.textContent = yuzde ? (dil === "tr" ? "%" + v : dil === "es" ? v + " %" : (dil === "fr" || dil === "de") ? v + "\u00a0%" : v + "%") : v;
+       Fransızcada, Almancada ve Çekçede bölünmez boşlukla (25 %), İtalyancada, Lehçede, Portekizcede ve Felemenkçede İngilizce gibi boşluksuz (25%). */
+    el.textContent = yuzde ? (dil === "tr" ? "%" + v : dil === "es" ? v + " %" : (dil === "fr" || dil === "de" || dil === "cs") ? v + "\u00a0%" : v + "%") : v;
     if (k < 1) requestAnimationFrame(adim);
   };
   requestAnimationFrame(adim);
@@ -4026,13 +4301,13 @@ addEventListener("scroll", barKontrol, { passive: true });
 /* ── ilk dil ── */
 let secili = null;
 try { secili = localStorage.getItem("codship-dil"); } catch(e){}
-/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/ ve nl/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
+/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/ ve cs/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
    o dilde diye gelir). Kökte: önce ziyaretçinin seçimi, yoksa tarayıcı dili (pt-PT → Avrupa
    Portekizcesi, öbür pt / pt-BR → Brezilya Portekizcesi). */
 if (SAYFA_DILI !== "en") secili = SAYFA_DILI;
 else if (!DILLER.includes(secili)) {
   const tarayici = (navigator.language || "en").toLowerCase();
-  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : "en";
+  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : "en";
 }
 dilSec.addEventListener("change", () => dilUygula(dilSec.value, true));
 
