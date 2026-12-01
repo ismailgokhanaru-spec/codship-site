@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="pl" href="https://cod-ship.com/pl/">
 <link rel="alternate" hreflang="pt-BR" href="https://cod-ship.com/pt-br/">
 <link rel="alternate" hreflang="pt-PT" href="https://cod-ship.com/pt-pt/">
+<link rel="alternate" hreflang="nl" href="https://cod-ship.com/nl/">
 <link rel="alternate" hreflang="x-default" href="https://cod-ship.com/">
 <link rel="icon" href="../gorsel/simge-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../gorsel/simge-192.png">
@@ -32,6 +33,7 @@
 <meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="nl_NL">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1F8A70">
 <style>
@@ -136,7 +138,7 @@
   /* 980: menü + yedi dil düğmesi + Almanca "Kostenlos installieren" 961–966 px'te barı taşırıyordu (01.12.2026). */
   @media(max-width:980px){nav{display:none}.dil{margin-left:auto}}
 
-  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste.
+  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on dil).
      Görünen hap yalnız seçili dilin kodunu gösterir; üstünde görünmez yerel <select> durur: tıklama,
      dokunma ve klavye doğrudan ona gider, liste tarayıcının/telefonun kendi menüsüyle açılır ve dil
      adlarını tam yazar ("Português (Brasil)" / "Português (Portugal)"). font-size 16px: iOS odakta
@@ -171,7 +173,8 @@
   .btn.kucuk{padding:9px 18px;font-size:14px}
   /* Dar telefonda bar: "Install free" 540 px altında gizli (dil seçici solda boşluk bırakıyor ama
      uzun çeviriler — "Zainstaluj za darmo", "Kostenlos installieren" — 540 px altında sığmıyor).
-     Dokuz dilde 314–1400 px arası 1 px adımla ölçüldü (01.12.2026, dil seçici açılır listeye geçince). */
+     Dokuz dilde 314–1400 px arası 1 px adımla ölçüldü (01.12.2026, dil seçici açılır listeye geçince); NL ile on
+     dilde on sayfada 300–1400 px arası yeniden ölçüldü: taşma ve yatay kaydırma yok (01.12.2026). */
   @media(max-width:540px){.bar .btn.kucuk{display:none}}
   @media(max-width:480px){.bar{gap:12px}}
   @media(max-width:412px){.bar{gap:8px}.logo{font-size:17px;gap:7px}.logo svg{width:28px;height:28px}.dil{padding:8px 9px}}
@@ -274,7 +277,7 @@
   .d-kart-ad{flex:1;display:flex;flex-direction:column}
   .d-kart-ad b{font-size:11.5px}
   .d-kazan{font-size:9.5px;font-weight:700;color:#1a2b27;display:flex;gap:3px}
-  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz,html[lang="de"] .d-kazan .kz,html[lang="pl"] .d-kazan .kz,html[lang="pt-BR"] .d-kazan .kz,html[lang="pt-PT"] .d-kazan .kz{order:-1}
+  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz,html[lang="de"] .d-kazan .kz,html[lang="pl"] .d-kazan .kz,html[lang="pt-BR"] .d-kazan .kz,html[lang="pt-PT"] .d-kazan .kz,html[lang="nl"] .d-kazan .kz{order:-1}
   .d-fiyat{text-align:right;display:flex;flex-direction:column;font-weight:700;font-size:11.5px}
   .d-fiyat s{font-weight:400;color:#8a9692;font-size:9.5px}
   .d-rozet{position:absolute;top:-8px;right:9px;background:#1a2b27;color:#fff;font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px}
@@ -717,7 +720,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
       <span id="dil-kod" aria-hidden="true">TR</span>
       <svg class="dil-ok" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język">
+      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal">
         <option value="tr" lang="tr" selected>Türkçe</option>
         <option value="en" lang="en">English</option>
         <option value="es" lang="es">Español</option>
@@ -727,6 +730,7 @@
         <option value="pl" lang="pl">Polski</option>
         <option value="pt-br" lang="pt-BR">Português (Brasil)</option>
         <option value="pt-pt" lang="pt-PT">Português (Portugal)</option>
+        <option value="nl" lang="nl">Nederlands</option>
       </select>
     </div>
     <a class="btn kucuk magaza" href="https://apps.shopify.com/codship-cod-form-upsells?locale=tr" data-t="nav.cta">Ücretsiz kur</a>
@@ -917,7 +921,7 @@
 
 <!-- ─────────────────── sekmeli özellik vitrini ────────────────
      Her sekmede GERÇEK ekran: docs/app-store-gorseller/yeni-2026-11-22/kaynak
-     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT), gorsel/de/s-*.webp (DE), gorsel/pl/s-*.webp (PL), gorsel/pt-br/s-*.webp (PT-BR), gorsel/pt-pt/s-*.webp (PT-PT) ve gorsel/s-*.webp (EN). Panel ekranlarında
+     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT), gorsel/de/s-*.webp (DE), gorsel/pl/s-*.webp (PL), gorsel/pt-br/s-*.webp (PT-BR), gorsel/pt-pt/s-*.webp (PT-PT), gorsel/nl/s-*.webp (NL) ve gorsel/s-*.webp (EN). Panel ekranlarında
      örnek veri var (App Store görsellerindeki takımın aynısı). -->
 <section id="ozellikler">
   <div class="kap">
@@ -3396,18 +3400,281 @@ const PT_PT = {
   "serit":["Ofertas por quantidade","Upsell e downsell","Oferta na página de agradecimento","Taxa de pagamento à cobrança","Ocultar o pagamento à cobrança com regras","Confirmação pelo WhatsApp","Testes A/B","Relatório da percentagem de entregas","Eventos do lado do servidor para a Meta e o TikTok","22 idiomas"]
 };
 
+/* Felemenkçe (01.12.2026; Hollanda + Belçika'nın Flaman bölgesi, satıcıya "je" — Shopify'ın Felemenkçe
+   arayüzü ve panel app/lib/i18n/nl.ts de öyle; "je/jouw" küçük harfle). Anahtarlar PL ile aynı; eksik
+   anahtarda üretici durur. nl/index.html `node scripts/site-dil-sayfa.mjs` ile üretilir. Terim:
+   app/lib/i18n/nl.ts (cash on delivery → "rembours": "betalen onder rembours", "remboursbestelling",
+   "rembourskosten"; checkout → "de checkout" / "Shopify-checkout" (müşteri düğmesi "Afrekenen");
+   "bedankpagina"; bundle → "bundel" ("bundelkaarten"); hediye → "cadeau"; plan → "abonnement"
+   ("Free-abonnement"); quantity offer → "staffelaanbieding"; "thema-editor"; teslim oranı →
+   "bezorgpercentage"; tahsil edilen → "geïnd geld"; Shopify admin → "Shopify-beheer"; uygulama paneli →
+   "de app"; gift card → "cadeaubon"; "bestellingstags"; "livechat-support"; "ondersteuning met voorrang";
+   "afteltimer"). Free/Growth/Pro çevrilmez; upsell/downsell/order bump İngilizce. Demo telefonundaki
+   yazılar gerçek bloğun extensions/cod-form/locales/nl.json ve extensions/cod-thankyou/locales/nl.json
+   metinleri ("Kies je bundel", "1 stuk" / "2 st.", "Bespaar 10%", "Afrekenen", "Nee bedankt, naar de
+   checkout", paket_summary "Je totale voordeel op deze bestelling: …"). Yüzde boşluksuz (10%, 25%);
+   avro önde, virgül ve bölünmez boşlukla (€ 69,99; useGrouping yok). Tırnak ‘…’ (panel gibi). */
+const NL = {
+  "demo.zaman":"Aanbieding eindigt over",
+  "demo.hediye":"Voeg nog € 60,01 toe en ontvang gratis een katoenen tas",
+  "fact.n4":"25%",
+  "nav.feat":"Functies",
+  "nav.how":"Zo werkt het",
+  "nav.price":"Prijzen",
+  "nav.reviews":"Reviews",
+  "nav.faq":"FAQ",
+  "nav.cta":"Gratis installeren",
+  "hero.badge":"Beschikbaar in de Shopify App Store",
+  "hero.rating":"<b>5,0</b> · 4 reviews",
+  "hero.h1":"<span class=\"vurgu\">Grotere bestellingen</span> van elke klant die onder rembours betaalt.",
+  "hero.sub":"Staffelkortingen, upsells en gratis cadeaus op je productpagina. Rembourskosten, regels die rembours verbergen en bestelbevestiging via WhatsApp na de aankoop. Elke bestelling loopt nog steeds via de standaard Shopify-checkout.",
+  "hero.cta1":"Gratis installeren in Shopify",
+  "hero.cta2":"Bekijk de functies",
+  "hero.g1":"Gratis tot 60 bestellingen per maand",
+  "hero.g2":"Geen installatiekosten",
+  "hero.g3":"Klantgegevens blijven in de Shopify-checkout",
+  "demo.c1":"Staffelaanbieding",
+  "demo.c2":"Order bump",
+  "demo.c3":"Upsell-venster",
+  "demo.c4":"Shopify-checkout",
+  "demo.c5":"Kosten + bevestiging via WhatsApp",
+  "demo.h":"Kies je bundel",
+  "demo.sub":"Betalen onder rembours kan bij de checkout.",
+  "demo.k1":"1 stuk",
+  "demo.r1":"Bespaar 10%",
+  "demo.k2":"2 st.",
+  "demo.kazan":"Bespaar",
+  "demo.r2":"Bespaar 18%",
+  "demo.k3":"3 st.",
+  "demo.kazan2":"Bespaar",
+  "demo.ek":"Voeg een verzorgingsset toe",
+  "demo.ekAlt":"Speciale prijs alleen voor deze bestelling",
+  "demo.ara":"Subtotaal",
+  "demo.kargo":"Verzendkosten worden berekend bij de checkout.",
+  "demo.btn":"Afrekenen",
+  "demo.trust":"Je vult je bezorggegevens in bij de checkout.",
+  "demo.upH":"Neem dit er ook bij, 20% korting",
+  "demo.upP":"Speciale prijs alleen voor deze bestelling. Eén tik voegt het toe aan je winkelwagen en brengt je naar de checkout.",
+  "demo.upT":"Aanbieding eindigt over",
+  "demo.upU":"Set bamboe lepels",
+  "demo.upR":"20% korting",
+  "demo.upY":"Ja, toevoegen",
+  "demo.upN":"Nee bedankt, naar de checkout",
+  "demo.co":"Shopify-checkout",
+  "demo.coIletisim":"Contact",
+  "demo.coTeslimat":"Bezorging",
+  "demo.coNot":"Hier vult de klant zijn gegevens in, in het eigen formulier van Shopify.",
+  "demo.coOdeme":"Betaling",
+  "demo.coKart":"Creditcard",
+  "demo.coKapida":"Rembours",
+  "demo.coKapidaNot":"Je betaalt bij levering. Er worden rembourskosten aan je bestelling toegevoegd.",
+  "demo.coToplam":"Totaal",
+  "demo.coBtn":"Bestelling plaatsen",
+  "demo.tyNo":"Bestelling #1042",
+  "demo.ty":"Bedankt!",
+  "demo.tyUcret":"Rembourskosten",
+  "demo.tyToplam":"Totaal te betalen bij levering",
+  "demo.tyBaslik":"Betalen bij levering",
+  "demo.tyMetin":"Je betaalt deze bestelling bij levering. Er zijn rembourskosten toegevoegd, dus houd het totaalbedrag klaar voor de bezorger.",
+  "demo.waT":"Bevestig je bestelling via WhatsApp",
+  "demo.waP":"Bevestig met één tik, zodat we je bestelling snel kunnen klaarmaken.",
+  "demo.waB":"Bevestigen via WhatsApp",
+  "demo.a1":"Productpagina",
+  "demo.a2":"Upsell",
+  "demo.a3":"Checkout",
+  "demo.a4":"Bedankpagina",
+  "fact.f1":"talen voor het blok op de productpagina",
+  "fact.f2":"talen in de app",
+  "fact.f3":"bestellingen per maand in het Free-abonnement",
+  "fact.f4":"korting bij jaarlijkse betaling",
+  "how.eyebrow":"Zo werkt het",
+  "how.title":"Live in drie stappen. Je bestelproces verandert niet.",
+  "how.sub":"Codship vervangt je checkout niet. Het verkoopt de aanbieding op de productpagina en geeft de bestelling door aan Shopify.",
+  "how.s1t":"Installeer de app via de Shopify App Store",
+  "how.s1p":"Installatie met één klik. Gratis tot 60 bestellingen per maand; betaalde abonnementen komen op je Shopify-factuur.",
+  "how.s2t":"Stel je aanbiedingen in",
+  "how.s2p":"Stel in de app staffels, een extra product en het upsell-venster in; voeg in de thema-editor het blok toe aan je productpagina. Geen code nodig.",
+  "how.s3t":"De bestelling wordt afgerond in Shopify",
+  "how.s3p":"De klant kiest in de Shopify-checkout voor rembours en plaatst de bestelling. Bezorgde bestellingen en geïnd geld volg je in de app.",
+  "feat.eyebrow":"Functies",
+  "feat.title":"Alles wat een winkel met rembours nodig heeft, in één app",
+  "feat.sub":"Klanten kiezen de aanbieding op de productpagina en ronden af in de Shopify-checkout. Je ziet welke campagnes bestellingen opleveren die echt worden bezorgd.",
+  "tab.t1":"Staffelaanbiedingen",
+  "tab.t2":"Upsell en downsell",
+  "tab.t3":"Bedankpagina",
+  "tab.t4":"Rembourskosten",
+  "tab.t5":"Verbergen met regels",
+  "tab.t6":"Analyse en A/B-test",
+  "tab.t7":"Bevestiging via WhatsApp",
+  "tab.p1h":"Bundelkaarten die de besparing meteen laten zien",
+  "tab.p1p":"Klanten kiezen 1, 2 of 3 stuks en elke kaart toont de korting en hoeveel ze besparen. Eén knop zet de bundel in de winkelwagen en opent de Shopify-checkout.",
+  "tab.p1b1":"Staffelkortingen, kortingsbadge en een regel met de besparing",
+  "tab.p1b2":"Een niet-aangevinkt vakje met een extra product (order bump) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"Gratis cadeaus in bundels, afteltimer en eigen kleuren <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"Bied nog een product aan op weg naar de checkout",
+  "tab.p2p":"Tikt de klant op de knop naar de checkout, dan biedt een venster een product met korting aan. Slaat de klant het af, dan verschijnt een tweede, goedkopere aanbieding (downsell). Een geaccepteerd product gaat in dezelfde winkelwagen mee naar de checkout.",
+  "tab.p2b1":"Afteltimer en variantkeuze",
+  "tab.p2b2":"Downsell na een weigering",
+  "tab.p2b3":"Cadeau vanaf een winkelwagenbedrag, met voortgangsbalk",
+  "tab.p3h":"Een tweede kans na de bestelling, op de bedankpagina",
+  "tab.p3p":"Na het plaatsen van de bestelling verschijnt op de bedankpagina een speciale aanbieding. Eén tik voegt het product toe aan dezelfde bestelling; de klant betaalt het bij levering, samen met de bestelling.",
+  "tab.p3b1":"Toegevoegd aan dezelfde bestelling, zonder aparte zending",
+  "tab.p3b2":"Afteltimer voor de aanbieding",
+  "tab.p3b3":"De rembourskosten en het te betalen bedrag worden op dezelfde pagina uitgelegd",
+  "tab.url3":"Bedankpagina",
+  "tab.p4h":"Kosten op onbetaalde remboursbestellingen",
+  "tab.p4p":"Stel vaste of procentuele kosten in. Ze worden alleen toegevoegd aan onbetaalde bestellingen onder rembours, nooit aan bestellingen die online zijn betaald. Op de bedankpagina ziet de klant wat hij aan de bezorger moet betalen.",
+  "tab.p4b1":"Gratis vanaf een bestelbedrag dat je zelf kiest",
+  "tab.p4b2":"De kosten staan op de bedankpagina en in de beschrijving van de betaalmethode",
+  "tab.p4b3":"Koppel rembours eventueel aan een betaalde verzendoptie in Shopify",
+  "tab.p5h":"Verberg rembours waar je het niet wilt",
+  "tab.p5p":"Rembours wordt in de Shopify-checkout verborgen op basis van collecties in de winkelwagen, bestelbedrag, land, cadeaubonnen of het gekozen verzendtarief. Risicovolle bestellingen worden tegengehouden voordat ze ontstaan.",
+  "tab.p5b1":"Minimaal en maximaal bestelbedrag",
+  "tab.p5b2":"Product, collectie, land, korting en meer",
+  "tab.p5b3":"Regels draaien in de checkout, op de eigen infrastructuur van Shopify",
+  "tab.p6h":"Zie geïnd geld, niet alleen bestellingen",
+  "tab.p6p":"Advertentieplatforms tellen bestellingen; pas de bezorging laat zien of het geld binnen is. Codship toont bezorgde, onderweg zijnde, wachtende en geweigerde bestellingen, omzet uit aanbiedingen en de campagne waar elke bestelling vandaan kwam.",
+  "tab.p6b1":"Bezorgpercentage en geïnd geld per campagne",
+  "tab.p6b2":"A/B-test met twee versies van het blok; de winnaar wordt bepaald bij 95% betrouwbaarheid",
+  "tab.p6b3":"Automatische bestellingstags op remboursbestellingen",
+  "tab.p7h":"Laat bestellingen bevestigen via WhatsApp",
+  "tab.p7p":"Klanten die onder rembours betalen, zien een knop op de bedankpagina. Die opent een kant-en-klaar bericht naar het WhatsApp-nummer van je winkel, met het bestelnummer, de artikelen en het bedrag dat bij levering betaald moet worden. Een klant die het verstuurt, heeft de bestelling bevestigd.",
+  "tab.p7b1":"Nepbestellingen herken je makkelijk",
+  "tab.p7b2":"Je stelt de tekst van het bericht en de knop zelf in",
+  "tab.p7b3":"Inbegrepen in het Free-abonnement",
+  "tab.url7":"Bedankpagina",
+  "dash.eyebrow":"Beheer",
+  "dash.title":"Zie welke aanbiedingen echt geld opleveren",
+  "dash.sub":"Geïnd geld, omzet uit aanbiedingen, toegevoegde rembourskosten en bezorgpercentage. De app is beschikbaar in 21 talen, waaronder het Nederlands.",
+  "dash.k1t":"Klantgegevens blijven in Shopify",
+  "dash.k1p":"Het blok vraagt nooit om een naam, telefoonnummer of adres. Klanten vullen die in bij de Shopify-checkout; de bestelling verschijnt als een gewone Shopify-bestelling.",
+  "dash.k2t":"Gebeurtenissen via de server voor Meta en TikTok",
+  "dash.k2p":"Conversiegebeurtenissen worden ook via de server verstuurd, niet alleen via de browser, zodat je advertentieplatform geen bestellingen mist. <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"Livechat-support",
+  "dash.k3p":"Livechat met support in de app bij elk abonnement, plus ondersteuning met voorrang bij Pro.",
+  "int.eyebrow":"Werkt met",
+  "int.title":"Gebouwd op de standaardonderdelen van Shopify",
+  "int.sub":"Het thema, de checkout en de bedankpagina zijn van Shopify; Codship sluit erop aan in plaats van ze te vervangen.",
+  "int.e1t":"Thema-editor",
+  "int.e1p":"Het blok wordt als app-blok aan de productpagina toegevoegd en neemt de stijl van je thema over.",
+  "int.e2t":"Shopify-checkout",
+  "int.e2p":"Klantgegevens en betaling blijven in Shopify. Remboursregels draaien in de checkout, op de infrastructuur van Shopify.",
+  "int.e3t":"Bedankpagina",
+  "int.e3p":"De uitleg over de kosten, de aanbieding om iets aan de bestelling toe te voegen en de WhatsApp-knop staan op de bedankpagina van Shopify.",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"De aankoopgebeurtenis gaat via de server naar Meta. <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"De aankoopgebeurtenis gaat via de server naar TikTok. <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"Klanten bevestigen hun bestelling met een kant-en-klaar bericht naar het WhatsApp-nummer van je winkel.",
+  "int.lang":"Het blok opent in de taal van je webwinkel (22 talen, waaronder Arabisch van rechts naar links); de app zelf is beschikbaar in 21 talen.",
+  "rev.eyebrow":"Reviews",
+  "rev.title":"Wat winkels zeggen",
+  "rev.score":"<b>5,0</b> · 4 reviews in de Shopify App Store",
+  "rev.five1":"5 van 5",
+  "rev.r1":"Turkije · 16 november 2026",
+  "rev.five2":"5 van 5",
+  "rev.r2":"Verenigd Koninkrijk · 14 november 2026",
+  "rev.five3":"5 van 5",
+  "rev.r3":"Turkije · 16 november 2026",
+  "rev.note":"Reviews worden precies getoond zoals ze in de Shopify App Store zijn geschreven (in het Turks).",
+  "rev.link":"Alle reviews in de App Store",
+  "price.eyebrow":"Prijzen",
+  "price.title":"Begin gratis. Stap over als je groeit.",
+  "price.sub":"Gefactureerd door Shopify in USD, op je bestaande Shopify-factuur. Geen installatiekosten.",
+  "price.monthly":"Maandelijks",
+  "price.yearly":"Jaarlijks",
+  "price.save":"25% korting",
+  "price.p0name":"Free",
+  "price.p0q":"60 bestellingen per maand",
+  "price.p0f1":"Staffelaanbiedingen en bundelkaarten",
+  "price.p0f2":"Upsell, downsell en aanbieding op de bedankpagina",
+  "price.p0f3":"Cadeau vanaf een winkelwagenbedrag",
+  "price.p0f4":"Rembourskosten en regels om rembours te beperken",
+  "price.p0f5":"Knop voor bestelbevestiging via WhatsApp",
+  "price.p0f6":"Automatische bestellingstags, betaalstatus",
+  "price.p0f7":"A/B-tests en livechat-support",
+  "price.cta0":"Gratis installeren",
+  "price.badge":"Voor groeiende winkels",
+  "price.mo":"/mnd",
+  "price.yr":"/jaar",
+  "price.eq1":"Komt neer op $7.50 per maand",
+  "price.p1q":"420 bestellingen per maand",
+  "price.p1f1":"Alles uit Free",
+  "price.p1f2":"Order bump (vakje met extra product)",
+  "price.p1f3":"Gratis cadeaus in bundels en eigen kleuren",
+  "price.p1f4":"Gebeurtenissen via de server voor Meta en TikTok",
+  "price.cta1":"Installeren en Growth kiezen",
+  "price.mo2":"/mnd",
+  "price.yr2":"/jaar",
+  "price.eq2":"Komt neer op $21.00 per maand",
+  "price.p2q":"Onbeperkt bestellingen",
+  "price.p2f1":"Alles uit Growth",
+  "price.p2f2":"Geen kosten voor extra bestellingen",
+  "price.p2f3":"Ondersteuning met voorrang",
+  "price.cta2":"Installeren en Pro kiezen",
+  "price.note":"<b>Boven je maandlimiet:</b> bij maandelijkse Growth kost elke bestelling boven 420 $0.05, met een maximum van $50. Pro heeft geen bestellimiet en geen kosten voor extra bestellingen. Free en jaarabonnementen rekenen nooit kosten voor extra bestellingen; is het tegoed op, dan is het blok tot het einde van de maand verborgen en kopen klanten gewoon verder via de normale winkelwagen en checkout.",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"Veelgestelde vragen",
+  "faq.q1":"Verzamelt de app gegevens van mijn klanten?",
+  "faq.a1":"Nee. Het blok vraagt nooit om een naam, telefoonnummer, e-mailadres of adres. Klanten vullen die in bij de Shopify-checkout, in het eigen formulier van Shopify. Voor rapporten bewaart de app alleen het bestelnummer, het bedrag, de gekozen aanbieding en het bezorgresultaat.",
+  "faq.q2":"Zien bestellingen er in Shopify gewoon normaal uit?",
+  "faq.a2":"Ja. De klant plaatst de bestelling in de Shopify-checkout door voor rembours te kiezen; Codship maakt geen bestellingen aan. Ze verschijnen in je bestellijst, je rapporten en je orderverwerking zoals elke andere bestelling.",
+  "faq.q3":"Staan de rembourskosten in het totaal van de checkout?",
+  "faq.a3":"Shopify laat apps het totaal in de checkout niet wijzigen. Codship voegt de kosten een paar seconden na het plaatsen als aparte regel toe aan de remboursbestelling; de klant ziet de kosten in de beschrijving van de betaalmethode en op de bedankpagina. Wil je dat liever anders, dan kun je rembours koppelen aan een betaalde verzendoptie die je in Shopify aanmaakt; de kosten staan dan in de checkout als verzending.",
+  "faq.q4":"Waar wordt rembours gekozen?",
+  "faq.a4":"In de Shopify-checkout. Je zet de handmatige betaalmethode ‘Rembours (COD)’ aan in de betalingsinstellingen van je winkel, en de klant kiest die in de checkout. Codship verwerkt geen betalingen.",
+  "faq.q5":"Moet ik kunnen programmeren om het in te stellen?",
+  "faq.a5":"Nee. Installeer de app via de App Store, stel in de app je aanbiedingen in en voeg in de thema-editor het blok toe aan je productpagina. De app leidt je stap voor stap door de instellingen.",
+  "faq.q6":"Wat gebeurt er als ik de limiet van mijn abonnement bereik?",
+  "faq.a6":"Bij maandelijkse Growth gaan bestellingen gewoon door voor $0.05 per bestelling, met een maximum van $50. Pro heeft geen bestellimiet. Bij Free en jaarlijkse Growth is het blok tot het einde van de maand verborgen en kopen klanten verder via de normale winkelwagen en checkout. Hoe dan ook gaat er geen verkoop verloren.",
+  "faq.q7":"Is er een gratis proefperiode?",
+  "faq.a7":"Betaalde abonnementen hebben geen proefperiode; het Free-abonnement heeft wel geen tijdslimiet en bevat alle basisfuncties tot 60 bestellingen per maand. Stap in de app over naar Growth of Pro wanneer je er klaar voor bent.",
+  "faq.q8":"Welke talen worden ondersteund?",
+  "faq.a8":"De app is beschikbaar in 21 talen en het blok dat je klanten zien in 22, waaronder Nederlands en Arabisch (van rechts naar links).",
+  "faq.q9":"Hoe zeg ik op?",
+  "faq.a9":"Verwijder de app in je Shopify-beheer. Shopify zegt het abonnement zelf op; je hoeft niet te mailen en er is geen opzegtermijn.",
+  "close.title":"Haal meer uit elke remboursbestelling",
+  "close.sub":"Gratis tot 60 bestellingen per maand. Geen installatiekosten, geen code; je bestelproces blijft in Shopify.",
+  "close.cta":"Gratis installeren in Shopify",
+  "foot.tag":"Aanbiedingen en upsells voor Shopify-winkels met rembours.",
+  "foot.product":"Product",
+  "foot.feat":"Functies",
+  "foot.price":"Prijzen",
+  "foot.legal":"Juridisch",
+  "foot.l1":"Privacybeleid",
+  "foot.l2":"Verwerkersovereenkomst (DPA)",
+  "foot.l3":"Hoe we gegevens verwerken",
+  "foot.l4":"Gegevensverzoek",
+  "foot.contact":"Contact",
+  "foot.copy":"© 2026 Codship. Niet gelieerd aan of goedgekeurd door Shopify Inc. Shopify is een handelsmerk van Shopify Inc.",
+  "alt.blok":"Bundelkaarten, vakje met extra product en afrekenknop op de productpagina",
+  "alt.upsell":"Live voorbeeld van het upsell-venster: de aanbieding en de tweede aanbieding na een weigering",
+  "alt.hediye":"Cadeau vanaf een winkelwagenbedrag: voor en na de drempel",
+  "alt.tesekkur":"Speciale aanbieding voor de bestelling op de bedankpagina",
+  "alt.ucret":"Instellingen voor rembourskosten en voorbeeld van de bedankpagina in de app",
+  "alt.ucretOn":"Rembourskosten en het te betalen bedrag op de bedankpagina",
+  "alt.kurallar":"Lijst met regels die rembours verbergen",
+  "alt.analitik":"Analyse: geïnd geld, bezorgresultaten, bestellingen per dag",
+  "alt.kaynaklar":"Waar bestellingen vandaan komen: bezorgpercentage per bron",
+  "alt.whatsapp":"Knop ‘Bevestigen via WhatsApp’ op de bedankpagina",
+  "alt.pano":"Codship-overzicht: bestellingen, geïnd, omzet uit aanbiedingen, bezorgpercentage",
+  "alt.abtest":"A/B-test: twee versies en de winnaar",
+  "serit":["Staffelaanbiedingen","Upsell en downsell","Aanbieding op de bedankpagina","Rembourskosten","Rembours verbergen met regels","Bevestiging via WhatsApp","A/B-tests","Rapport over het bezorgpercentage","Gebeurtenissen via de server voor Meta en TikTok","22 talen"]
+};
+
 const MAGAZA = "https://apps.shopify.com/codship-cod-form-upsells";
 
 /* Sayfanın kendi dili HTML'de yazılı: kök sayfa (index.html) İngilizce,
    tr/index.html Türkçe, es/index.html İspanyolca, fr/index.html Fransızca,
    it/index.html İtalyanca, de/index.html Almanca, pl/index.html Lehçe, pt-br/index.html
-   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi. Dil sayfaları
+   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe. Dil sayfaları
    elle yazılmaz; bu dosyadan `node scripts/site-dil-sayfa.mjs` ile üretilir (README).
-   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR ve PT_PT sözlükleri
+   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT ve NL sözlükleri
    yukarıda; dil sayfalarında İngilizce metin üretici tarafından
    EN_HAZIR'a gömülür. Dil anahtarı klasör adıyla aynı, küçük harf ("pt-br");
    <html lang>, hreflang ve App Store ?locale= için BCP 47 yazımı ("pt-BR") LANG_KOD'dan. */
-const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt"];
+const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl"];
 const LANG_KOD = { "pt-br": "pt-BR", "pt-pt": "pt-PT" };
 const langKod = d => LANG_KOD[d] || d;
 /* Dil seçicideki kısa kod (görünen hap). */
@@ -3420,8 +3687,8 @@ const EN_HAZIR = {"nav.feat":"Features","nav.how":"How it works","nav.price":"Pr
 const TOPLANAN = {};
 document.querySelectorAll("[data-t]").forEach(el => { TOPLANAN[el.dataset.t] = el.innerHTML; });
 document.querySelectorAll("[data-alt]").forEach(el => { TOPLANAN[el.dataset.alt] = el.alt; });
-const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT };
-const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit };
+const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL };
+const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit };
 
 const SAYFA_BASLIK = {
   en: "Codship — COD fees, quantity offers and upsells for Shopify",
@@ -3432,7 +3699,8 @@ const SAYFA_BASLIK = {
   de: "Codship — Nachnahme auf Shopify: Mengenangebote und Upsells",
   pl: "Codship — Płatność przy odbiorze w Shopify: oferty ilościowe i upsell",
   "pt-br": "Codship — Pagamento na entrega na Shopify: ofertas por quantidade e upsells",
-  "pt-pt": "Codship — Pagamento à cobrança na Shopify: ofertas por quantidade e upsells"
+  "pt-pt": "Codship — Pagamento à cobrança na Shopify: ofertas por quantidade e upsells",
+  nl: "Codship — Rembours in Shopify: staffelaanbiedingen en upsells"
 };
 
 /* ── demo tutarları ─────────────────────────────────────────
@@ -3441,7 +3709,8 @@ const SAYFA_BASLIK = {
    (69,99 €); Fransızcada, İtalyancada ve Almancada da aynı rakamlar, avro,
    virgül ve bölünmez boşluk (69,99 €). Lehçede aynı rakamlar, złoty, virgül ve
    bölünmez boşluk (69,99 zł). Brezilya Portekizcesinde aynı rakamlar, real önde ve bölünmez
-   boşlukla (R$ 69,99); Avrupa Portekizcesinde avro sonda (69,99 €). Hesaplar: 2 adet %10, 3 adet %18 indirim. */
+   boşlukla (R$ 69,99); Avrupa Portekizcesinde avro sonda (69,99 €). Felemenkçede aynı rakamlar,
+   avro önde, virgül ve bölünmez boşluk (€ 69,99). Hesaplar: 2 adet %10, 3 adet %18 indirim. */
 const TUTAR = {
   tr:{p0:699.90,p1:1259.82,o1:1399.80,s1:139.98,p2:1721.75,o2:2099.70,s2:377.95,ek:99.90,up:119.20,upo:149.00,ucret:150.00},
   en:{p0:69.99,p1:125.98,o1:139.98,s1:14.00,p2:172.18,o2:209.97,s2:37.79,ek:9.99,up:11.92,upo:14.90,ucret:5.00}
@@ -3453,6 +3722,7 @@ TUTAR.de = { ...TUTAR.en };
 TUTAR.pl = { ...TUTAR.en };
 TUTAR["pt-br"] = { ...TUTAR.en };
 TUTAR["pt-pt"] = { ...TUTAR.en };
+TUTAR.nl = { ...TUTAR.en };
 for (const d of DILLER) {
   const t = TUTAR[d];
   t.top = +(t.p1 + t.ek + t.up).toFixed(2);
@@ -3467,7 +3737,8 @@ const bicimIT = new Intl.NumberFormat("it-IT",{minimumFractionDigits:2,maximumFr
 const bicimDE = new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 const bicimPL = new Intl.NumberFormat("pl-PL",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 const bicimPT = new Intl.NumberFormat("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
-const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : bicimTR.format(n) + " ₺";
+const bicimNL = new Intl.NumberFormat("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
+const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : bicimTR.format(n) + " ₺";
 function tutarlariBas(){
   document.querySelectorAll("[data-tutar]").forEach(el => { el.textContent = para(TUTAR[dil][el.dataset.tutar]); });
   araGoster(araDeger);
@@ -3484,14 +3755,14 @@ function dilUygula(d, kaydet){
   document.documentElement.lang = langKod(d);
   document.title = SAYFA_BASLIK[d];
   /* Ekran görüntüleri de dile uyar: İngilizce takım gorsel/, Türkçe gorsel/tr/,
-     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/ (01.12.2026). */
+     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/ (01.12.2026). */
   document.querySelectorAll("[data-gorsel]").forEach(img => {
     img.src = KOK + (d === "en" ? "gorsel/" : "gorsel/" + d + "/") + img.dataset.gorsel;
     const a = s[img.dataset.alt];
     if (a != null) img.alt = a;
   });
   /* App Store bağlantıları: Türkçede ?locale=tr, İspanyolcada ?locale=es, Fransızcada ?locale=fr, İtalyancada ?locale=it,
-     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT */
+     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl */
   const ek = d === "en" ? "" : "?locale=" + langKod(d);
   document.querySelectorAll("a.magaza").forEach(a => { a.href = MAGAZA + ek; });
   document.querySelectorAll("a.magaza-yorum").forEach(a => { a.href = MAGAZA + "/reviews" + ek; });
@@ -3523,7 +3794,7 @@ let araDeger = TUTAR[SAYFA_DILI].p0;
 let sureSn = 897;
 /* Sepet tutarına göre hediye çubuğu (gerçek bloktaki gift_bar / gift_won metinleri). */
 /* Paket tasarruf özeti (gerçek bloktaki paket_summary). */
-const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}` };
+const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}` };
 let seciliKart = 0;
 function tasarrufGoster(){
   const el = document.getElementById("d-tasarruf");
@@ -3539,7 +3810,8 @@ const HEDIYE = {
   de: { esik: 130, bar: k => `Noch ${k} hinzufügen und eine Stofftasche gratis erhalten`, won: "Eine Stofftasche gratis dazu erhalten" },
   pl: { esik: 130, bar: k => `Dodaj produkty za jeszcze ${k}, a torbę płócienną dostaniesz gratis`, won: "Torba płócienna gratis w tym zamówieniu" },
   "pt-br": { esik: 130, bar: k => `Adicione mais ${k} e ganhe de brinde uma bolsa de tecido`, won: "Você ganhou um brinde: bolsa de tecido" },
-  "pt-pt": { esik: 130, bar: k => `Adicione mais ${k} e receba de brinde um saco de tecido`, won: "Ganhou um brinde: saco de tecido" }
+  "pt-pt": { esik: 130, bar: k => `Adicione mais ${k} e receba de brinde um saco de tecido`, won: "Ganhou um brinde: saco de tecido" },
+  nl: { esik: 130, bar: k => `Voeg nog ${k} toe en ontvang gratis een katoenen tas`, won: "Je hebt een katoenen tas als gratis cadeau verdiend" }
 };
 function araGoster(n){
   araDeger = n; araEl.textContent = para(n);
@@ -3710,7 +3982,7 @@ function say(el){
   const adim = now => {
     const k = Math.min(1,(now - t0)/sure), e = 1 - Math.pow(1-k,3), v = Math.round(hedef*e);
     /* Türkçede yüzde işareti önde (%25), İngilizcede sonda (25%), İspanyolcada boşlukla (25 %),
-       Fransızcada ve Almancada bölünmez boşlukla (25 %), İtalyancada, Lehçede ve Portekizcede İngilizce gibi boşluksuz (25%). */
+       Fransızcada ve Almancada bölünmez boşlukla (25 %), İtalyancada, Lehçede, Portekizcede ve Felemenkçede İngilizce gibi boşluksuz (25%). */
     el.textContent = yuzde ? (dil === "tr" ? "%" + v : dil === "es" ? v + " %" : (dil === "fr" || dil === "de") ? v + "\u00a0%" : v + "%") : v;
     if (k < 1) requestAnimationFrame(adim);
   };
@@ -3754,13 +4026,13 @@ addEventListener("scroll", barKontrol, { passive: true });
 /* ── ilk dil ── */
 let secili = null;
 try { secili = localStorage.getItem("codship-dil"); } catch(e){}
-/* tr/, es/, fr/, it/, de/, pl/, pt-br/ ve pt-pt/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
+/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/ ve nl/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
    o dilde diye gelir). Kökte: önce ziyaretçinin seçimi, yoksa tarayıcı dili (pt-PT → Avrupa
    Portekizcesi, öbür pt / pt-BR → Brezilya Portekizcesi). */
 if (SAYFA_DILI !== "en") secili = SAYFA_DILI;
 else if (!DILLER.includes(secili)) {
   const tarayici = (navigator.language || "en").toLowerCase();
-  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : "en";
+  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : "en";
 }
 dilSec.addEventListener("change", () => dilUygula(dilSec.value, true));
 
