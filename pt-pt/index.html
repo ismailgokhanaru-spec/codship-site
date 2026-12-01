@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="nl" href="https://cod-ship.com/nl/">
 <link rel="alternate" hreflang="cs" href="https://cod-ship.com/cs/">
 <link rel="alternate" hreflang="vi" href="https://cod-ship.com/vi/">
+<link rel="alternate" hreflang="th" href="https://cod-ship.com/th/">
 <link rel="alternate" hreflang="x-default" href="https://cod-ship.com/">
 <link rel="icon" href="../gorsel/simge-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../gorsel/simge-192.png">
@@ -38,6 +39,7 @@
 <meta property="og:locale:alternate" content="nl_NL">
 <meta property="og:locale:alternate" content="cs_CZ">
 <meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="th_TH">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1F8A70">
 <style>
@@ -103,6 +105,22 @@
     display:inline-block;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
     color:var(--yesil);margin-bottom:14px;
   }
+  /* Tayca (01.12.2026). Yazı tipi: sayfanın yığınında Tay harfi olan ad yok; tarayıcıya bırakmak yerine sistemdeki Tay
+     yazı tipi açıkça yazıldı (macOS/iOS Sukhumvit Set / Thonburi, Windows Leelawadee UI, Android Noto Sans Thai; dış font
+     yüklenmez). Tay ünlü ve ton işaretleri (ั ี ่ ้ ๊) harfin üstüne yığılır, ุ ู altına iner: başlıkların 1.12 satır yüksekliği
+     ve eksi harf aralığı işaretleri üst satıra bindiriyor → th'de 1.4 ve 0. Degrade başlık (.vurgu, background-clip:text):
+     boyanan alan satır içi kutunun yüksekliği kadar, o da ilk yazı tipinin (SF) ölçüsünden geliyor; 64 px'te Tay ton işaretleri
+     ~6 px yukarı, ุ ู ~5 px aşağı taşıyor ve "สั่งซื้อ"nun ่ ้ işaretleri görünmüyordu → th'de dikey iç boşluk .15em (satır
+     yerleşimini değiştirmez, yalnız boyanan alanı büyütür). Satır kırma tarayıcının Tay sözlüğünde
+     (word-break: keep-all kullanılmaz; Tayca'da kelime arası boşluk yok). */
+  html[lang="th"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans Thai",Helvetica,Arial,sans-serif}
+  html[lang="th"] :is(h1,h2,h3){line-height:1.4;letter-spacing:0}
+  html[lang="th"] .vurgu{padding-block:.15em}
+  /* Sekme ve dönem düğmelerindeki `font:… inherit` kısaltması geçersiz (inherit kısaltmada aile olamaz), düğmeler tarayıcının
+     Arial'ına düşüyor; Arial'da Tay harfi yok, Tayca sekmeler sayfadan farklı (ilmekli) bir Tay yazı tipiyle çıkıyordu → th'de
+     aile sayfadan gelir. Boyut/kalınlık öbür dillerle aynı kalsın diye yalnız aile. */
+  html[lang="th"] :is(.sekme,.donem button){font-family:inherit}
+  html[lang="th"] .ust-yazi{letter-spacing:.02em}
 
   /* ── hareket ───────────────────────────────────────── */
   .gorun{
@@ -142,7 +160,7 @@
   /* 980: menü + yedi dil düğmesi + Almanca "Kostenlos installieren" 961–966 px'te barı taşırıyordu (01.12.2026). */
   @media(max-width:980px){nav{display:none}.dil{margin-left:auto}}
 
-  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir, VI ile on iki dil).
+  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir, VI ile on iki, TH ile on üç dil).
      Görünen hap yalnız seçili dilin kodunu gösterir; üstünde görünmez yerel <select> durur: tıklama,
      dokunma ve klavye doğrudan ona gider, liste tarayıcının/telefonun kendi menüsüyle açılır ve dil
      adlarını tam yazar ("Português (Brasil)" / "Português (Portugal)"). font-size 16px: iOS odakta
@@ -282,7 +300,7 @@
   .d-kart-ad{flex:1;display:flex;flex-direction:column}
   .d-kart-ad b{font-size:11.5px}
   .d-kazan{font-size:9.5px;font-weight:700;color:#1a2b27;display:flex;gap:3px}
-  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz,html[lang="de"] .d-kazan .kz,html[lang="pl"] .d-kazan .kz,html[lang="pt-BR"] .d-kazan .kz,html[lang="pt-PT"] .d-kazan .kz,html[lang="nl"] .d-kazan .kz,html[lang="cs"] .d-kazan .kz,html[lang="vi"] .d-kazan .kz{order:-1}
+  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz,html[lang="de"] .d-kazan .kz,html[lang="pl"] .d-kazan .kz,html[lang="pt-BR"] .d-kazan .kz,html[lang="pt-PT"] .d-kazan .kz,html[lang="nl"] .d-kazan .kz,html[lang="cs"] .d-kazan .kz,html[lang="vi"] .d-kazan .kz,html[lang="th"] .d-kazan .kz{order:-1}
   .d-fiyat{text-align:right;display:flex;flex-direction:column;font-weight:700;font-size:11.5px}
   .d-fiyat s{font-weight:400;color:#8a9692;font-size:9.5px}
   .d-rozet{position:absolute;top:-8px;right:9px;background:#1a2b27;color:#fff;font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px}
@@ -725,7 +743,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
       <span id="dil-kod" aria-hidden="true">PT-PT</span>
       <svg class="dil-ok" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal / Jazyk / Ngôn ngữ">
+      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal / Jazyk / Ngôn ngữ / ภาษา">
         <option value="tr" lang="tr">Türkçe</option>
         <option value="en" lang="en">English</option>
         <option value="es" lang="es">Español</option>
@@ -738,6 +756,7 @@
         <option value="nl" lang="nl">Nederlands</option>
         <option value="cs" lang="cs">Čeština</option>
         <option value="vi" lang="vi">Tiếng Việt</option>
+        <option value="th" lang="th">ไทย</option>
       </select>
     </div>
     <a class="btn kucuk magaza" href="https://apps.shopify.com/codship-cod-form-upsells?locale=pt-PT" data-t="nav.cta">Instalar grátis</a>
@@ -928,7 +947,7 @@
 
 <!-- ─────────────────── sekmeli özellik vitrini ────────────────
      Her sekmede GERÇEK ekran: docs/app-store-gorseller/yeni-2026-11-22/kaynak
-     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT), gorsel/de/s-*.webp (DE), gorsel/pl/s-*.webp (PL), gorsel/pt-br/s-*.webp (PT-BR), gorsel/pt-pt/s-*.webp (PT-PT), gorsel/nl/s-*.webp (NL), gorsel/cs/s-*.webp (CS), gorsel/vi/s-*.webp (VI) ve gorsel/s-*.webp (EN). Panel ekranlarında
+     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT), gorsel/de/s-*.webp (DE), gorsel/pl/s-*.webp (PL), gorsel/pt-br/s-*.webp (PT-BR), gorsel/pt-pt/s-*.webp (PT-PT), gorsel/nl/s-*.webp (NL), gorsel/cs/s-*.webp (CS), gorsel/vi/s-*.webp (VI), gorsel/th/s-*.webp (TH) ve gorsel/s-*.webp (EN). Panel ekranlarında
      örnek veri var (App Store görsellerindeki takımın aynısı). -->
 <section id="ozellikler">
   <div class="kap">
@@ -4205,18 +4224,286 @@ const VI = {
   "serit":["Ưu đãi theo số lượng","Upsell và downsell","Ưu đãi trên trang cảm ơn","Phí thu hộ","Ẩn COD bằng quy tắc","Xác nhận qua WhatsApp","Thử nghiệm A/B","Báo cáo tỷ lệ giao thành công","Sự kiện phía máy chủ cho Meta và TikTok","22 ngôn ngữ"]
 };
 
+/* Tayca (01.12.2026; Tayland, satıcıya "คุณ" — panel app/lib/i18n/th.ts gibi).
+   Anahtarlar VI ile aynı; eksik anahtarda üretici durur. th/index.html `node scripts/site-dil-sayfa.mjs` ile üretilir.
+   Terim: app/lib/i18n/th.ts (cash on delivery → "เก็บเงินปลายทาง", kısa yerde "COD"; COD ücreti → "ค่าธรรมเนียมเก็บเงินปลายทาง"
+   (dar yerde "ค่าธรรมเนียม COD"); checkout → "หน้าชำระเงิน" ("หน้าชำระเงินของ Shopify"); thank-you page → "หน้าขอบคุณ";
+   bundle → "แพ็กเกจ" ("การ์ดแพ็กเกจ"); plan → "แผน" ("แผน Free"); hediye → "ของแถม"; sepet → "ตะกร้า"; quantity offer →
+   "ข้อเสนอตามจำนวน"; add-on → "สินค้าเสริม"; theme editor → "ตัวแก้ไขธีม"; teslim oranı → "อัตราการจัดส่งสำเร็จ"; tahsil
+   edilen → "ยอดเงินที่เก็บได้" (panel "เก็บเงินได้"); uygulama paneli → "แอป" (bölüm etiketi "แดชบอร์ด"); popup → "ป๊อปอัป";
+   geri sayım → "ตัวนับถอยหลัง"; "อีเวนต์ฝั่งเซิร์ฟเวอร์"; "ค่าใช้จ่ายส่วนเกิน"; "แชทสดกับทีมสนับสนุน"; öncelikli destek →
+   "ความช่วยเหลือแบบเร่งด่วน"; gift card → "บัตรของขวัญ"; Shopify'daki manuel yöntemin adı panel gibi “Cash on Delivery (COD)”).
+   Free/Growth/Pro çevrilmez; upsell/downsell/order bump İngilizce ("ป๊อปอัป Upsell"). Tırnak “…”. Tayca cümle sonu noktasız,
+   cümleler boşlukla ayrılır; sorular panel gibi soru işaretsiz.
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/th.json ve extensions/cod-thankyou/locales/th.json
+   metinleri ("เลือกแพ็กเกจของคุณ", "1 ชิ้น" / "2 ชิ้น", "ประหยัด 10%", "ดำเนินการชำระเงินต่อ", "ใช่ เพิ่มเลย",
+   "ไม่เป็นไร ไปที่หน้าชำระเงิน", "ค่าธรรมเนียมเก็บเงินปลายทาง", "ยอดที่ต้องชำระเมื่อรับสินค้า", "ยืนยันทาง WhatsApp");
+   hediye çubuğu bloktaki gift_bar / gift_won kalıbı ("ซื้อเพิ่มอีก … รับฟรี กระเป๋าผ้า" / "คุณได้รับกระเป๋าผ้าเป็นของแถมฟรีแล้ว").
+   Dar telefonda sığsın diye tasarruf özeti bloktaki paket_summary yerine kısa "ยอดประหยัดรวม: …" (CS/VI gibi). Yüzde boşluksuz (10%).
+   Demo tutarları THB: ฿ önde, boşluksuz, ondalıksız, virgül binlik ayırıcı (฿1,350); rakamlar İngilizce demonun oranlarıyla
+   (1 adet 750, 2 adet %10, 3 adet %18 indirim, ek ürün 99, upsell 150 → 120 (%20), COD ücreti 50, hediye eşiği ฿1,400);
+   plan fiyatları öbür diller gibi `$7.50`. Puan noktayla (5.0). */
+const TH = {
+  "demo.zaman":"ข้อเสนอสิ้นสุดใน",
+  "demo.hediye":"ซื้อเพิ่มอีก ฿650 รับฟรี กระเป๋าผ้า",
+  "fact.n4":"25%",
+  "nav.feat":"ฟีเจอร์",
+  "nav.how":"วิธีการทำงาน",
+  "nav.price":"ราคา",
+  "nav.reviews":"รีวิว",
+  "nav.faq":"คำถามที่พบบ่อย",
+  "nav.cta":"ติดตั้งฟรี",
+  "hero.badge":"พร้อมใช้งานบน Shopify App Store",
+  "hero.rating":"<b>5.0</b> · 4 รีวิว",
+  "hero.h1":"<span class=\"vurgu\">ยอดสั่งซื้อที่สูงขึ้น</span> จากลูกค้าเก็บเงินปลายทางทุกคน",
+  "hero.sub":"ส่วนลดตามจำนวน Upsell และของแถมฟรีในหน้าสินค้า ค่าธรรมเนียมเก็บเงินปลายทาง กฎซ่อน COD และการยืนยันคำสั่งซื้อทาง WhatsApp หลังการขาย ทุกคำสั่งซื้อยังคงผ่านหน้าชำระเงินของ Shopify เอง",
+  "hero.cta1":"ติดตั้งฟรีบน Shopify",
+  "hero.cta2":"ดูฟีเจอร์",
+  "hero.g1":"ฟรีสูงสุด 60 คำสั่งซื้อต่อเดือน",
+  "hero.g2":"ไม่มีค่าติดตั้ง",
+  "hero.g3":"ข้อมูลลูกค้าอยู่ในหน้าชำระเงินของ Shopify",
+  "demo.c1":"ข้อเสนอตามจำนวน",
+  "demo.c2":"Order bump",
+  "demo.c3":"ป๊อปอัป Upsell",
+  "demo.c4":"หน้าชำระเงินของ Shopify",
+  "demo.c5":"ค่าธรรมเนียม + ยืนยันทาง WhatsApp",
+  "demo.h":"เลือกแพ็กเกจของคุณ",
+  "demo.sub":"คุณเลือกเก็บเงินปลายทาง (COD) ได้ที่หน้าชำระเงิน",
+  "demo.k1":"1 ชิ้น",
+  "demo.r1":"ประหยัด 10%",
+  "demo.k2":"2 ชิ้น",
+  "demo.kazan":"ประหยัด",
+  "demo.r2":"ประหยัด 18%",
+  "demo.k3":"3 ชิ้น",
+  "demo.kazan2":"ประหยัด",
+  "demo.ek":"เพิ่มชุดดูแลลงในคำสั่งซื้อ",
+  "demo.ekAlt":"ราคาพิเศษสำหรับคำสั่งซื้อนี้เท่านั้น",
+  "demo.ara":"ยอดรวมย่อย",
+  "demo.kargo":"ค่าจัดส่งจะคำนวณที่หน้าชำระเงิน",
+  "demo.btn":"ดำเนินการชำระเงินต่อ",
+  "demo.trust":"คุณจะกรอกข้อมูลการจัดส่งที่หน้าชำระเงิน",
+  "demo.upH":"เพิ่มชิ้นนี้ด้วย ลด 20%",
+  "demo.upP":"ราคาพิเศษสำหรับคำสั่งซื้อนี้เท่านั้น แตะครั้งเดียวเพื่อเพิ่มลงตะกร้าและไปที่หน้าชำระเงิน",
+  "demo.upT":"ข้อเสนอสิ้นสุดใน",
+  "demo.upU":"ชุดช้อนไม้ไผ่",
+  "demo.upR":"ลด 20%",
+  "demo.upY":"ใช่ เพิ่มเลย",
+  "demo.upN":"ไม่เป็นไร ไปที่หน้าชำระเงิน",
+  "demo.co":"หน้าชำระเงินของ Shopify",
+  "demo.coIletisim":"ข้อมูลติดต่อ",
+  "demo.coTeslimat":"การจัดส่ง",
+  "demo.coNot":"ลูกค้ากรอกข้อมูลที่นี่ ในแบบฟอร์มของ Shopify เอง",
+  "demo.coOdeme":"การชำระเงิน",
+  "demo.coKart":"บัตรเครดิต",
+  "demo.coKapida":"เก็บเงินปลายทาง (COD)",
+  "demo.coKapidaNot":"ชำระเงินเมื่อได้รับสินค้า ค่าธรรมเนียมเก็บเงินปลายทางจะเพิ่มในคำสั่งซื้อ",
+  "demo.coToplam":"ยอดรวม",
+  "demo.coBtn":"ยืนยันคำสั่งซื้อ",
+  "demo.tyNo":"คำสั่งซื้อ #1042",
+  "demo.ty":"ขอบคุณ!",
+  "demo.tyUcret":"ค่าธรรมเนียมเก็บเงินปลายทาง",
+  "demo.tyToplam":"ยอดที่ต้องชำระเมื่อรับสินค้า",
+  "demo.tyBaslik":"ชำระเงินปลายทาง",
+  "demo.tyMetin":"คุณจะชำระเงินสำหรับคำสั่งซื้อนี้เมื่อได้รับสินค้า มีการเพิ่มค่าธรรมเนียมเก็บเงินปลายทางแล้ว โปรดเตรียมยอดรวมไว้สำหรับพนักงานส่งของ",
+  "demo.waT":"ยืนยันคำสั่งซื้อของคุณทาง WhatsApp",
+  "demo.waP":"ยืนยันด้วยการแตะเพียงครั้งเดียว เพื่อให้เราเตรียมคำสั่งซื้อของคุณได้อย่างรวดเร็ว",
+  "demo.waB":"ยืนยันทาง WhatsApp",
+  "demo.a1":"หน้าสินค้า",
+  "demo.a2":"Upsell",
+  "demo.a3":"ชำระเงิน",
+  "demo.a4":"หน้าขอบคุณ",
+  "fact.f1":"ภาษาสำหรับบล็อกในหน้าสินค้า",
+  "fact.f2":"ภาษาในแอป",
+  "fact.f3":"คำสั่งซื้อต่อเดือนในแผน Free",
+  "fact.f4":"ส่วนลดเมื่อชำระแบบรายปี",
+  "how.eyebrow":"วิธีการทำงาน",
+  "how.title":"ใช้งานได้ใน 3 ขั้นตอน ขั้นตอนการสั่งซื้อของคุณไม่เปลี่ยนแปลง",
+  "how.sub":"Codship ไม่ได้แทนที่หน้าชำระเงินของคุณ แต่ขายข้อเสนอในหน้าสินค้าแล้วส่งต่อคำสั่งซื้อให้ Shopify",
+  "how.s1t":"ติดตั้งจาก Shopify App Store",
+  "how.s1p":"ติดตั้งได้ในคลิกเดียว ฟรีสูงสุด 60 คำสั่งซื้อต่อเดือน ส่วนแผนแบบชำระเงินจะเพิ่มในบิล Shopify ของคุณ",
+  "how.s2t":"ตั้งค่าข้อเสนอของคุณ",
+  "how.s2p":"สร้างขั้นตามจำนวน สินค้าเสริม และป๊อปอัป Upsell ในแอป แล้วเพิ่มบล็อกลงในหน้าสินค้าด้วยตัวแก้ไขธีม ไม่ต้องเขียนโค้ด",
+  "how.s3t":"คำสั่งซื้อเสร็จสมบูรณ์ใน Shopify",
+  "how.s3p":"ลูกค้าเลือกเก็บเงินปลายทางในหน้าชำระเงินของ Shopify แล้วสั่งซื้อ คุณติดตามคำสั่งซื้อที่จัดส่งสำเร็จและยอดเงินที่เก็บได้ในแอป",
+  "feat.eyebrow":"ฟีเจอร์",
+  "feat.title":"ทุกอย่างที่ร้านเก็บเงินปลายทางต้องมี ในแอปเดียว",
+  "feat.sub":"ลูกค้าเลือกข้อเสนอในหน้าสินค้าและสั่งซื้อให้เสร็จในหน้าชำระเงินของ Shopify คุณเห็นว่าแคมเปญใดนำคำสั่งซื้อที่จัดส่งสำเร็จจริงมาให้",
+  "tab.t1":"ข้อเสนอตามจำนวน",
+  "tab.t2":"Upsell และ Downsell",
+  "tab.t3":"หน้าขอบคุณ",
+  "tab.t4":"ค่าธรรมเนียม COD",
+  "tab.t5":"ซ่อนด้วยกฎ",
+  "tab.t6":"การวิเคราะห์และการทดสอบ A/B",
+  "tab.t7":"ยืนยันทาง WhatsApp",
+  "tab.p1h":"การ์ดแพ็กเกจที่ทำให้เห็นยอดประหยัดชัดเจน",
+  "tab.p1p":"ลูกค้าเลือก 1, 2 หรือ 3 ชิ้น และการ์ดแต่ละใบแสดงส่วนลดกับยอดที่ประหยัดได้อย่างชัดเจน ปุ่มเดียวเพิ่มแพ็กเกจลงตะกร้าและเปิดหน้าชำระเงินของ Shopify",
+  "tab.p1b1":"ส่วนลดตามขั้นของจำนวน ป้ายส่วนลด และบรรทัดยอดประหยัด",
+  "tab.p1b2":"ช่องสินค้าเสริมที่ไม่ได้ติ๊กไว้ล่วงหน้า (Order bump) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"ของแถมฟรีในแพ็กเกจ ตัวนับถอยหลัง และสีที่กำหนดเอง <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"เสนอสินค้าเพิ่มอีกหนึ่งชิ้นระหว่างทางไปหน้าชำระเงิน",
+  "tab.p2p":"เมื่อลูกค้าแตะปุ่มชำระเงิน ป๊อปอัปจะเสนอสินค้าราคาพิเศษ หากลูกค้าปฏิเสธ ข้อเสนอที่สองซึ่งถูกกว่า (Downsell) จะปรากฏขึ้น สินค้าที่ลูกค้ายอมรับจะไปที่หน้าชำระเงินในตะกร้าเดียวกัน",
+  "tab.p2b1":"ตัวนับถอยหลังและการเลือกตัวเลือกสินค้า",
+  "tab.p2b2":"Downsell หลังลูกค้าปฏิเสธ",
+  "tab.p2b3":"ของแถมตามยอดในตะกร้า พร้อมแถบความคืบหน้า",
+  "tab.p3h":"โอกาสครั้งที่สองหลังการสั่งซื้อ บนหน้าขอบคุณ",
+  "tab.p3p":"หลังจากสั่งซื้อแล้ว ข้อเสนอพิเศษจะปรากฏบนหน้าขอบคุณ แตะครั้งเดียวเพื่อเพิ่มสินค้าลงในคำสั่งซื้อเดิม และชำระเงินเมื่อได้รับสินค้าไปพร้อมกัน",
+  "tab.p3b1":"เพิ่มในคำสั่งซื้อเดิม ไม่ต้องแยกจัดส่ง",
+  "tab.p3b2":"ตัวนับถอยหลังสำหรับข้อเสนอ",
+  "tab.p3b3":"อธิบายค่าธรรมเนียมเก็บเงินปลายทางและยอดที่ต้องชำระไว้ในหน้าเดียวกัน",
+  "tab.url3":"หน้าขอบคุณ",
+  "tab.p4h":"ค่าธรรมเนียมสำหรับคำสั่งซื้อเก็บเงินปลายทางที่ยังไม่ชำระ",
+  "tab.p4p":"กำหนดค่าธรรมเนียมแบบคงที่หรือเป็นเปอร์เซ็นต์ ค่าธรรมเนียมจะเพิ่มเฉพาะในคำสั่งซื้อที่ยังไม่ชำระซึ่งสั่งด้วยการเก็บเงินปลายทาง ไม่เพิ่มในคำสั่งซื้อที่ชำระออนไลน์แล้ว ลูกค้าจะเห็นยอดที่ต้องจ่ายให้พนักงานส่งของบนหน้าขอบคุณ",
+  "tab.p4b1":"ฟรีเมื่อยอดรวมคำสั่งซื้อเกินจำนวนที่คุณกำหนด",
+  "tab.p4b2":"แสดงค่าธรรมเนียมบนหน้าขอบคุณและในคำอธิบายวิธีการชำระเงิน",
+  "tab.p4b3":"เชื่อมการเก็บเงินปลายทางกับตัวเลือกการจัดส่งแบบมีค่าบริการใน Shopify ได้ (ไม่บังคับ)",
+  "tab.p5h":"ซ่อนการเก็บเงินปลายทางในกรณีที่คุณไม่ต้องการ",
+  "tab.p5p":"การเก็บเงินปลายทางจะถูกซ่อนในหน้าชำระเงินของ Shopify ตามคอลเลกชันในตะกร้า ยอดรวมคำสั่งซื้อ ประเทศ บัตรของขวัญ หรืออัตราค่าจัดส่งที่เลือก คำสั่งซื้อที่มีความเสี่ยงจะถูกหยุดก่อนเกิดขึ้น",
+  "tab.p5b1":"ยอดรวมคำสั่งซื้อขั้นต่ำและสูงสุด",
+  "tab.p5b2":"สินค้า คอลเลกชัน ประเทศ ส่วนลด และอื่นๆ",
+  "tab.p5b3":"กฎทำงานในหน้าชำระเงินบนโครงสร้างพื้นฐานของ Shopify เอง",
+  "tab.p6h":"ดูยอดเงินที่เก็บได้จริง ไม่ใช่แค่จำนวนคำสั่งซื้อ",
+  "tab.p6p":"ตัวจัดการโฆษณานับคำสั่งซื้อ แต่การจัดส่งเป็นตัวบอกว่าเงินเข้ามาจริงหรือไม่ Codship แสดงคำสั่งซื้อที่จัดส่งสำเร็จ กำลังจัดส่ง รอจัดส่ง และถูกปฏิเสธ รายได้จากข้อเสนอ และแคมเปญที่คำสั่งซื้อแต่ละรายการมาจาก",
+  "tab.p6b1":"อัตราการจัดส่งสำเร็จและยอดเงินที่เก็บได้แยกตามแคมเปญ",
+  "tab.p6b2":"ทดสอบ A/B บล็อกสองเวอร์ชัน และประกาศผู้ชนะที่ระดับความเชื่อมั่น 95%",
+  "tab.p6b3":"ติดแท็กคำสั่งซื้อเก็บเงินปลายทางอัตโนมัติ",
+  "tab.p7h":"ให้ลูกค้ายืนยันคำสั่งซื้อทาง WhatsApp",
+  "tab.p7p":"ลูกค้าที่เลือกเก็บเงินปลายทางจะเห็นปุ่มบนหน้าขอบคุณ ปุ่มนี้เปิดข้อความสำเร็จรูปถึงหมายเลข WhatsApp ของร้านคุณ พร้อมหมายเลขคำสั่งซื้อ สินค้า และยอดที่ต้องชำระเมื่อรับสินค้า ลูกค้าที่ส่งข้อความนี้ถือว่ายืนยันคำสั่งซื้อแล้ว",
+  "tab.p7b1":"มองเห็นคำสั่งซื้อปลอมได้ง่าย",
+  "tab.p7b2":"คุณกำหนดข้อความและข้อความบนปุ่มเองได้",
+  "tab.p7b3":"รวมอยู่ในแผน Free",
+  "tab.url7":"หน้าขอบคุณ",
+  "dash.eyebrow":"แดชบอร์ด",
+  "dash.title":"ดูว่าข้อเสนอใดทำเงินได้จริง",
+  "dash.sub":"ยอดเงินที่เก็บได้ รายได้จากข้อเสนอ ค่าธรรมเนียมเก็บเงินปลายทางที่เพิ่ม และอัตราการจัดส่งสำเร็จ แอปมี 21 ภาษา รวมถึงภาษาไทย",
+  "dash.k1t":"ข้อมูลลูกค้าอยู่ใน Shopify",
+  "dash.k1p":"บล็อกไม่เคยขอชื่อ เบอร์โทรศัพท์ หรือที่อยู่ ลูกค้ากรอกข้อมูลเหล่านั้นในหน้าชำระเงินของ Shopify และคำสั่งซื้อจะแสดงเป็นคำสั่งซื้อ Shopify ตามปกติ",
+  "dash.k2t":"อีเวนต์ฝั่งเซิร์ฟเวอร์สำหรับ Meta และ TikTok",
+  "dash.k2p":"อีเวนต์ Conversion ถูกส่งจากเซิร์ฟเวอร์ด้วย ไม่ใช่แค่จากเบราว์เซอร์ ตัวจัดการโฆษณาของคุณจึงไม่พลาดคำสั่งซื้อ <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"แชทสดกับทีมสนับสนุน",
+  "dash.k3p":"แชทสดกับทีมสนับสนุนภายในแอปในทุกแผน และความช่วยเหลือแบบเร่งด่วนในแผน Pro",
+  "int.eyebrow":"ทำงานร่วมกับ",
+  "int.title":"สร้างบนองค์ประกอบดั้งเดิมของ Shopify",
+  "int.sub":"ธีม หน้าชำระเงิน และหน้าขอบคุณเป็นของ Shopify โดย Codship เชื่อมต่อเข้ากับส่วนเหล่านี้แทนที่จะเข้าไปแทนที่",
+  "int.e1t":"ตัวแก้ไขธีม",
+  "int.e1p":"บล็อกถูกเพิ่มลงในหน้าสินค้าเป็นบล็อกแอป และใช้รูปลักษณ์ตามธีมของคุณ",
+  "int.e2t":"หน้าชำระเงินของ Shopify",
+  "int.e2p":"ข้อมูลลูกค้าและการชำระเงินอยู่ใน Shopify กฎการเก็บเงินปลายทางทำงานในหน้าชำระเงินบนโครงสร้างพื้นฐานของ Shopify",
+  "int.e3t":"หน้าขอบคุณ",
+  "int.e3p":"คำอธิบายค่าธรรมเนียม ข้อเสนอเพิ่มในคำสั่งซื้อ และปุ่ม WhatsApp อยู่บนหน้าขอบคุณของ Shopify",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"อีเวนต์การซื้อถูกส่งไปยัง Meta จากเซิร์ฟเวอร์ <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"อีเวนต์การซื้อถูกส่งไปยัง TikTok จากเซิร์ฟเวอร์ <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"ลูกค้ายืนยันคำสั่งซื้อกับหมายเลข WhatsApp ของร้านคุณด้วยข้อความสำเร็จรูป",
+  "int.lang":"บล็อกแสดงในภาษาของหน้าร้านคุณ (22 ภาษา รวมถึงภาษาอาหรับที่เขียนจากขวาไปซ้าย) ส่วนแอปมี 21 ภาษา",
+  "rev.eyebrow":"รีวิว",
+  "rev.title":"ร้านค้าพูดถึงเราอย่างไร",
+  "rev.score":"<b>5.0</b> · 4 รีวิวบน Shopify App Store",
+  "rev.five1":"5 จาก 5",
+  "rev.r1":"ตุรกี · 16 พฤศจิกายน 2026",
+  "rev.five2":"5 จาก 5",
+  "rev.r2":"สหราชอาณาจักร · 14 พฤศจิกายน 2026",
+  "rev.five3":"5 จาก 5",
+  "rev.r3":"ตุรกี · 16 พฤศจิกายน 2026",
+  "rev.note":"รีวิวแสดงตามที่เขียนไว้บน Shopify App Store (เป็นภาษาตุรกี)",
+  "rev.link":"รีวิวทั้งหมดบน App Store",
+  "price.eyebrow":"ราคา",
+  "price.title":"เริ่มต้นฟรี อัปเกรดเมื่อร้านเติบโต",
+  "price.sub":"Shopify เรียกเก็บเงินเป็น USD และเพิ่มในบิล Shopify ที่คุณมีอยู่ ไม่มีค่าติดตั้ง",
+  "price.monthly":"รายเดือน",
+  "price.yearly":"รายปี",
+  "price.save":"ลด 25%",
+  "price.p0name":"Free",
+  "price.p0q":"60 คำสั่งซื้อต่อเดือน",
+  "price.p0f1":"ข้อเสนอตามจำนวนและการ์ดแพ็กเกจ",
+  "price.p0f2":"Upsell, Downsell และข้อเสนอบนหน้าขอบคุณ",
+  "price.p0f3":"ของแถมตามยอดในตะกร้า",
+  "price.p0f4":"ค่าธรรมเนียมเก็บเงินปลายทางและกฎจำกัด COD",
+  "price.p0f5":"ปุ่มยืนยันคำสั่งซื้อทาง WhatsApp",
+  "price.p0f6":"ติดแท็กคำสั่งซื้อและสถานะการชำระเงินอัตโนมัติ",
+  "price.p0f7":"การทดสอบ A/B และแชทสดกับทีมสนับสนุน",
+  "price.cta0":"ติดตั้งฟรี",
+  "price.badge":"สำหรับร้านที่กำลังเติบโต",
+  "price.mo":"/เดือน",
+  "price.yr":"/ปี",
+  "price.eq1":"เฉลี่ยเดือนละ $7.50",
+  "price.p1q":"420 คำสั่งซื้อต่อเดือน",
+  "price.p1f1":"ทุกอย่างใน Free",
+  "price.p1f2":"Order bump (ช่องสินค้าเสริม)",
+  "price.p1f3":"ของแถมฟรีในแพ็กเกจและสีที่กำหนดเอง",
+  "price.p1f4":"อีเวนต์ฝั่งเซิร์ฟเวอร์สำหรับ Meta และ TikTok",
+  "price.cta1":"ติดตั้งและเลือก Growth",
+  "price.mo2":"/เดือน",
+  "price.yr2":"/ปี",
+  "price.eq2":"เฉลี่ยเดือนละ $21.00",
+  "price.p2q":"คำสั่งซื้อไม่จำกัด",
+  "price.p2f1":"ทุกอย่างใน Growth",
+  "price.p2f2":"ไม่มีค่าใช้จ่ายส่วนเกิน",
+  "price.p2f3":"ความช่วยเหลือแบบเร่งด่วน",
+  "price.cta2":"ติดตั้งและเลือก Pro",
+  "price.note":"<b>เมื่อเกินโควตารายเดือน:</b> ใน Growth แบบรายเดือน คำสั่งซื้อแต่ละรายการหลังรายการที่ 420 คิดค่าบริการ $0.05 สูงสุด $50 แผน Pro ไม่จำกัดจำนวนคำสั่งซื้อและไม่มีค่าใช้จ่ายส่วนเกิน แผน Free และแผนรายปีไม่เคยเรียกเก็บค่าใช้จ่ายส่วนเกิน เมื่อใช้โควตาหมด บล็อกจะถูกซ่อนจนถึงสิ้นเดือน และลูกค้ายังซื้อสินค้าผ่านตะกร้าและหน้าชำระเงินตามปกติได้",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"คำถามที่พบบ่อย",
+  "faq.q1":"แอปเก็บข้อมูลลูกค้าของฉันหรือไม่",
+  "faq.a1":"ไม่ บล็อกไม่เคยขอชื่อ เบอร์โทรศัพท์ อีเมล หรือที่อยู่ ลูกค้ากรอกข้อมูลเหล่านั้นในหน้าชำระเงินของ Shopify ในแบบฟอร์มของ Shopify เอง แอปเก็บเฉพาะหมายเลขคำสั่งซื้อ ยอดเงิน ข้อเสนอที่เลือก และผลการจัดส่งเพื่อใช้ทำรายงาน",
+  "faq.q2":"คำสั่งซื้อใน Shopify ยังเป็นปกติหรือไม่",
+  "faq.a2":"ใช่ ลูกค้าสั่งซื้อในหน้าชำระเงินของ Shopify โดยเลือกเก็บเงินปลายทาง Codship ไม่ได้สร้างคำสั่งซื้อ คำสั่งซื้อจะแสดงในรายการคำสั่งซื้อ รายงาน และขั้นตอนการจัดการคำสั่งซื้อเหมือนคำสั่งซื้ออื่นๆ",
+  "faq.q3":"ค่าธรรมเนียมเก็บเงินปลายทางแสดงในยอดรวมที่หน้าชำระเงินหรือไม่",
+  "faq.a3":"Shopify ไม่อนุญาตให้แอปเปลี่ยนยอดรวมในหน้าชำระเงิน Codship จะเพิ่มค่าธรรมเนียมลงในคำสั่งซื้อเก็บเงินปลายทางเป็นบรรทัดแยกภายในไม่กี่วินาทีหลังสั่งซื้อ ลูกค้าจะเห็นค่าธรรมเนียมในคำอธิบายวิธีการชำระเงินและบนหน้าขอบคุณ หากต้องการ คุณสามารถเชื่อมการเก็บเงินปลายทางกับตัวเลือกการจัดส่งแบบมีค่าบริการที่คุณสร้างใน Shopify แล้วค่าธรรมเนียมจะแสดงในหน้าชำระเงินเป็นค่าจัดส่ง",
+  "faq.q4":"ลูกค้าเลือกเก็บเงินปลายทางได้ที่ไหน",
+  "faq.a4":"ในหน้าชำระเงินของ Shopify คุณเปิดวิธีการชำระเงินแบบแมนนวล “Cash on Delivery (COD)” ในการตั้งค่าการชำระเงินของร้าน แล้วลูกค้าจะเลือกวิธีนี้ในหน้าชำระเงิน Codship ไม่ได้รับชำระเงินใดๆ",
+  "faq.q5":"ต้องเขียนโค้ดเพื่อตั้งค่าหรือไม่",
+  "faq.a5":"ไม่ต้อง ติดตั้งจาก App Store ตั้งค่าข้อเสนอในแอป แล้วเพิ่มบล็อกลงในหน้าสินค้าด้วยตัวแก้ไขธีม แอปจะแนะนำคุณทีละขั้นตอน",
+  "faq.q6":"จะเกิดอะไรขึ้นเมื่อถึงขีดจำกัดของแผน",
+  "faq.a6":"ใน Growth แบบรายเดือน คำสั่งซื้อยังเข้ามาต่อไปโดยคิด $0.05 ต่อรายการ สูงสุด $50 แผน Pro ไม่จำกัดจำนวนคำสั่งซื้อ ใน Free และ Growth แบบรายปี บล็อกจะถูกซ่อนจนถึงสิ้นเดือน และลูกค้าซื้อต่อผ่านตะกร้าและหน้าชำระเงินตามปกติ ไม่ว่ากรณีใด คุณจะไม่เสียยอดขาย",
+  "faq.q7":"มีช่วงทดลองใช้ฟรีหรือไม่",
+  "faq.a7":"แผนแบบชำระเงินไม่มีช่วงทดลองใช้ แต่แผน Free ใช้ได้โดยไม่จำกัดเวลาและมีฟีเจอร์หลักทั้งหมดสูงสุด 60 คำสั่งซื้อต่อเดือน อัปเกรดเป็น Growth หรือ Pro ได้ในแอปเมื่อคุณพร้อม",
+  "faq.q8":"รองรับภาษาใดบ้าง",
+  "faq.a8":"แอปมี 21 ภาษา ส่วนบล็อกที่ลูกค้าของคุณเห็นมี 22 ภาษา รวมถึงภาษาไทยและภาษาอาหรับที่เขียนจากขวาไปซ้าย",
+  "faq.q9":"ยกเลิกได้อย่างไร",
+  "faq.a9":"ถอนการติดตั้งแอปจากหน้าผู้ดูแลระบบ Shopify ของคุณ Shopify จะยกเลิกการสมัครใช้งานให้เอง ไม่ต้องส่งอีเมลและไม่ต้องแจ้งล่วงหน้า",
+  "close.title":"ได้มากขึ้นจากทุกคำสั่งซื้อเก็บเงินปลายทาง",
+  "close.sub":"ฟรีสูงสุด 60 คำสั่งซื้อต่อเดือน ไม่มีค่าติดตั้ง ไม่ต้องเขียนโค้ด ขั้นตอนการสั่งซื้อของคุณยังอยู่ใน Shopify",
+  "close.cta":"ติดตั้งฟรีบน Shopify",
+  "foot.tag":"ข้อเสนอและ Upsell สำหรับร้าน Shopify ที่ขายแบบเก็บเงินปลายทาง",
+  "foot.product":"ผลิตภัณฑ์",
+  "foot.feat":"ฟีเจอร์",
+  "foot.price":"ราคา",
+  "foot.legal":"ข้อกฎหมาย",
+  "foot.l1":"นโยบายความเป็นส่วนตัว",
+  "foot.l2":"ภาคผนวกการประมวลผลข้อมูล (DPA)",
+  "foot.l3":"วิธีที่เราประมวลผลข้อมูล",
+  "foot.l4":"คำขอเกี่ยวกับข้อมูล",
+  "foot.contact":"ติดต่อ",
+  "foot.copy":"© 2026 Codship ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Shopify Inc. Shopify เป็นเครื่องหมายการค้าของ Shopify Inc.",
+  "alt.blok":"การ์ดแพ็กเกจ ช่องสินค้าเสริม และปุ่มชำระเงินในหน้าสินค้า",
+  "alt.upsell":"ตัวอย่างสดของป๊อปอัป Upsell: ข้อเสนอและข้อเสนอที่สองหลังลูกค้าปฏิเสธ",
+  "alt.hediye":"ของแถมตามยอดในตะกร้า: ก่อนและหลังถึงเกณฑ์",
+  "alt.tesekkur":"ข้อเสนอพิเศษสำหรับคำสั่งซื้อบนหน้าขอบคุณ",
+  "alt.ucret":"การตั้งค่าค่าธรรมเนียมเก็บเงินปลายทางและตัวอย่างหน้าขอบคุณในแอป",
+  "alt.ucretOn":"ค่าธรรมเนียมเก็บเงินปลายทางและยอดที่ต้องชำระบนหน้าขอบคุณ",
+  "alt.kurallar":"รายการกฎที่ซ่อนการเก็บเงินปลายทาง",
+  "alt.analitik":"การวิเคราะห์: ยอดเงินที่เก็บได้ ผลการจัดส่ง คำสั่งซื้อรายวัน",
+  "alt.kaynaklar":"คำสั่งซื้อมาจากไหน: อัตราการจัดส่งสำเร็จตามแหล่งที่มา",
+  "alt.whatsapp":"ปุ่ม “ยืนยันทาง WhatsApp” บนหน้าขอบคุณ",
+  "alt.pano":"แดชบอร์ด Codship: คำสั่งซื้อ ยอดที่เก็บได้ รายได้จากข้อเสนอ อัตราการจัดส่งสำเร็จ",
+  "alt.abtest":"การทดสอบ A/B: สองเวอร์ชันและผู้ชนะ",
+  "serit":["ข้อเสนอตามจำนวน","Upsell และ Downsell","ข้อเสนอบนหน้าขอบคุณ","ค่าธรรมเนียมเก็บเงินปลายทาง","ซ่อน COD ด้วยกฎ","ยืนยันทาง WhatsApp","การทดสอบ A/B","รายงานอัตราการจัดส่งสำเร็จ","อีเวนต์ฝั่งเซิร์ฟเวอร์สำหรับ Meta และ TikTok","22 ภาษา"]
+};
+
 const MAGAZA = "https://apps.shopify.com/codship-cod-form-upsells";
 
 /* Sayfanın kendi dili HTML'de yazılı: kök sayfa (index.html) İngilizce,
    tr/index.html Türkçe, es/index.html İspanyolca, fr/index.html Fransızca,
    it/index.html İtalyanca, de/index.html Almanca, pl/index.html Lehçe, pt-br/index.html
-   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe, cs/index.html Çekçe, vi/index.html Vietnamca. Dil sayfaları
+   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe, cs/index.html Çekçe, vi/index.html Vietnamca, th/index.html Tayca. Dil sayfaları
    elle yazılmaz; bu dosyadan `node scripts/site-dil-sayfa.mjs` ile üretilir (README).
-   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS ve VI sözlükleri
+   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI ve TH sözlükleri
    yukarıda; dil sayfalarında İngilizce metin üretici tarafından
    EN_HAZIR'a gömülür. Dil anahtarı klasör adıyla aynı, küçük harf ("pt-br");
    <html lang>, hreflang ve App Store ?locale= için BCP 47 yazımı ("pt-BR") LANG_KOD'dan. */
-const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs", "vi"];
+const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs", "vi", "th"];
 const LANG_KOD = { "pt-br": "pt-BR", "pt-pt": "pt-PT" };
 const langKod = d => LANG_KOD[d] || d;
 /* Dil seçicideki kısa kod (görünen hap). */
@@ -4229,8 +4516,8 @@ const EN_HAZIR = {"nav.feat":"Features","nav.how":"How it works","nav.price":"Pr
 const TOPLANAN = {};
 document.querySelectorAll("[data-t]").forEach(el => { TOPLANAN[el.dataset.t] = el.innerHTML; });
 document.querySelectorAll("[data-alt]").forEach(el => { TOPLANAN[el.dataset.alt] = el.alt; });
-const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS, vi: VI };
-const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit, vi: VI.serit };
+const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS, vi: VI, th: TH };
+const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit, vi: VI.serit, th: TH.serit };
 
 const SAYFA_BASLIK = {
   en: "Codship — COD fees, quantity offers and upsells for Shopify",
@@ -4244,7 +4531,8 @@ const SAYFA_BASLIK = {
   "pt-pt": "Codship — Pagamento à cobrança na Shopify: ofertas por quantidade e upsells",
   nl: "Codship — Rembours in Shopify: staffelaanbiedingen en upsells",
   cs: "Codship — Dobírka v Shopify: množstevní nabídky a upselly",
-  vi: "Codship — Thanh toán khi nhận hàng trên Shopify: ưu đãi theo số lượng và upsell"
+  vi: "Codship — Thanh toán khi nhận hàng trên Shopify: ưu đãi theo số lượng và upsell",
+  th: "Codship — เก็บเงินปลายทางบน Shopify: ข้อเสนอตามจำนวนและ Upsell"
 };
 
 /* ── demo tutarları ─────────────────────────────────────────
@@ -4257,6 +4545,8 @@ const SAYFA_BASLIK = {
    avro önde, virgül ve bölünmez boşluk (€ 69,99). Çekçede aynı rakamlar,
    koruna sonda, virgül ve bölünmez boşluk (69,99 Kč). Vietnamcada VND: ondalıksız, nokta binlik ayırıcı,
    ₫ sonda ve bölünmez boşlukla (350.000 ₫); rakamlar İngilizce demonun oranlarıyla (hediye eşiği 650.000 ₫).
+   Taycada THB: ฿ önde ve boşluksuz, ondalıksız, virgül binlik ayırıcı (฿1,350); rakamlar İngilizce demonun
+   oranlarıyla (1 adet 750, ek ürün 99, upsell 150 → 120, COD ücreti 50, hediye eşiği ฿1,400).
    Hesaplar: 2 adet %10, 3 adet %18 indirim, upsell %20. */
 const TUTAR = {
   tr:{p0:699.90,p1:1259.82,o1:1399.80,s1:139.98,p2:1721.75,o2:2099.70,s2:377.95,ek:99.90,up:119.20,upo:149.00,ucret:150.00},
@@ -4272,6 +4562,7 @@ TUTAR["pt-pt"] = { ...TUTAR.en };
 TUTAR.nl = { ...TUTAR.en };
 TUTAR.cs = { ...TUTAR.en };
 TUTAR.vi = {p0:350000,p1:630000,o1:700000,s1:70000,p2:861000,o2:1050000,s2:189000,ek:50000,up:60000,upo:75000,ucret:25000};
+TUTAR.th = {p0:750,p1:1350,o1:1500,s1:150,p2:1845,o2:2250,s2:405,ek:99,up:120,upo:150,ucret:50};
 for (const d of DILLER) {
   const t = TUTAR[d];
   t.top = +(t.p1 + t.ek + t.up).toFixed(2);
@@ -4289,14 +4580,15 @@ const bicimPT = new Intl.NumberFormat("pt-PT",{minimumFractionDigits:2,maximumFr
 const bicimNL = new Intl.NumberFormat("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 const bicimCS = new Intl.NumberFormat("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 const bicimVI = new Intl.NumberFormat("vi-VN",{maximumFractionDigits:0});
-const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : dil === "vi" ? bicimVI.format(n) + "\u00a0₫" : bicimTR.format(n) + " ₺";
+const bicimTH = new Intl.NumberFormat("th-TH",{maximumFractionDigits:0});
+const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : dil === "vi" ? bicimVI.format(n) + "\u00a0₫" : dil === "th" ? "฿" + bicimTH.format(n) : bicimTR.format(n) + " ₺";
 function tutarlariBas(){
   document.querySelectorAll("[data-tutar]").forEach(el => { el.textContent = para(TUTAR[dil][el.dataset.tutar]); });
   araGoster(araDeger);
   tasarrufGoster();
 }
 
-/* Dil değişince ara toplam yeni para biriminde aynı duruma çevrilir (01.12.2026): ₺ ve ₫ rakamları
+/* Dil değişince ara toplam yeni para biriminde aynı duruma çevrilir (01.12.2026): ₺, ₫ ve ฿ rakamları
    İngilizceden farklı; çevrilmezse kökte tarayıcı dili tr/vi iken "70 ₫" gibi İngilizce rakam basılıyordu. */
 function araCevir(eski, yeni){
   const a = TUTAR[eski], b = TUTAR[yeni], durumlar = [["p0"], ["p1"], ["p2"], ["p0","ek"], ["p1","ek"], ["p2","ek"]];
@@ -4315,14 +4607,14 @@ function dilUygula(d, kaydet){
   document.documentElement.lang = langKod(d);
   document.title = SAYFA_BASLIK[d];
   /* Ekran görüntüleri de dile uyar: İngilizce takım gorsel/, Türkçe gorsel/tr/,
-     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/, Vietnamca gorsel/vi/ (01.12.2026). */
+     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/, Vietnamca gorsel/vi/, Tayca gorsel/th/ (01.12.2026). */
   document.querySelectorAll("[data-gorsel]").forEach(img => {
     img.src = KOK + (d === "en" ? "gorsel/" : "gorsel/" + d + "/") + img.dataset.gorsel;
     const a = s[img.dataset.alt];
     if (a != null) img.alt = a;
   });
   /* App Store bağlantıları: Türkçede ?locale=tr, İspanyolcada ?locale=es, Fransızcada ?locale=fr, İtalyancada ?locale=it,
-     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl, Çekçede ?locale=cs, Vietnamcada ?locale=vi */
+     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl, Çekçede ?locale=cs, Vietnamcada ?locale=vi, Taycada ?locale=th */
   const ek = d === "en" ? "" : "?locale=" + langKod(d);
   document.querySelectorAll("a.magaza").forEach(a => { a.href = MAGAZA + ek; });
   document.querySelectorAll("a.magaza-yorum").forEach(a => { a.href = MAGAZA + "/reviews" + ek; });
@@ -4354,7 +4646,7 @@ let araDeger = TUTAR[SAYFA_DILI].p0;
 let sureSn = 897;
 /* Sepet tutarına göre hediye çubuğu (gerçek bloktaki gift_bar / gift_won metinleri). */
 /* Paket tasarruf özeti (gerçek bloktaki paket_summary). */
-const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}`, vi: k => `Tổng tiết kiệm: ${k}` };
+const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}`, vi: k => `Tổng tiết kiệm: ${k}`, th: k => `ยอดประหยัดรวม: ${k}` };
 let seciliKart = 0;
 function tasarrufGoster(){
   const el = document.getElementById("d-tasarruf");
@@ -4373,7 +4665,8 @@ const HEDIYE = {
   "pt-pt": { esik: 130, bar: k => `Adicione mais ${k} e receba de brinde um saco de tecido`, won: "Ganhou um brinde: saco de tecido" },
   nl: { esik: 130, bar: k => `Voeg nog ${k} toe en ontvang gratis een katoenen tas`, won: "Je hebt een katoenen tas als gratis cadeau verdiend" },
   cs: { esik: 130, bar: k => `Nakupte ještě za ${k} a získáte bavlněnou tašku zdarma`, won: "Získali jste bavlněnou tašku zdarma" },
-  vi: { esik: 650000, bar: k => `Mua thêm ${k} để nhận miễn phí: túi vải`, won: "Bạn được tặng miễn phí: túi vải" }
+  vi: { esik: 650000, bar: k => `Mua thêm ${k} để nhận miễn phí: túi vải`, won: "Bạn được tặng miễn phí: túi vải" },
+  th: { esik: 1400, bar: k => `ซื้อเพิ่มอีก ${k} รับฟรี กระเป๋าผ้า`, won: "คุณได้รับกระเป๋าผ้าเป็นของแถมฟรีแล้ว" }
 };
 function araGoster(n){
   araDeger = n; araEl.textContent = para(n);
@@ -4544,7 +4837,7 @@ function say(el){
   const adim = now => {
     const k = Math.min(1,(now - t0)/sure), e = 1 - Math.pow(1-k,3), v = Math.round(hedef*e);
     /* Türkçede yüzde işareti önde (%25), İngilizcede sonda (25%), İspanyolcada boşlukla (25 %),
-       Fransızcada, Almancada ve Çekçede bölünmez boşlukla (25 %), İtalyancada, Lehçede, Portekizcede, Felemenkçede ve Vietnamcada İngilizce gibi boşluksuz (25%). */
+       Fransızcada, Almancada ve Çekçede bölünmez boşlukla (25 %), İtalyancada, Lehçede, Portekizcede, Felemenkçede, Vietnamcada ve Taycada İngilizce gibi boşluksuz (25%). */
     el.textContent = yuzde ? (dil === "tr" ? "%" + v : dil === "es" ? v + " %" : (dil === "fr" || dil === "de" || dil === "cs") ? v + "\u00a0%" : v + "%") : v;
     if (k < 1) requestAnimationFrame(adim);
   };
@@ -4588,13 +4881,13 @@ addEventListener("scroll", barKontrol, { passive: true });
 /* ── ilk dil ── */
 let secili = null;
 try { secili = localStorage.getItem("codship-dil"); } catch(e){}
-/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/, cs/ ve vi/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
+/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/, cs/, vi/ ve th/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
    o dilde diye gelir). Kökte: önce ziyaretçinin seçimi, yoksa tarayıcı dili (pt-PT → Avrupa
    Portekizcesi, öbür pt / pt-BR → Brezilya Portekizcesi). */
 if (SAYFA_DILI !== "en") secili = SAYFA_DILI;
 else if (!DILLER.includes(secili)) {
   const tarayici = (navigator.language || "en").toLowerCase();
-  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : tarayici.startsWith("vi") ? "vi" : "en";
+  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : tarayici.startsWith("vi") ? "vi" : tarayici.startsWith("th") ? "th" : "en";
 }
 dilSec.addEventListener("change", () => dilUygula(dilSec.value, true));
 
