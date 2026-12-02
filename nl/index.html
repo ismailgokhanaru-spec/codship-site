@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="vi" href="https://cod-ship.com/vi/">
 <link rel="alternate" hreflang="th" href="https://cod-ship.com/th/">
 <link rel="alternate" hreflang="ja" href="https://cod-ship.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://cod-ship.com/ko/">
 <link rel="alternate" hreflang="x-default" href="https://cod-ship.com/">
 <link rel="icon" href="../gorsel/simge-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../gorsel/simge-192.png">
@@ -42,6 +43,7 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:locale:alternate" content="th_TH">
 <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1F8A70">
 <style>
@@ -136,6 +138,18 @@
   /* Sekme ve dönem düğmelerindeki geçersiz `font:… inherit` kısaltması (TH notu): ja'da da aile sayfadan gelsin. */
   html[lang="ja"] :is(.sekme,.donem button){font-family:inherit}
   html[lang="ja"] .ust-yazi{letter-spacing:.04em}
+  /* Korece (03.12.2026). Yazı tipi: sayfanın yığınında Hangul harfi olan ad yok; sistemdeki Korece yazı tipi açıkça yazıldı
+     (macOS/iOS Apple SD Gothic Neo, Windows Malgun Gothic, Android Noto Sans KR; dış font yüklenmez). Latin harf ve rakamlar
+     önce gelen -apple-system / Segoe UI ile çıkar. Satır kırma: Korecede sözcükler boşlukla ayrılır ama tarayıcı varsayılanda
+     Hangul'u hece ortasından da böler ("결제 화|면") → word-break:keep-all (yalnız boşlukta kırar; JA'nın tersine burada doğru,
+     çünkü Korece cümlede boşluk var). Tek sözcük kutudan uzun kalırsa overflow-wrap:break-word son çare olarak böler (taşma
+     olmaz; min-content'i değiştirmez). Hangul hecesi Latin harften uzun: iki satırlık başlıkta 1.12 sıkışık → ko'da 1.3, harf
+     aralığı 0 (eksi aralık heceleri birbirine yapıştırıyor). */
+  html[lang="ko"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Helvetica,Arial,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+  html[lang="ko"] :is(h1,h2,h3){line-height:1.3;letter-spacing:0}
+  /* Sekme ve dönem düğmelerindeki geçersiz `font:… inherit` kısaltması (TH notu): ko'da da aile sayfadan gelsin. */
+  html[lang="ko"] :is(.sekme,.donem button){font-family:inherit}
+  html[lang="ko"] .ust-yazi{letter-spacing:.04em}
 
   /* ── hareket ───────────────────────────────────────── */
   .gorun{
@@ -175,7 +189,7 @@
   /* 980: menü + yedi dil düğmesi + Almanca "Kostenlos installieren" 961–966 px'te barı taşırıyordu (01.12.2026). */
   @media(max-width:980px){nav{display:none}.dil{margin-left:auto}}
 
-  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir, VI ile on iki, TH ile on üç, JA ile on dört dil).
+  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir, VI ile on iki, TH ile on üç, JA ile on dört, KO ile on beş dil).
      Görünen hap yalnız seçili dilin kodunu gösterir; üstünde görünmez yerel <select> durur: tıklama,
      dokunma ve klavye doğrudan ona gider, liste tarayıcının/telefonun kendi menüsüyle açılır ve dil
      adlarını tam yazar ("Português (Brasil)" / "Português (Portugal)"). font-size 16px: iOS odakta
@@ -758,7 +772,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
       <span id="dil-kod" aria-hidden="true">NL</span>
       <svg class="dil-ok" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal / Jazyk / Ngôn ngữ / ภาษา / 言語">
+      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal / Jazyk / Ngôn ngữ / ภาษา / 言語 / 언어">
         <option value="tr" lang="tr">Türkçe</option>
         <option value="en" lang="en">English</option>
         <option value="es" lang="es">Español</option>
@@ -773,6 +787,7 @@
         <option value="vi" lang="vi">Tiếng Việt</option>
         <option value="th" lang="th">ไทย</option>
         <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
       </select>
     </div>
     <a class="btn kucuk magaza" href="https://apps.shopify.com/codship-cod-form-upsells?locale=nl" data-t="nav.cta">Gratis installeren</a>
@@ -963,7 +978,7 @@
 
 <!-- ─────────────────── sekmeli özellik vitrini ────────────────
      Her sekmede GERÇEK ekran: docs/app-store-gorseller/yeni-2026-11-22/kaynak
-     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT), gorsel/de/s-*.webp (DE), gorsel/pl/s-*.webp (PL), gorsel/pt-br/s-*.webp (PT-BR), gorsel/pt-pt/s-*.webp (PT-PT), gorsel/nl/s-*.webp (NL), gorsel/cs/s-*.webp (CS), gorsel/vi/s-*.webp (VI), gorsel/th/s-*.webp (TH), gorsel/ja/s-*.webp (JA) ve gorsel/s-*.webp (EN). Panel ekranlarında
+     → gorsel/tr/s-*.webp (TR), gorsel/es/s-*.webp (ES), gorsel/fr/s-*.webp (FR), gorsel/it/s-*.webp (IT), gorsel/de/s-*.webp (DE), gorsel/pl/s-*.webp (PL), gorsel/pt-br/s-*.webp (PT-BR), gorsel/pt-pt/s-*.webp (PT-PT), gorsel/nl/s-*.webp (NL), gorsel/cs/s-*.webp (CS), gorsel/vi/s-*.webp (VI), gorsel/th/s-*.webp (TH), gorsel/ja/s-*.webp (JA), gorsel/ko/s-*.webp (KO) ve gorsel/s-*.webp (EN). Panel ekranlarında
      örnek veri var (App Store görsellerindeki takımın aynısı). -->
 <section id="ozellikler">
   <div class="kap">
@@ -4776,18 +4791,285 @@ const JA = {
   "serit":["セット割","アップセルとダウンセル","サンキューページのオファー","代引き手数料","ルールで代引きを非表示","WhatsAppでの注文確認","A/Bテスト","配達率レポート","MetaとTikTokのサーバーサイドイベント","22言語"]
 };
 
+/* Korece (03.12.2026; Güney Kore, satıcıya 합니다/하세요, "당신" yok — panel app/lib/i18n/ko.ts gibi; özne çoğu yerde düşer,
+   alıcı "고객"). Anahtarlar JA ile aynı; eksik anahtarda üretici durur. ko/index.html `node scripts/site-dil-sayfa.mjs` ile üretilir.
+   Terim: app/lib/i18n/ko.ts (cash on delivery → "착불" / "착불 결제", açıklamada bir kez "착불(대금 상환)"; COD ücreti →
+   "착불 수수료"; checkout → "결제 화면" ("Shopify 결제 화면"); thank-you page → "감사 페이지"; bundle → "번들" ("번들 카드",
+   "번들 할인"); quantity offers → "수량 오퍼" (plan özelliği); plan → "요금제" ("Free 요금제"); hediye → "사은품" ("장바구니 금액별
+   사은품"); upsell/downsell → "업셀" / "다운셀"; order bump → "오더 범프"; add-on → "추가 상품"; popup → "팝업"; uygulama paneli →
+   "관리 화면"; Shopify admin → "Shopify 관리자"; tema düzenleyici → "테마 편집기"; teslim oranı → "배송 완료율"; tahsil edilen →
+   "수금액"; geri sayım → "카운트다운"; "서버 측 전환 이벤트"; "초과 요금"; "실시간 채팅 지원"; "우선 지원"; gift card → "기프트 카드";
+   Shopify'daki manuel yöntemin adı panel gibi “Cash on Delivery (COD)”, ayar yolu 설정 → 결제).
+   Free/Growth/Pro çevrilmez. Tırnak “…”. Cümle sonu nokta, başlık ve kısa etiketlerde nokta yok; sorular ? ile.
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/ko.json ve extensions/cod-thankyou/locales/ko.json
+   metinleri ("1개" / "2개", "10% 할인", "₩9,800 절약" (paket_saved: tutar önde, CSS order yok), "결제 계속하기", "네, 추가합니다",
+   "아니요, 결제 화면으로 이동", "착불 수수료", "배송 시 결제할 총액", "WhatsApp으로 확인", kampanya sayacı paket_timer "할인 종료까지",
+   upsell sayacı "혜택 종료까지"); hediye çubuğu bloktaki gift_bar / gift_won kalıbı ("₩41,000 더 담으면 에코백 무료 증정" /
+   "에코백을 무료로 받으실 수 있습니다"); tasarruf özeti bloktaki paket_summary "이번 주문의 총 혜택: …" (kısaltmadan sığıyor). Yüzde boşluksuz (10%).
+   Demo tutarları KRW: ₩ önde, boşluksuz, ondalıksız, virgül binlik ayırıcı (₩49,000); rakamlar İngilizce demonun oranlarıyla
+   (1 adet 49,000, 2 adet %10, 3 adet %18 indirim, ek ürün 7,000, upsell 12,000 → 9,600 (%20), COD ücreti 3,000, hediye eşiği ₩90,000);
+   plan fiyatları öbür diller gibi `$7.50`. Puan noktayla (5.0). */
+const KO = {
+  "demo.zaman":"할인 종료까지",
+  "demo.hediye":"₩41,000 더 담으면 에코백 무료 증정",
+  "fact.n4":"25%",
+  "nav.feat":"기능",
+  "nav.how":"사용 방법",
+  "nav.price":"요금",
+  "nav.reviews":"리뷰",
+  "nav.faq":"자주 묻는 질문",
+  "nav.cta":"무료 설치",
+  "hero.badge":"Shopify App Store에서 이용 가능",
+  "hero.rating":"<b>5.0</b> · 리뷰 4개",
+  "hero.h1":"모든 착불 고객에게서 <span class=\"vurgu\">더&nbsp;큰&nbsp;주문</span>을 받으세요",
+  "hero.sub":"상품 페이지에서는 수량 할인, 업셀, 무료 사은품을 제공하고, 판매 후에는 착불 수수료, 착불을 숨기는 규칙, WhatsApp 주문 확인을 지원합니다. 모든 주문은 지금처럼 Shopify 기본 결제 화면에서 완료됩니다.",
+  "hero.cta1":"Shopify에 무료로 설치",
+  "hero.cta2":"기능 살펴보기",
+  "hero.g1":"월 60건 주문까지 무료",
+  "hero.g2":"초기 비용 없음",
+  "hero.g3":"고객 정보는 Shopify 결제 화면에",
+  "demo.c1":"번들 할인",
+  "demo.c2":"오더 범프",
+  "demo.c3":"업셀 팝업",
+  "demo.c4":"Shopify 결제 화면",
+  "demo.c5":"수수료 + WhatsApp 확인",
+  "demo.h":"번들을 선택하세요",
+  "demo.sub":"결제 화면에서 착불 결제를 선택할 수 있습니다.",
+  "demo.k1":"1개",
+  "demo.r1":"10% 할인",
+  "demo.k2":"2개",
+  "demo.kazan":"절약",
+  "demo.r2":"18% 할인",
+  "demo.k3":"3개",
+  "demo.kazan2":"절약",
+  "demo.ek":"케어 키트를 주문에 추가",
+  "demo.ekAlt":"이번 주문에만 적용되는 특별가",
+  "demo.ara":"소계",
+  "demo.kargo":"배송비는 결제 화면에서 계산됩니다.",
+  "demo.btn":"결제 계속하기",
+  "demo.trust":"배송 정보는 결제 화면에서 입력합니다.",
+  "demo.upH":"이것도 함께, 20% 할인",
+  "demo.upP":"이번 주문에만 적용되는 특별가입니다. 한 번 누르면 장바구니에 담고 결제 화면으로 이동합니다.",
+  "demo.upT":"혜택 종료까지",
+  "demo.upU":"대나무 스푼 세트",
+  "demo.upR":"20% 할인",
+  "demo.upY":"네, 추가합니다",
+  "demo.upN":"아니요, 결제 화면으로 이동",
+  "demo.co":"Shopify 결제 화면",
+  "demo.coIletisim":"연락처",
+  "demo.coTeslimat":"배송",
+  "demo.coNot":"고객은 여기에서 Shopify 자체 양식에 정보를 입력합니다.",
+  "demo.coOdeme":"결제",
+  "demo.coKart":"신용카드",
+  "demo.coKapida":"착불 결제 (COD)",
+  "demo.coKapidaNot":"상품을 받을 때 결제합니다. 착불 수수료가 주문에 추가됩니다.",
+  "demo.coToplam":"합계",
+  "demo.coBtn":"주문 완료",
+  "demo.tyNo":"주문 #1042",
+  "demo.ty":"감사합니다!",
+  "demo.tyUcret":"착불 수수료",
+  "demo.tyToplam":"배송 시 결제할 총액",
+  "demo.tyBaslik":"배송 시 결제",
+  "demo.tyMetin":"이 주문은 상품을 받을 때 결제합니다. 착불 수수료가 추가되었으니 배송 기사님께 드릴 총액을 준비해 주세요.",
+  "demo.waT":"WhatsApp으로 주문을 확인해 주세요",
+  "demo.waP":"한 번의 탭으로 확인해 주시면 주문을 빠르게 준비할 수 있습니다.",
+  "demo.waB":"WhatsApp으로 확인",
+  "demo.a1":"상품 페이지",
+  "demo.a2":"업셀",
+  "demo.a3":"결제 화면",
+  "demo.a4":"감사 페이지",
+  "fact.f1":"상품 페이지 블록 언어",
+  "fact.f2":"관리 화면 지원 언어",
+  "fact.f3":"Free 요금제 월 주문 수",
+  "fact.f4":"연간 결제 할인",
+  "how.eyebrow":"사용 방법",
+  "how.title":"3단계로 시작하세요. 주문 흐름은 그대로입니다",
+  "how.sub":"Codship은 결제 화면을 대체하지 않습니다. 상품 페이지에서 오퍼를 판매하고 주문은 Shopify에 넘깁니다.",
+  "how.s1t":"Shopify App Store에서 설치",
+  "how.s1p":"클릭 한 번으로 설치됩니다. 월 60건 주문까지 무료이며, 유료 요금제 요금은 Shopify 청구서에 함께 청구됩니다.",
+  "how.s2t":"오퍼 설정",
+  "how.s2p":"관리 화면에서 수량별 할인, 추가 상품, 업셀 팝업을 만들고 테마 편집기에서 상품 페이지에 블록을 추가하세요. 코드는 필요 없습니다.",
+  "how.s3t":"주문은 Shopify에서 완료",
+  "how.s3p":"고객은 Shopify 결제 화면에서 착불 결제를 선택하고 주문합니다. 배송 완료된 주문과 수금액은 관리 화면에서 확인할 수 있습니다.",
+  "feat.eyebrow":"기능",
+  "feat.title":"착불 스토어에 필요한 모든 것을 하나의 앱에",
+  "feat.sub":"고객은 상품 페이지에서 오퍼를 고르고 Shopify 결제 화면에서 구매를 마칩니다. 실제로 배송되는 주문을 어떤 캠페인이 만들어 내는지 확인할 수 있습니다.",
+  "tab.t1":"번들 할인",
+  "tab.t2":"업셀과 다운셀",
+  "tab.t3":"감사 페이지",
+  "tab.t4":"착불 수수료",
+  "tab.t5":"규칙으로 숨기기",
+  "tab.t6":"분석과 A/B 테스트",
+  "tab.t7":"WhatsApp 확인",
+  "tab.p1h":"할인 혜택이 한눈에 보이는 번들 카드",
+  "tab.p1p":"고객은 1개, 2개, 3개 중에서 고르고, 각 카드에는 할인율과 절약 금액이 분명하게 표시됩니다. 버튼 하나로 번들이 장바구니에 담기고 Shopify 결제 화면이 열립니다.",
+  "tab.p1b1":"수량별 단계 할인, 할인 배지, 절약 금액 표시",
+  "tab.p1b2":"체크되지 않은 추가 상품 체크박스(오더 범프) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"번들 무료 사은품, 카운트다운, 맞춤 색상 <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"결제 화면으로 가기 전에 상품 하나를 더 제안",
+  "tab.p2p":"고객이 결제 버튼을 누르면 팝업이 할인된 상품을 제안합니다. 거절하면 더 저렴한 두 번째 오퍼(다운셀)가 표시됩니다. 수락한 상품은 같은 장바구니에 담겨 결제 화면으로 이동합니다.",
+  "tab.p2b1":"카운트다운과 옵션 선택",
+  "tab.p2b2":"거절 후 다운셀",
+  "tab.p2b3":"장바구니 금액별 사은품과 진행 막대",
+  "tab.p3h":"주문 후 한 번 더, 감사 페이지에서",
+  "tab.p3p":"주문이 완료되면 감사 페이지에 특별 오퍼가 표시됩니다. 한 번 누르면 상품이 같은 주문에 추가되고, 상품을 받을 때 함께 결제합니다.",
+  "tab.p3b1":"같은 주문에 추가, 별도 배송 없음",
+  "tab.p3b2":"오퍼 카운트다운",
+  "tab.p3b3":"착불 수수료와 결제할 총액을 같은 페이지에서 안내",
+  "tab.url3":"감사 페이지",
+  "tab.p4h":"미결제 착불 주문에만 수수료를",
+  "tab.p4p":"수수료는 고정 금액 또는 비율로 설정합니다. 착불로 접수된 미결제 주문에만 추가되며, 온라인으로 결제된 주문에는 추가되지 않습니다. 배송 기사님께 결제할 금액은 고객이 감사 페이지에서 확인합니다.",
+  "tab.p4b1":"설정한 주문 금액 이상이면 무료",
+  "tab.p4b2":"수수료는 감사 페이지와 결제 방법 설명에 표시",
+  "tab.p4b3":"필요하면 착불을 Shopify의 유료 배송 옵션과 연결",
+  "tab.p5h":"원하지 않는 곳에서는 착불을 숨기세요",
+  "tab.p5p":"장바구니의 컬렉션, 주문 합계, 국가, 기프트 카드, 선택한 배송 요금에 따라 Shopify 결제 화면에서 착불을 숨깁니다. 위험한 주문을 발생 전에 막을 수 있습니다.",
+  "tab.p5b1":"최소 및 최대 주문 합계",
+  "tab.p5b2":"상품, 컬렉션, 국가, 할인 등",
+  "tab.p5b3":"규칙은 결제 화면 안에서 Shopify 자체 인프라로 실행",
+  "tab.p6h":"주문 수가 아니라 수금액을 보세요",
+  "tab.p6p":"광고 관리자는 주문을 세지만, 실제로 돈이 들어왔는지는 배송이 결정합니다. Codship은 배송 완료, 배송 중, 발송 대기, 수령 거부 주문과 오퍼 매출, 각 주문이 들어온 캠페인을 보여 줍니다.",
+  "tab.p6b1":"캠페인별 배송 완료율과 수금액",
+  "tab.p6b2":"블록의 두 버전을 A/B 테스트하고 95% 신뢰도로 승자를 결정",
+  "tab.p6b3":"착불 주문에 주문 태그 자동 추가",
+  "tab.p7h":"WhatsApp으로 주문 확인 받기",
+  "tab.p7p":"착불 고객에게는 감사 페이지에 버튼이 표시됩니다. 버튼을 누르면 주문 번호, 상품, 배송 시 결제할 금액이 담긴 메시지가 스토어의 WhatsApp 번호로 열립니다. 메시지를 보낸 고객은 주문을 확인한 것입니다.",
+  "tab.p7b1":"허위 주문을 쉽게 가려냄",
+  "tab.p7b2":"메시지와 버튼 문구는 직접 설정",
+  "tab.p7b3":"Free 요금제에 포함",
+  "tab.url7":"감사 페이지",
+  "dash.eyebrow":"관리 화면",
+  "dash.title":"실제로 매출을 만드는 오퍼를 확인하세요",
+  "dash.sub":"수금액, 오퍼 매출, 추가된 착불 수수료, 배송 완료율. 관리 화면은 한국어를 포함한 21개 언어를 지원합니다.",
+  "dash.k1t":"고객 정보는 Shopify에",
+  "dash.k1p":"블록은 이름, 전화번호, 주소를 묻지 않습니다. 고객은 이 정보를 Shopify 결제 화면에서 입력하고, 주문은 일반 Shopify 주문으로 표시됩니다.",
+  "dash.k2t":"Meta와 TikTok 서버 측 이벤트",
+  "dash.k2p":"전환 이벤트가 브라우저뿐 아니라 서버에서도 전송되므로 광고 관리자가 주문을 놓치지 않습니다. <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"실시간 채팅 지원",
+  "dash.k3p":"모든 요금제에서 관리 화면 안의 실시간 지원 채팅을 이용할 수 있으며, Pro에서는 우선 지원도 받을 수 있습니다.",
+  "int.eyebrow":"연동",
+  "int.title":"Shopify 기본 구성 요소 위에 구축",
+  "int.sub":"테마, 결제 화면, 감사 페이지는 Shopify의 것입니다. Codship은 이를 대체하지 않고 그 안에 연결되어 작동합니다.",
+  "int.e1t":"테마 편집기",
+  "int.e1p":"블록은 앱 블록으로 상품 페이지에 추가되어 테마 디자인에 자연스럽게 어울립니다.",
+  "int.e2t":"Shopify 결제 화면",
+  "int.e2p":"고객 정보와 결제는 Shopify에 남습니다. 착불 규칙은 결제 화면 안에서 Shopify 인프라로 실행됩니다.",
+  "int.e3t":"감사 페이지",
+  "int.e3p":"수수료 안내, 주문 추가 오퍼, WhatsApp 버튼은 Shopify 감사 페이지에 표시됩니다.",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"구매 이벤트가 서버에서 Meta로 전송됩니다. <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"구매 이벤트가 서버에서 TikTok으로 전송됩니다. <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"고객은 준비된 메시지로 스토어의 WhatsApp 번호에 주문을 확인합니다.",
+  "int.lang":"블록은 스토어 언어로 표시됩니다(오른쪽에서 왼쪽으로 쓰는 아랍어를 포함한 22개 언어). 관리 화면은 21개 언어를 지원합니다.",
+  "rev.eyebrow":"리뷰",
+  "rev.title":"스토어들의 후기",
+  "rev.score":"<b>5.0</b> · Shopify App Store 리뷰 4개",
+  "rev.five1":"5점 만점에 5점",
+  "rev.r1":"튀르키예 · 2026년 11월 16일",
+  "rev.five2":"5점 만점에 5점",
+  "rev.r2":"영국 · 2026년 11월 14일",
+  "rev.five3":"5점 만점에 5점",
+  "rev.r3":"튀르키예 · 2026년 11월 16일",
+  "rev.note":"리뷰는 Shopify App Store에 작성된 그대로(터키어) 게재합니다.",
+  "rev.link":"App Store의 모든 리뷰",
+  "price.eyebrow":"요금",
+  "price.title":"무료로 시작하고, 성장하면 업그레이드하세요",
+  "price.sub":"요금은 Shopify가 미국 달러로 청구하며 기존 Shopify 청구서에 추가됩니다. 초기 비용은 없습니다.",
+  "price.monthly":"월간 결제",
+  "price.yearly":"연간 결제",
+  "price.save":"25% 할인",
+  "price.p0name":"Free",
+  "price.p0q":"월 60건 주문",
+  "price.p0f1":"수량 오퍼와 번들 카드",
+  "price.p0f2":"업셀, 다운셀, 감사 페이지 오퍼",
+  "price.p0f3":"장바구니 금액별 사은품",
+  "price.p0f4":"착불 수수료와 착불 제한 규칙",
+  "price.p0f5":"WhatsApp 주문 확인 버튼",
+  "price.p0f6":"주문 태그와 결제 상태 자동 설정",
+  "price.p0f7":"A/B 테스트와 실시간 채팅 지원",
+  "price.cta0":"무료 설치",
+  "price.badge":"성장하는 스토어에 추천",
+  "price.mo":"/월",
+  "price.yr":"/년",
+  "price.eq1":"월 $7.50 꼴",
+  "price.p1q":"월 420건 주문",
+  "price.p1f1":"Free의 모든 기능",
+  "price.p1f2":"오더 범프(추가 상품 체크박스)",
+  "price.p1f3":"번들 무료 사은품과 맞춤 색상",
+  "price.p1f4":"Meta와 TikTok 서버 측 이벤트",
+  "price.cta1":"설치하고 Growth 선택",
+  "price.mo2":"/월",
+  "price.yr2":"/년",
+  "price.eq2":"월 $21.00 꼴",
+  "price.p2q":"주문 수 무제한",
+  "price.p2f1":"Growth의 모든 기능",
+  "price.p2f2":"초과 요금 없음",
+  "price.p2f3":"우선 지원",
+  "price.cta2":"설치하고 Pro 선택",
+  "price.note":"<b>월간 한도를 넘으면:</b> 월간 결제 Growth에서는 420건을 넘는 주문 1건당 $0.05가 부과되며 최대 $50입니다. Pro에는 주문 수 한도도 초과 요금도 없습니다. Free와 연간 결제 요금제에서는 초과 요금이 전혀 없으며, 한도를 모두 쓰면 월말까지 블록이 숨겨지고 고객은 일반 장바구니와 결제 화면으로 계속 쇼핑합니다.",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"자주 묻는 질문",
+  "faq.q1":"앱이 고객의 개인 정보를 수집하나요?",
+  "faq.a1":"아니요. 블록은 이름, 전화번호, 이메일, 주소를 묻지 않습니다. 고객은 이 정보를 Shopify 결제 화면에서 Shopify 자체 양식에 입력합니다. 앱은 보고서를 위해 주문 번호, 금액, 선택한 오퍼, 배송 결과만 보관합니다.",
+  "faq.q2":"Shopify에서 주문은 평소와 같나요?",
+  "faq.a2":"네. 고객은 Shopify 결제 화면에서 착불 결제를 선택해 주문합니다. Codship은 주문을 생성하지 않습니다. 주문은 다른 주문과 똑같이 주문 목록, 보고서, 주문 처리 흐름에 표시됩니다.",
+  "faq.q3":"착불 수수료가 결제 화면의 합계에 표시되나요?",
+  "faq.a3":"Shopify에서는 앱이 결제 화면의 합계를 변경할 수 없습니다. Codship은 착불 주문이 완료되고 몇 초 뒤에 수수료를 별도 항목으로 주문에 추가합니다. 고객은 결제 방법 설명과 감사 페이지에서 수수료를 확인합니다. 원하시면 Shopify에서 만든 유료 배송 옵션에 착불을 연결할 수도 있으며, 이 경우 수수료가 결제 화면에 배송비로 표시됩니다.",
+  "faq.q4":"착불은 어디에서 선택하나요?",
+  "faq.a4":"Shopify 결제 화면에서 선택합니다. 스토어의 설정 → 결제에서 수동 결제 방법 “Cash on Delivery (COD)”를 활성화하면 고객이 결제 화면에서 착불(대금 상환)을 선택할 수 있습니다. Codship은 대금을 받지 않습니다.",
+  "faq.q5":"설정에 코드가 필요한가요?",
+  "faq.a5":"아니요. App Store에서 설치하고, 관리 화면에서 오퍼를 설정한 뒤 테마 편집기에서 상품 페이지에 블록을 추가하면 됩니다. 단계는 관리 화면이 안내합니다.",
+  "faq.q6":"요금제 한도에 도달하면 어떻게 되나요?",
+  "faq.a6":"월간 결제 Growth에서는 주문이 건당 $0.05로 계속 접수되며 최대 $50입니다. Pro에는 주문 수 한도가 없습니다. Free와 연간 결제 Growth에서는 월말까지 블록이 숨겨지고, 고객은 일반 장바구니와 결제 화면으로 구매를 계속합니다. 어느 경우에도 판매를 놓치지 않습니다.",
+  "faq.q7":"무료 체험이 있나요?",
+  "faq.a7":"유료 요금제에는 체험 기간이 없습니다. 대신 Free 요금제은 기간 제한이 없으며 월 60건 주문까지 주요 기능을 모두 사용할 수 있습니다. 준비가 되면 관리 화면에서 Growth 또는 Pro로 업그레이드하세요.",
+  "faq.q8":"어떤 언어를 지원하나요?",
+  "faq.a8":"관리 화면은 21개 언어, 고객에게 표시되는 블록은 한국어와 오른쪽에서 왼쪽으로 쓰는 아랍어를 포함한 22개 언어를 지원합니다.",
+  "faq.q9":"해지하려면 어떻게 하나요?",
+  "faq.a9":"Shopify 관리자에서 앱을 삭제하세요. 구독은 Shopify가 자동으로 해지합니다. 이메일을 보내거나 미리 알릴 필요가 없습니다.",
+  "close.title":"모든 착불 주문에서 더 많은 매출을",
+  "close.sub":"월 60건 주문까지 무료. 초기 비용도 코드도 필요 없으며, 주문 흐름은 Shopify에 그대로 남습니다.",
+  "close.cta":"Shopify에 무료로 설치",
+  "foot.tag":"Shopify 스토어를 위한 착불 오퍼와 업셀.",
+  "foot.product":"제품",
+  "foot.feat":"기능",
+  "foot.price":"요금",
+  "foot.legal":"법적 고지",
+  "foot.l1":"개인정보 처리방침",
+  "foot.l2":"데이터 처리 부속서(DPA)",
+  "foot.l3":"데이터 처리 방식",
+  "foot.l4":"데이터 요청",
+  "foot.contact":"문의",
+  "foot.copy":"© 2026 Codship. Shopify Inc.와 제휴하거나 Shopify Inc.의 보증을 받은 서비스가 아닙니다. Shopify는 Shopify Inc.의 상표입니다.",
+  "alt.blok":"상품 페이지의 번들 카드, 추가 상품 체크박스, 결제 버튼",
+  "alt.upsell":"업셀 팝업 실시간 미리보기: 오퍼와 거절 후 두 번째 오퍼",
+  "alt.hediye":"장바구니 금액별 사은품: 기준 금액 도달 전과 후",
+  "alt.tesekkur":"감사 페이지에 표시되는 주문 고객 전용 특별 오퍼",
+  "alt.ucret":"관리 화면의 착불 수수료 설정과 감사 페이지 미리보기",
+  "alt.ucretOn":"감사 페이지의 착불 수수료와 결제할 총액",
+  "alt.kurallar":"착불을 숨기는 규칙 목록",
+  "alt.analitik":"분석: 수금액, 배송 결과, 일별 주문 수",
+  "alt.kaynaklar":"주문 유입 경로: 유입 경로별 배송 완료율",
+  "alt.whatsapp":"감사 페이지의 “WhatsApp으로 확인” 버튼",
+  "alt.pano":"Codship 대시보드: 주문, 수금액, 오퍼 매출, 배송 완료율",
+  "alt.abtest":"A/B 테스트: 두 버전과 승자",
+  "serit":["번들 할인","업셀과 다운셀","감사 페이지 오퍼","착불 수수료","규칙으로 착불 숨기기","WhatsApp 주문 확인","A/B 테스트","배송 완료율 보고서","Meta와 TikTok 서버 측 이벤트","22개 언어"]
+};
+
 const MAGAZA = "https://apps.shopify.com/codship-cod-form-upsells";
 
 /* Sayfanın kendi dili HTML'de yazılı: kök sayfa (index.html) İngilizce,
    tr/index.html Türkçe, es/index.html İspanyolca, fr/index.html Fransızca,
    it/index.html İtalyanca, de/index.html Almanca, pl/index.html Lehçe, pt-br/index.html
-   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe, cs/index.html Çekçe, vi/index.html Vietnamca, th/index.html Tayca, ja/index.html Japonca. Dil sayfaları
+   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe, cs/index.html Çekçe, vi/index.html Vietnamca, th/index.html Tayca, ja/index.html Japonca, ko/index.html Korece. Dil sayfaları
    elle yazılmaz; bu dosyadan `node scripts/site-dil-sayfa.mjs` ile üretilir (README).
-   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH ve JA sözlükleri
+   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA ve KO sözlükleri
    yukarıda; dil sayfalarında İngilizce metin üretici tarafından
    EN_HAZIR'a gömülür. Dil anahtarı klasör adıyla aynı, küçük harf ("pt-br");
    <html lang>, hreflang ve App Store ?locale= için BCP 47 yazımı ("pt-BR") LANG_KOD'dan. */
-const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs", "vi", "th", "ja"];
+const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs", "vi", "th", "ja", "ko"];
 const LANG_KOD = { "pt-br": "pt-BR", "pt-pt": "pt-PT" };
 const langKod = d => LANG_KOD[d] || d;
 /* Dil seçicideki kısa kod (görünen hap). */
@@ -4800,8 +5082,8 @@ const EN_HAZIR = {"nav.feat":"Features","nav.how":"How it works","nav.price":"Pr
 const TOPLANAN = {};
 document.querySelectorAll("[data-t]").forEach(el => { TOPLANAN[el.dataset.t] = el.innerHTML; });
 document.querySelectorAll("[data-alt]").forEach(el => { TOPLANAN[el.dataset.alt] = el.alt; });
-const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS, vi: VI, th: TH, ja: JA };
-const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit, vi: VI.serit, th: TH.serit, ja: JA.serit };
+const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS, vi: VI, th: TH, ja: JA, ko: KO };
+const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit, vi: VI.serit, th: TH.serit, ja: JA.serit, ko: KO.serit };
 
 const SAYFA_BASLIK = {
   en: "Codship — COD fees, quantity offers and upsells for Shopify",
@@ -4817,7 +5099,8 @@ const SAYFA_BASLIK = {
   cs: "Codship — Dobírka v Shopify: množstevní nabídky a upselly",
   vi: "Codship — Thanh toán khi nhận hàng trên Shopify: ưu đãi theo số lượng và upsell",
   th: "Codship — เก็บเงินปลายทางบน Shopify: ข้อเสนอตามจำนวนและ Upsell",
-  ja: "Codship — Shopifyの代金引換：セット割とアップセル"
+  ja: "Codship — Shopifyの代金引換：セット割とアップセル",
+  ko: "Codship — Shopify 착불 결제: 번들 할인과 업셀"
 };
 
 /* ── demo tutarları ─────────────────────────────────────────
@@ -4835,6 +5118,8 @@ const SAYFA_BASLIK = {
    Japoncada JPY: ¥ önde ve boşluksuz, ondalıksız, virgül binlik ayırıcı (¥4,980); rakamlar İngilizce demonun
    oranlarıyla (1 adet 4,980, ek ürün 980, upsell 1,500 → 1,200, COD ücreti 330, hediye eşiği ¥9,500; 3 adet
    14,940 × 0,82 = 12,250.8 → 12,251).
+   Korecede KRW: ₩ önde ve boşluksuz, ondalıksız, virgül binlik ayırıcı (₩49,000); rakamlar İngilizce demonun
+   oranlarıyla (1 adet 49,000, ek ürün 7,000, upsell 12,000 → 9,600, COD ücreti 3,000, hediye eşiği ₩90,000).
    Hesaplar: 2 adet %10, 3 adet %18 indirim, upsell %20. */
 const TUTAR = {
   tr:{p0:699.90,p1:1259.82,o1:1399.80,s1:139.98,p2:1721.75,o2:2099.70,s2:377.95,ek:99.90,up:119.20,upo:149.00,ucret:150.00},
@@ -4852,6 +5137,7 @@ TUTAR.cs = { ...TUTAR.en };
 TUTAR.vi = {p0:350000,p1:630000,o1:700000,s1:70000,p2:861000,o2:1050000,s2:189000,ek:50000,up:60000,upo:75000,ucret:25000};
 TUTAR.th = {p0:750,p1:1350,o1:1500,s1:150,p2:1845,o2:2250,s2:405,ek:99,up:120,upo:150,ucret:50};
 TUTAR.ja = {p0:4980,p1:8964,o1:9960,s1:996,p2:12251,o2:14940,s2:2689,ek:980,up:1200,upo:1500,ucret:330};
+TUTAR.ko = {p0:49000,p1:88200,o1:98000,s1:9800,p2:120540,o2:147000,s2:26460,ek:7000,up:9600,upo:12000,ucret:3000};
 for (const d of DILLER) {
   const t = TUTAR[d];
   t.top = +(t.p1 + t.ek + t.up).toFixed(2);
@@ -4871,14 +5157,15 @@ const bicimCS = new Intl.NumberFormat("cs-CZ",{minimumFractionDigits:2,maximumFr
 const bicimVI = new Intl.NumberFormat("vi-VN",{maximumFractionDigits:0});
 const bicimTH = new Intl.NumberFormat("th-TH",{maximumFractionDigits:0});
 const bicimJA = new Intl.NumberFormat("ja-JP",{maximumFractionDigits:0});
-const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : dil === "vi" ? bicimVI.format(n) + "\u00a0₫" : dil === "th" ? "฿" + bicimTH.format(n) : dil === "ja" ? "¥" + bicimJA.format(n) : bicimTR.format(n) + " ₺";
+const bicimKO = new Intl.NumberFormat("ko-KR",{maximumFractionDigits:0});
+const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : dil === "vi" ? bicimVI.format(n) + "\u00a0₫" : dil === "th" ? "฿" + bicimTH.format(n) : dil === "ja" ? "¥" + bicimJA.format(n) : dil === "ko" ? "₩" + bicimKO.format(n) : bicimTR.format(n) + " ₺";
 function tutarlariBas(){
   document.querySelectorAll("[data-tutar]").forEach(el => { el.textContent = para(TUTAR[dil][el.dataset.tutar]); });
   araGoster(araDeger);
   tasarrufGoster();
 }
 
-/* Dil değişince ara toplam yeni para biriminde aynı duruma çevrilir (01.12.2026): ₺, ₫, ฿ ve ¥ rakamları
+/* Dil değişince ara toplam yeni para biriminde aynı duruma çevrilir (01.12.2026): ₺, ₫, ฿, ¥ ve ₩ rakamları
    İngilizceden farklı; çevrilmezse kökte tarayıcı dili tr/vi iken "70 ₫" gibi İngilizce rakam basılıyordu. */
 function araCevir(eski, yeni){
   const a = TUTAR[eski], b = TUTAR[yeni], durumlar = [["p0"], ["p1"], ["p2"], ["p0","ek"], ["p1","ek"], ["p2","ek"]];
@@ -4897,14 +5184,14 @@ function dilUygula(d, kaydet){
   document.documentElement.lang = langKod(d);
   document.title = SAYFA_BASLIK[d];
   /* Ekran görüntüleri de dile uyar: İngilizce takım gorsel/, Türkçe gorsel/tr/,
-     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/, Vietnamca gorsel/vi/, Tayca gorsel/th/, Japonca gorsel/ja/ (01.12.2026). */
+     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/, Vietnamca gorsel/vi/, Tayca gorsel/th/, Japonca gorsel/ja/ (01.12.2026), Korece gorsel/ko/ (03.12.2026). */
   document.querySelectorAll("[data-gorsel]").forEach(img => {
     img.src = KOK + (d === "en" ? "gorsel/" : "gorsel/" + d + "/") + img.dataset.gorsel;
     const a = s[img.dataset.alt];
     if (a != null) img.alt = a;
   });
   /* App Store bağlantıları: Türkçede ?locale=tr, İspanyolcada ?locale=es, Fransızcada ?locale=fr, İtalyancada ?locale=it,
-     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl, Çekçede ?locale=cs, Vietnamcada ?locale=vi, Taycada ?locale=th, Japoncada ?locale=ja */
+     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl, Çekçede ?locale=cs, Vietnamcada ?locale=vi, Taycada ?locale=th, Japoncada ?locale=ja, Korecede ?locale=ko */
   const ek = d === "en" ? "" : "?locale=" + langKod(d);
   document.querySelectorAll("a.magaza").forEach(a => { a.href = MAGAZA + ek; });
   document.querySelectorAll("a.magaza-yorum").forEach(a => { a.href = MAGAZA + "/reviews" + ek; });
@@ -4936,7 +5223,7 @@ let araDeger = TUTAR[SAYFA_DILI].p0;
 let sureSn = 897;
 /* Sepet tutarına göre hediye çubuğu (gerçek bloktaki gift_bar / gift_won metinleri). */
 /* Paket tasarruf özeti (gerçek bloktaki paket_summary). */
-const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}`, vi: k => `Tổng tiết kiệm: ${k}`, th: k => `ยอดประหยัดรวม: ${k}`, ja: k => `お得額合計：${k}` };
+const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}`, vi: k => `Tổng tiết kiệm: ${k}`, th: k => `ยอดประหยัดรวม: ${k}`, ja: k => `お得額合計：${k}`, ko: k => `이번 주문의 총 혜택: ${k}` };
 let seciliKart = 0;
 function tasarrufGoster(){
   const el = document.getElementById("d-tasarruf");
@@ -4957,7 +5244,8 @@ const HEDIYE = {
   cs: { esik: 130, bar: k => `Nakupte ještě za ${k} a získáte bavlněnou tašku zdarma`, won: "Získali jste bavlněnou tašku zdarma" },
   vi: { esik: 650000, bar: k => `Mua thêm ${k} để nhận miễn phí: túi vải`, won: "Bạn được tặng miễn phí: túi vải" },
   th: { esik: 1400, bar: k => `ซื้อเพิ่มอีก ${k} รับฟรี กระเป๋าผ้า`, won: "คุณได้รับกระเป๋าผ้าเป็นของแถมฟรีแล้ว" },
-  ja: { esik: 9500, bar: k => `あと${k}のお買い上げでトートバッグを無料プレゼント`, won: "トートバッグを無料でプレゼントします" }
+  ja: { esik: 9500, bar: k => `あと${k}のお買い上げでトートバッグを無料プレゼント`, won: "トートバッグを無料でプレゼントします" },
+  ko: { esik: 90000, bar: k => `${k} 더 담으면 에코백 무료 증정`, won: "에코백을 무료로 받으실 수 있습니다" }
 };
 function araGoster(n){
   araDeger = n; araEl.textContent = para(n);
@@ -5128,7 +5416,7 @@ function say(el){
   const adim = now => {
     const k = Math.min(1,(now - t0)/sure), e = 1 - Math.pow(1-k,3), v = Math.round(hedef*e);
     /* Türkçede yüzde işareti önde (%25), İngilizcede sonda (25%), İspanyolcada boşlukla (25 %),
-       Fransızcada, Almancada ve Çekçede bölünmez boşlukla (25 %), İtalyancada, Lehçede, Portekizcede, Felemenkçede, Vietnamcada, Taycada ve Japoncada İngilizce gibi boşluksuz (25%). */
+       Fransızcada, Almancada ve Çekçede bölünmez boşlukla (25 %), İtalyancada, Lehçede, Portekizcede, Felemenkçede, Vietnamcada, Taycada, Japoncada ve Korecede İngilizce gibi boşluksuz (25%). */
     el.textContent = yuzde ? (dil === "tr" ? "%" + v : dil === "es" ? v + " %" : (dil === "fr" || dil === "de" || dil === "cs") ? v + "\u00a0%" : v + "%") : v;
     if (k < 1) requestAnimationFrame(adim);
   };
@@ -5172,13 +5460,13 @@ addEventListener("scroll", barKontrol, { passive: true });
 /* ── ilk dil ── */
 let secili = null;
 try { secili = localStorage.getItem("codship-dil"); } catch(e){}
-/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/, cs/, vi/, th/ ve ja/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
+/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/, cs/, vi/, th/, ja/ ve ko/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
    o dilde diye gelir). Kökte: önce ziyaretçinin seçimi, yoksa tarayıcı dili (pt-PT → Avrupa
    Portekizcesi, öbür pt / pt-BR → Brezilya Portekizcesi). */
 if (SAYFA_DILI !== "en") secili = SAYFA_DILI;
 else if (!DILLER.includes(secili)) {
   const tarayici = (navigator.language || "en").toLowerCase();
-  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : tarayici.startsWith("vi") ? "vi" : tarayici.startsWith("th") ? "th" : tarayici.startsWith("ja") ? "ja" : "en";
+  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : tarayici.startsWith("vi") ? "vi" : tarayici.startsWith("th") ? "th" : tarayici.startsWith("ja") ? "ja" : tarayici.startsWith("ko") ? "ko" : "en";
 }
 dilSec.addEventListener("change", () => dilUygula(dilSec.value, true));
 
