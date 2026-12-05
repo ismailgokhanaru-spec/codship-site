@@ -27,6 +27,7 @@
 <link rel="alternate" hreflang="el" href="https://cod-ship.com/el/">
 <link rel="alternate" hreflang="bg" href="https://cod-ship.com/bg/">
 <link rel="alternate" hreflang="ur" href="https://cod-ship.com/ur/">
+<link rel="alternate" hreflang="hi" href="https://cod-ship.com/hi/">
 <link rel="alternate" hreflang="x-default" href="https://cod-ship.com/">
 <link rel="icon" href="../gorsel/simge-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../gorsel/simge-192.png">
@@ -54,6 +55,7 @@
 <meta property="og:locale:alternate" content="el_GR">
 <meta property="og:locale:alternate" content="bg_BG">
 <meta property="og:locale:alternate" content="ur_PK">
+<meta property="og:locale:alternate" content="hi_IN">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1F8A70">
 <style>
@@ -181,6 +183,18 @@
   html[lang="ur"] :is(h1,h2,h3){line-height:1.4}
   html[lang="ur"] .vurgu{padding-block:.12em}
   html[lang="ur"] :is(.sekme,.donem button){font-family:inherit}
+  /* Hintçe (05.12.2026, Hindistan). Yazı tipi yalnız sistemden (dış font yok): Devanagari yığını — macOS/iOS Kohinoor Devanagari,
+     Android Noto Sans Devanagari, Windows Nirmala UI / Mangal. Latin harf ve rakamlar önce gelen -apple-system / Segoe UI ile çıkar
+     (ikisinde de Devanagari yok, tarayıcı harf harf yığında ilerler). Devanagari'de üst çizgi (शिरोरेखा) harfleri birbirine bağlar:
+     harf aralığı sıfırdan farklıysa çizgi kopuyor → hi'de her yerde 0 (yıldızlar hariç). Üstteki matralar (ि ी े ै ों ँ) ve alttakiler
+     (ु ू ृ ्) Latin harften uzun: başlıkta 1.12 matraları üst satıra bindiriyor → 1.4, gövde 1.75; degrade başlıkta (.vurgu,
+     background-clip:text) boyanan alan satır kutusu kadar, matralar kırpılmasın diye dikey iç boşluk (TH gibi). Büyük harf yok
+     (text-transform etkisiz). Sekme/dönem düğmelerinde aile sayfadan (TH notu). */
+  html[lang="hi"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif;line-height:1.75}
+  html[lang="hi"] body :not(.yildizlar,.yildiz){letter-spacing:0 !important}
+  html[lang="hi"] :is(h1,h2,h3){line-height:1.4}
+  html[lang="hi"] .vurgu{padding-block:.15em}
+  html[lang="hi"] :is(.sekme,.donem button){font-family:inherit}
 
   /* ── hareket ───────────────────────────────────────── */
   .gorun{
@@ -220,7 +234,7 @@
   /* 980: menü + yedi dil düğmesi + Almanca "Kostenlos installieren" 961–966 px'te barı taşırıyordu (01.12.2026). */
   @media(max-width:980px){nav{display:none}.dil{margin-left:auto}}
 
-  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir, VI ile on iki, TH ile on üç, JA ile on dört, KO ile on beş, AR ile on altı, RO ile on yedi, EL ile on sekiz, BG ile on dokuz, UR ile yirmi dil; AR seçeneği "العربية", RO seçeneği "Română", EL seçeneği "Ελληνικά", BG seçeneği "Български").
+  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir, VI ile on iki, TH ile on üç, JA ile on dört, KO ile on beş, AR ile on altı, RO ile on yedi, EL ile on sekiz, BG ile on dokuz, UR ile yirmi, HI ile yirmi bir dil; AR seçeneği "العربية", RO seçeneği "Română", EL seçeneği "Ελληνικά", BG seçeneği "Български", HI seçeneği "हिन्दी").
      Görünen hap yalnız seçili dilin kodunu gösterir; üstünde görünmez yerel <select> durur: tıklama,
      dokunma ve klavye doğrudan ona gider, liste tarayıcının/telefonun kendi menüsüyle açılır ve dil
      adlarını tam yazar ("Português (Brasil)" / "Português (Portugal)"). font-size 16px: iOS odakta
@@ -890,6 +904,7 @@
         <option value="el" lang="el">Ελληνικά</option>
         <option value="bg" lang="bg">Български</option>
         <option value="ur" lang="ur">اردو</option>
+        <option value="hi" lang="hi">हिन्दी</option>
       </select>
     </div>
     <a class="btn kucuk magaza" href="https://apps.shopify.com/codship-cod-form-upsells?locale=tr" data-t="nav.cta">Ücretsiz kur</a>
@@ -1043,8 +1058,8 @@
      Kullanım rakamı değil, ürün gerçeği. Kaynaklar CSS yorumunda. -->
 <div class="kap">
   <div class="gercekler">
-    <div class="gercek gorun"><b data-sayac="26">26</b><span data-t="fact.f1">dilde ürün sayfası bloğu</span></div>
-    <div class="gercek gorun"><b data-sayac="26">26</b><span data-t="fact.f2">dilde yönetim paneli</span></div>
+    <div class="gercek gorun"><b data-sayac="27">27</b><span data-t="fact.f1">dilde ürün sayfası bloğu</span></div>
+    <div class="gercek gorun"><b data-sayac="27">27</b><span data-t="fact.f2">dilde yönetim paneli</span></div>
     <div class="gercek gorun"><b data-sayac="60">60</b><span data-t="fact.f3">sipariş/ay ücretsiz plan</span></div>
     <div class="gercek gorun"><b data-sayac="25" data-yuzde="1" data-t="fact.n4">%25</b><span data-t="fact.f4">yıllık ödemede indirim</span></div>
   </div>
@@ -1231,7 +1246,7 @@
     <div class="baslik gorun">
       <span class="ust-yazi" data-t="dash.eyebrow">Yönetim paneli</span>
       <h2 data-t="dash.title">Hangi teklifin para getirdiğini tek ekranda görün</h2>
-      <p data-t="dash.sub">Tahsil edilen tutar, teklif geliri, eklenen kapıda ödeme ücretleri ve teslim oranı. Panel Türkçe dahil 26 dilde.</p>
+      <p data-t="dash.sub">Tahsil edilen tutar, teklif geliri, eklenen kapıda ödeme ücretleri ve teslim oranı. Panel Türkçe dahil 27 dilde.</p>
     </div>
     <div class="ust-goruntu">
       <div class="egik" id="egik">
@@ -1280,10 +1295,10 @@
     </div>
     <ul class="diller gorun" aria-label="Bloğun dilleri">
       <li>Türkçe</li><li>English</li><li>العربية</li><li>Deutsch</li><li>Français</li><li>Español</li><li>Italiano</li><li>Nederlands</li>
-      <li>Polski</li><li>Português</li><li>Svenska</li><li>Dansk</li><li>Norsk</li><li>Suomi</li><li>Čeština</li><li>Română</li><li>Ελληνικά</li><li>Български</li><li>اردو</li><li>日本語</li><li>한국어</li>
+      <li>Polski</li><li>Português</li><li>Svenska</li><li>Dansk</li><li>Norsk</li><li>Suomi</li><li>Čeština</li><li>Română</li><li>Ελληνικά</li><li>Български</li><li>اردو</li><li>हिन्दी</li><li>日本語</li><li>한국어</li>
       <li>中文</li><li>ไทย</li><li>Tiếng Việt</li>
     </ul>
-    <p class="diller-not gorun" data-t="int.lang">Blok vitrininizin dilinde açılır (26 dil, Arapça ve Urducada sağdan sola yerleşim dahil); yönetim paneli 26 dilde.</p>
+    <p class="diller-not gorun" data-t="int.lang">Blok vitrininizin dilinde açılır (Hintçe dahil 27 dil; Arapça ve Urducada sağdan sola yerleşimle); yönetim paneli 27 dilde.</p>
   </div>
 </section>
 
@@ -1420,7 +1435,7 @@
       </details>
       <details class="gorun">
         <summary data-t="faq.q8">Türkçe destek var mı?</summary>
-        <p data-t="faq.a8">Evet. Yönetim paneli Türkçe dahil 26 dilde; müşterilerinizin gördüğü blok Türkçe, Arapça ve Urduca dahil 26 dilde. Destek Türkçe yanıtlanır.</p>
+        <p data-t="faq.a8">Evet. Yönetim paneli Türkçe dahil 27 dilde; müşterilerinizin gördüğü blok Türkçe, Hintçe, Arapça ve Urduca dahil 27 dilde. Destek Türkçe yanıtlanır.</p>
       </details>
       <details class="gorun">
         <summary data-t="faq.q9">Nasıl iptal ederim?</summary>
@@ -1624,7 +1639,7 @@ const TR = {
   "tab.url7":"Teşekkür sayfası",
   "dash.eyebrow":"Yönetim paneli",
   "dash.title":"Hangi teklifin para getirdiğini tek ekranda görün",
-  "dash.sub":"Tahsil edilen tutar, teklif geliri, eklenen kapıda ödeme ücretleri ve teslim oranı. Panel Türkçe dahil 26 dilde.",
+  "dash.sub":"Tahsil edilen tutar, teklif geliri, eklenen kapıda ödeme ücretleri ve teslim oranı. Panel Türkçe dahil 27 dilde.",
   "dash.k1t":"Müşteri bilgisi Shopify'da kalır",
   "dash.k1p":"Blok ad, telefon ya da adres istemez. Müşteri bunları Shopify ödeme sayfasında girer; sipariş listenizde sıradan bir Shopify siparişi olarak görünür.",
   "dash.k2t":"Meta ve TikTok sunucu olayları",
@@ -1646,7 +1661,7 @@ const TR = {
   "int.e5p":"Satın alma olayı sunucudan TikTok'a gider. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Müşteri siparişini mağazanızın WhatsApp numarasına hazır mesajla onaylar.",
-  "int.lang":"Blok vitrininizin dilinde açılır (26 dil, Arapça ve Urducada sağdan sola yerleşim dahil); yönetim paneli 26 dilde.",
+  "int.lang":"Blok vitrininizin dilinde açılır (Hintçe dahil 27 dil; Arapça ve Urducada sağdan sola yerleşimle); yönetim paneli 27 dilde.",
   "rev.eyebrow":"Yorumlar",
   "rev.title":"Mağazalar ne diyor?",
   "rev.score":"<b>5,0</b> · Shopify App Store'da 4 değerlendirme",
@@ -1710,7 +1725,7 @@ const TR = {
   "faq.q7":"Ücretsiz deneme var mı?",
   "faq.a7":"Ücretli planlarda deneme süresi yok; bunun yerine Ücretsiz plan süresiz ve ayda 60 siparişe kadar bütün temel özellikler açık. Hazır olduğunuzda panelden Growth ya da Pro'ya geçersiniz.",
   "faq.q8":"Türkçe destek var mı?",
-  "faq.a8":"Evet. Yönetim paneli Türkçe dahil 26 dilde; müşterilerinizin gördüğü blok Türkçe, Arapça ve Urduca dahil 26 dilde. Destek Türkçe yanıtlanır.",
+  "faq.a8":"Evet. Yönetim paneli Türkçe dahil 27 dilde; müşterilerinizin gördüğü blok Türkçe, Hintçe, Arapça ve Urduca dahil 27 dilde. Destek Türkçe yanıtlanır.",
   "faq.q9":"Nasıl iptal ederim?",
   "faq.a9":"Uygulamayı Shopify panelinizden kaldırın. Aboneliği Shopify kendisi iptal eder; bize e-posta atmanıza gerek yok, ihbar süresi de yok.",
   "close.title":"Aynı müşteriden daha büyük sepet",
@@ -1739,9 +1754,9 @@ const TR = {
   "alt.whatsapp":"Teşekkür sayfasında WhatsApp'tan onayla düğmesi",
   "alt.pano":"Codship paneli: siparişler, tahsil edilen, teklif geliri, teslim oranı",
   "alt.abtest":"A/B testi: iki sürüm ve kazanan",
-  "serit":["Adet teklifleri","Upsell ve downsell","Teşekkür sayfası teklifi","Kapıda ödeme ücreti","Kurallarla gizleme","WhatsApp onayı","A/B testi","Teslim oranı raporu","Meta ve TikTok sunucu olayları","26 dil"]
+  "serit":["Adet teklifleri","Upsell ve downsell","Teşekkür sayfası teklifi","Kapıda ödeme ücreti","Kurallarla gizleme","WhatsApp onayı","A/B testi","Teslim oranı raporu","Meta ve TikTok sunucu olayları","27 dil"]
 };
-const SERIT_EN = ["Quantity offers","Upsell & downsell","Thank-you page offer","Cash on delivery fee","Hide COD with rules","WhatsApp confirmation","A/B testing","Delivery rate report","Meta & TikTok server events","26 languages"];
+const SERIT_EN = ["Quantity offers","Upsell & downsell","Thank-you page offer","Cash on delivery fee","Hide COD with rules","WhatsApp confirmation","A/B testing","Delivery rate report","Meta & TikTok server events","27 languages"];
 
 /* İspanyolca (29.11.2026; İspanya + Kolombiya, nötr İspanyolca, "tú").
    Anahtarlar TR ile aynı; eksik anahtarda üretici durur. es/index.html
@@ -1878,7 +1893,7 @@ const ES = {
   "tab.url7":"Página de agradecimiento",
   "dash.eyebrow":"Panel",
   "dash.title":"Mira qué ofertas traen dinero de verdad",
-  "dash.sub":"Dinero cobrado, ingresos de las ofertas, cargos por pago contra entrega añadidos y tasa de entrega. El panel está disponible en 26 idiomas, incluido el español.",
+  "dash.sub":"Dinero cobrado, ingresos de las ofertas, cargos por pago contra entrega añadidos y tasa de entrega. El panel está disponible en 27 idiomas, incluido el español.",
   "dash.k1t":"Los datos del cliente se quedan en Shopify",
   "dash.k1p":"El bloque nunca pide nombre, teléfono ni dirección. El cliente los introduce en el checkout de Shopify; el pedido aparece como un pedido normal de Shopify.",
   "dash.k2t":"Eventos de servidor de Meta y TikTok",
@@ -1900,7 +1915,7 @@ const ES = {
   "int.e5p":"El evento de compra llega a TikTok desde el servidor. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"El cliente confirma su pedido al número de WhatsApp de tu tienda con un mensaje listo.",
-  "int.lang":"El bloque se abre en el idioma de tu tienda (26 idiomas, incluidos el árabe y el urdu, de derecha a izquierda); el panel está en 26 idiomas.",
+  "int.lang":"El bloque se abre en el idioma de tu tienda (27 idiomas, incluidos el hindi y, de derecha a izquierda, el árabe y el urdu); el panel está en 27 idiomas.",
   "rev.eyebrow":"Reseñas",
   "rev.title":"Lo que dicen las tiendas",
   "rev.score":"<b>5,0</b> · 4 reseñas en la Shopify App Store",
@@ -1964,7 +1979,7 @@ const ES = {
   "faq.q7":"¿Hay una prueba gratuita?",
   "faq.a7":"Los planes de pago no tienen periodo de prueba; en cambio, el plan Gratis no tiene límite de tiempo e incluye todas las funciones básicas hasta 60 pedidos al mes. Cambia a Growth o Pro desde el panel cuando estés listo.",
   "faq.q8":"¿Qué idiomas admite?",
-  "faq.a8":"El panel está disponible en 26 idiomas y el bloque que ven tus clientes en 26, incluidos el español y, de derecha a izquierda, el árabe y el urdu.",
+  "faq.a8":"El panel está disponible en 27 idiomas y el bloque que ven tus clientes en 27, incluidos el español, el hindi y, de derecha a izquierda, el árabe y el urdu.",
   "faq.q9":"¿Cómo cancelo?",
   "faq.a9":"Desinstala la app desde el panel de Shopify. Shopify cancela la suscripción por sí solo; no hace falta enviar ningún correo y no hay periodo de preaviso.",
   "close.title":"Saca más de cada pedido contra entrega",
@@ -1993,7 +2008,7 @@ const ES = {
   "alt.whatsapp":"Botón Confirmar por WhatsApp en la página de agradecimiento",
   "alt.pano":"Panel de Codship: pedidos, cobrado, ingresos de ofertas, tasa de entrega",
   "alt.abtest":"Test A/B: dos versiones y la ganadora",
-  "serit":["Ofertas por cantidad","Upsell y downsell","Oferta en la página de agradecimiento","Cargo por pago contra entrega","Ocultar el pago contra entrega con reglas","Confirmación por WhatsApp","Test A/B","Informe de tasa de entrega","Eventos de servidor de Meta y TikTok","26 idiomas"]
+  "serit":["Ofertas por cantidad","Upsell y downsell","Oferta en la página de agradecimiento","Cargo por pago contra entrega","Ocultar el pago contra entrega con reglas","Confirmación por WhatsApp","Test A/B","Informe de tasa de entrega","Eventos de servidor de Meta y TikTok","27 idiomas"]
 };
 
 /* Fransızca (30.11.2026; Fransa + Fas + Cezayir + Batı Afrika, satıcıya "vous").
@@ -2135,7 +2150,7 @@ const FR = {
   "tab.url7":"Page de remerciement",
   "dash.eyebrow":"Tableau de bord",
   "dash.title":"Voyez quelles offres rapportent vraiment de l'argent",
-  "dash.sub":"Argent encaissé, revenus des offres, frais de paiement à la livraison ajoutés et taux de livraison. Le panneau d'administration est disponible en 26 langues, dont le français.",
+  "dash.sub":"Argent encaissé, revenus des offres, frais de paiement à la livraison ajoutés et taux de livraison. Le panneau d'administration est disponible en 27 langues, dont le français.",
   "dash.k1t":"Les données client restent dans Shopify",
   "dash.k1p":"Le bloc ne demande jamais de nom, de téléphone ni d'adresse. Le client les saisit sur la page de paiement Shopify\u00a0; la commande apparaît comme une commande Shopify normale.",
   "dash.k2t":"Événements serveur Meta et TikTok",
@@ -2157,7 +2172,7 @@ const FR = {
   "int.e5p":"L'événement d'achat est envoyé à TikTok depuis le serveur. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Le client confirme sa commande au numéro WhatsApp de votre boutique avec un message prêt à envoyer.",
-  "int.lang":"Le bloc s'affiche dans la langue de votre boutique (26 langues, dont l'arabe et l'ourdou, de droite à gauche)\u00a0; le panneau d'administration est disponible en 26 langues.",
+  "int.lang":"Le bloc s'affiche dans la langue de votre boutique (27 langues, dont le hindi, ainsi que l'arabe et l'ourdou, de droite à gauche)\u00a0; le panneau d'administration est disponible en 27 langues.",
   "rev.eyebrow":"Avis",
   "rev.title":"Ce qu'en disent les boutiques",
   "rev.score":"<b>5,0</b> · 4\u00a0avis sur le Shopify App Store",
@@ -2221,7 +2236,7 @@ const FR = {
   "faq.q7":"Y a-t-il un essai gratuit\u00a0?",
   "faq.a7":"Les forfaits payants n'ont pas de période d'essai\u00a0; en revanche, le forfait Free n'a pas de limite de durée et inclut toutes les fonctionnalités de base jusqu'à 60 commandes par mois. Passez à Growth ou Pro depuis le panneau d'administration quand vous êtes prêt.",
   "faq.q8":"Quelles langues sont prises en charge\u00a0?",
-  "faq.a8":"Le panneau d'administration est disponible en 26 langues et le bloc que voient vos clients en 26, dont le français ainsi que l'arabe et l'ourdou, de droite à gauche.",
+  "faq.a8":"Le panneau d'administration est disponible en 27 langues et le bloc que voient vos clients en 27, dont le français et le hindi, ainsi que l'arabe et l'ourdou, de droite à gauche.",
   "faq.q9":"Comment résilier\u00a0?",
   "faq.a9":"Désinstallez l'app depuis votre administration Shopify. Shopify annule l'abonnement de lui-même\u00a0; aucun e-mail n'est nécessaire et il n'y a pas de préavis.",
   "close.title":"Tirez davantage de chaque commande en paiement à la livraison",
@@ -2250,7 +2265,7 @@ const FR = {
   "alt.whatsapp":"Bouton Confirmer sur WhatsApp sur la page de remerciement",
   "alt.pano":"Tableau de bord Codship\u00a0: commandes, encaissé, revenus des offres, taux de livraison",
   "alt.abtest":"Test A/B\u00a0: deux versions et la gagnante",
-  "serit":["Offres par quantité","Upsell et downsell","Offre sur la page de remerciement","Frais de paiement à la livraison","Masquer le paiement à la livraison par des règles","Confirmation WhatsApp","Test A/B","Rapport de taux de livraison","Événements serveur Meta et TikTok","26 langues"]
+  "serit":["Offres par quantité","Upsell et downsell","Offre sur la page de remerciement","Frais de paiement à la livraison","Masquer le paiement à la livraison par des règles","Confirmation WhatsApp","Test A/B","Rapport de taux de livraison","Événements serveur Meta et TikTok","27 langues"]
 };
 
 /* İtalyanca (30.11.2026; İtalya, satıcıya "tu" — Shopify'ın İtalyanca arayüzü ve
@@ -2393,7 +2408,7 @@ const IT = {
   "tab.url7":"Pagina di ringraziamento",
   "dash.eyebrow":"Pannello",
   "dash.title":"Scopri quali offerte portano davvero denaro",
-  "dash.sub":"Denaro incassato, ricavi dalle offerte, commissioni contrassegno aggiunte e tasso di consegna. Il pannello di amministrazione è disponibile in 26 lingue, tra cui l'italiano.",
+  "dash.sub":"Denaro incassato, ricavi dalle offerte, commissioni contrassegno aggiunte e tasso di consegna. Il pannello di amministrazione è disponibile in 27 lingue, tra cui l'italiano.",
   "dash.k1t":"I dati dei clienti restano in Shopify",
   "dash.k1p":"Il blocco non chiede mai nome, telefono o indirizzo. Il cliente li inserisce nel checkout di Shopify; l'ordine compare come un normale ordine Shopify.",
   "dash.k2t":"Eventi lato server di Meta e TikTok",
@@ -2415,7 +2430,7 @@ const IT = {
   "int.e5p":"L'evento di acquisto viene inviato a TikTok dal server. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Il cliente conferma l'ordine al numero WhatsApp del tuo negozio con un messaggio pronto da inviare.",
-  "int.lang":"Il blocco si apre nella lingua del tuo negozio (26 lingue, inclusi l'arabo e l'urdu da destra a sinistra); il pannello di amministrazione è disponibile in 26 lingue.",
+  "int.lang":"Il blocco si apre nella lingua del tuo negozio (27 lingue, tra cui l'hindi e, da destra a sinistra, l'arabo e l'urdu); il pannello di amministrazione è disponibile in 27 lingue.",
   "rev.eyebrow":"Recensioni",
   "rev.title":"Cosa dicono i negozi",
   "rev.score":"<b>5,0</b> · 4 recensioni sullo Shopify App Store",
@@ -2479,7 +2494,7 @@ const IT = {
   "faq.q7":"C'è una prova gratuita?",
   "faq.a7":"I piani a pagamento non hanno un periodo di prova; in compenso, il piano Free non ha limiti di tempo e include tutte le funzionalità principali fino a 60 ordini al mese. Passa a Growth o Pro dal pannello di amministrazione quando sei pronto.",
   "faq.q8":"Quali lingue sono supportate?",
-  "faq.a8":"Il pannello di amministrazione è disponibile in 26 lingue e il blocco che vedono i tuoi clienti in 26, tra cui l'italiano e, da destra a sinistra, l'arabo e l'urdu.",
+  "faq.a8":"Il pannello di amministrazione è disponibile in 27 lingue e il blocco che vedono i tuoi clienti in 27, tra cui l'italiano, l'hindi e, da destra a sinistra, l'arabo e l'urdu.",
   "faq.q9":"Come si annulla l'abbonamento?",
   "faq.a9":"Disinstalla l'app dal pannello di controllo di Shopify. Shopify annulla l'abbonamento da solo; non serve nessuna email e non c'è preavviso.",
   "close.title":"Ottieni di più da ogni ordine in contrassegno",
@@ -2508,7 +2523,7 @@ const IT = {
   "alt.whatsapp":"Pulsante Conferma su WhatsApp nella pagina di ringraziamento",
   "alt.pano":"Pannello di Codship: ordini, incassato, ricavi dalle offerte, tasso di consegna",
   "alt.abtest":"Test A/B: due versioni e la vincitrice",
-  "serit":["Offerte per quantità","Upsell e downsell","Offerta nella pagina di ringraziamento","Commissione per il pagamento alla consegna","Nascondi il contrassegno con regole","Conferma WhatsApp","Test A/B","Report sul tasso di consegna","Eventi lato server di Meta e TikTok","26 lingue"]
+  "serit":["Offerte per quantità","Upsell e downsell","Offerta nella pagina di ringraziamento","Commissione per il pagamento alla consegna","Nascondi il contrassegno con regole","Conferma WhatsApp","Test A/B","Report sul tasso di consegna","Eventi lato server di Meta e TikTok","27 lingue"]
 };
 
 /* Almanca (30.11.2026; Almanya + Avusturya + İsviçre, satıcıya "du" — Shopify'ın
@@ -2653,7 +2668,7 @@ const DE = {
   "tab.url7":"Danke-Seite",
   "dash.eyebrow":"Dashboard",
   "dash.title":"Sieh, welche Angebote wirklich Geld bringen",
-  "dash.sub":"Eingenommenes Geld, Angebotsumsatz, hinzugefügte Nachnahmegebühren und Zustellquote. Das Dashboard gibt es in 26 Sprachen, darunter Deutsch.",
+  "dash.sub":"Eingenommenes Geld, Angebotsumsatz, hinzugefügte Nachnahmegebühren und Zustellquote. Das Dashboard gibt es in 27 Sprachen, darunter Deutsch.",
   "dash.k1t":"Kundendaten bleiben in Shopify",
   "dash.k1p":"Der Block fragt nie nach Name, Telefonnummer oder Adresse. Kunden geben sie im Shopify-Checkout ein; die Bestellung erscheint als normale Shopify-Bestellung.",
   "dash.k2t":"Serverseitige Events für Meta und TikTok",
@@ -2675,7 +2690,7 @@ const DE = {
   "int.e5p":"Das Kauf-Event geht vom Server an TikTok. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Kunden bestätigen ihre Bestellung mit einer fertigen Nachricht an die WhatsApp-Nummer deines Shops.",
-  "int.lang":"Der Block öffnet sich in der Sprache deines Shops (26 Sprachen, darunter Arabisch und Urdu von rechts nach links); das Dashboard gibt es in 26 Sprachen.",
+  "int.lang":"Der Block öffnet sich in der Sprache deines Shops (27 Sprachen, darunter Hindi sowie Arabisch und Urdu von rechts nach links); das Dashboard gibt es in 27 Sprachen.",
   "rev.eyebrow":"Bewertungen",
   "rev.title":"Was Shops sagen",
   "rev.score":"<b>5,0</b> · 4 Bewertungen im Shopify App Store",
@@ -2739,7 +2754,7 @@ const DE = {
   "faq.q7":"Gibt es eine kostenlose Testphase?",
   "faq.a7":"Die kostenpflichtigen Tarife haben keine Testphase; dafür ist der Free-Tarif zeitlich unbegrenzt und enthält alle Kernfunktionen bis 60 Bestellungen im Monat. Wechsle im Dashboard zu Growth oder Pro, wenn du so weit bist.",
   "faq.q8":"Welche Sprachen werden unterstützt?",
-  "faq.a8":"Das Dashboard gibt es in 26 Sprachen, den Block, den deine Kunden sehen, in 26, darunter Deutsch sowie Arabisch und Urdu von rechts nach links.",
+  "faq.a8":"Das Dashboard gibt es in 27 Sprachen, den Block, den deine Kunden sehen, in 27, darunter Deutsch und Hindi sowie Arabisch und Urdu von rechts nach links.",
   "faq.q9":"Wie kündige ich?",
   "faq.a9":"Deinstalliere die App in deinem Shopify-Admin. Shopify kündigt das Abo von selbst; keine E-Mail nötig und keine Kündigungsfrist.",
   "close.title":"Hol mehr aus jeder Bestellung per Nachnahme",
@@ -2768,7 +2783,7 @@ const DE = {
   "alt.whatsapp":"Button „Per WhatsApp bestätigen“ auf der Danke-Seite",
   "alt.pano":"Codship-Dashboard: Bestellungen, eingenommen, Angebotsumsatz, Zustellquote",
   "alt.abtest":"A/B-Test: zwei Versionen und die Gewinnerin",
-  "serit":["Mengenangebote","Upsell und Downsell","Angebot auf der Danke-Seite","Nachnahmegebühr","Nachnahme per Regeln ausblenden","WhatsApp-Bestätigung","A/B-Tests","Bericht zur Zustellquote","Serverseitige Events für Meta und TikTok","26 Sprachen"]
+  "serit":["Mengenangebote","Upsell und Downsell","Angebot auf der Danke-Seite","Nachnahmegebühr","Nachnahme per Regeln ausblenden","WhatsApp-Bestätigung","A/B-Tests","Bericht zur Zustellquote","Serverseitige Events für Meta und TikTok","27 Sprachen"]
 };
 
 /* Lehçe (01.12.2026; Polonya, satıcıya "ty" — Shopify'ın Lehçe arayüzü ve panel
@@ -2913,7 +2928,7 @@ const PL = {
   "tab.url7":"Strona podziękowania",
   "dash.eyebrow":"Panel",
   "dash.title":"Zobacz, które oferty naprawdę przynoszą pieniądze",
-  "dash.sub":"Pobrane kwoty, przychód z ofert, doliczone opłaty za pobranie i wskaźnik doręczeń. Panel aplikacji jest dostępny w 26 językach, w tym po polsku.",
+  "dash.sub":"Pobrane kwoty, przychód z ofert, doliczone opłaty za pobranie i wskaźnik doręczeń. Panel aplikacji jest dostępny w 27 językach, w tym po polsku.",
   "dash.k1t":"Dane klientów zostają w Shopify",
   "dash.k1p":"Blok nigdy nie prosi o imię i nazwisko, telefon ani adres. Klienci podają je w kasie Shopify; zamówienie pojawia się jako zwykłe zamówienie Shopify.",
   "dash.k2t":"Zdarzenia po stronie serwera dla Meta i TikTok",
@@ -2935,7 +2950,7 @@ const PL = {
   "int.e5p":"Zdarzenie zakupu trafia do TikToka z serwera. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Klienci potwierdzają zamówienie gotową wiadomością na numer WhatsApp Twojego sklepu.",
-  "int.lang":"Blok otwiera się w języku Twojego sklepu (26 języków, w tym arabski i urdu pisane od prawej do lewej); panel aplikacji jest dostępny w 26 językach.",
+  "int.lang":"Blok otwiera się w języku Twojego sklepu (27 języków, w tym hindi oraz arabski i urdu pisane od prawej do lewej); panel aplikacji jest dostępny w 27 językach.",
   "rev.eyebrow":"Opinie",
   "rev.title":"Co mówią sklepy",
   "rev.score":"<b>5,0</b> · 4 opinie w Shopify App Store",
@@ -2999,7 +3014,7 @@ const PL = {
   "faq.q7":"Czy jest darmowy okres próbny?",
   "faq.a7":"Płatne plany nie mają okresu próbnego; za to plan Free nie ma limitu czasu i obejmuje wszystkie podstawowe funkcje do 60 zamówień miesięcznie. Kiedy zechcesz, przejdź w panelu aplikacji na Growth lub Pro.",
   "faq.q8":"Jakie języki są obsługiwane?",
-  "faq.a8":"Panel aplikacji jest dostępny w 26 językach, a blok, który widzą Twoi klienci, w 26, w tym po polsku, po arabsku i w języku urdu (od prawej do lewej).",
+  "faq.a8":"Panel aplikacji jest dostępny w 27 językach, a blok, który widzą Twoi klienci, w 27, w tym po polsku i w języku hindi, a także po arabsku i w języku urdu (od prawej do lewej).",
   "faq.q9":"Jak zrezygnować?",
   "faq.a9":"Odinstaluj aplikację w panelu administracyjnym Shopify. Shopify sam anuluje subskrypcję; nie trzeba pisać e-maila i nie ma okresu wypowiedzenia.",
   "close.title":"Zyskaj więcej na każdym zamówieniu za pobraniem",
@@ -3028,7 +3043,7 @@ const PL = {
   "alt.whatsapp":"Przycisk „Potwierdź na WhatsAppie” na stronie podziękowania",
   "alt.pano":"Panel Codship: zamówienia, pobrano, przychód z ofert, wskaźnik doręczeń",
   "alt.abtest":"Test A/B: dwie wersje i zwycięska",
-  "serit":["Oferty ilościowe","Upsell i downsell","Oferta na stronie podziękowania","Opłata za pobranie","Ukrywanie płatności przy odbiorze regułami","Potwierdzenie na WhatsAppie","Testy A/B","Raport wskaźnika doręczeń","Zdarzenia Meta i TikTok po stronie serwera","26 języków"]
+  "serit":["Oferty ilościowe","Upsell i downsell","Oferta na stronie podziękowania","Opłata za pobranie","Ukrywanie płatności przy odbiorze regułami","Potwierdzenie na WhatsAppie","Testy A/B","Raport wskaźnika doręczeń","Zdarzenia Meta i TikTok po stronie serwera","27 języków"]
 };
 
 /* Brezilya Portekizcesi (01.12.2026; satıcıya "você", iyelikte artikelsiz "seu/sua" — panel
@@ -3175,7 +3190,7 @@ const PT_BR = {
   "tab.url7":"Página de agradecimento",
   "dash.eyebrow":"Painel",
   "dash.title":"Veja quais ofertas realmente trazem dinheiro",
-  "dash.sub":"Dinheiro recebido, receita com ofertas, taxas de pagamento na entrega adicionadas e índice de entrega. O painel do app está disponível em 26 idiomas, incluindo português do Brasil.",
+  "dash.sub":"Dinheiro recebido, receita com ofertas, taxas de pagamento na entrega adicionadas e índice de entrega. O painel do app está disponível em 27 idiomas, incluindo português do Brasil.",
   "dash.k1t":"Os dados dos clientes ficam na Shopify",
   "dash.k1p":"O bloco nunca pede nome, telefone ou endereço. Os clientes informam esses dados no checkout da Shopify; o pedido aparece como um pedido normal da Shopify.",
   "dash.k2t":"Eventos no servidor para Meta e TikTok",
@@ -3197,7 +3212,7 @@ const PT_BR = {
   "int.e5p":"O evento de compra vai para o TikTok a partir do servidor. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Os clientes confirmam o pedido com uma mensagem pronta para o número de WhatsApp da sua loja.",
-  "int.lang":"O bloco abre no idioma da sua loja (26 idiomas, incluindo o árabe e o urdu, escritos da direita para a esquerda); o painel do app está disponível em 26 idiomas.",
+  "int.lang":"O bloco abre no idioma da sua loja (27 idiomas, incluindo o hindi, além do árabe e do urdu, escritos da direita para a esquerda); o painel do app está disponível em 27 idiomas.",
   "rev.eyebrow":"Avaliações",
   "rev.title":"O que as lojas dizem",
   "rev.score":"<b>5,0</b> · 4 avaliações na Shopify App Store",
@@ -3261,7 +3276,7 @@ const PT_BR = {
   "faq.q7":"Tem período de teste grátis?",
   "faq.a7":"Os planos pagos não têm período de teste; em compensação, o plano Free não tem limite de tempo e inclui todos os recursos principais até 60 pedidos por mês. Quando quiser, faça upgrade para o Growth ou o Pro no painel do app.",
   "faq.q8":"Quais idiomas são suportados?",
-  "faq.a8":"O painel do app está disponível em 26 idiomas, e o bloco que seus clientes veem, em 26, incluindo português do Brasil, árabe e urdu (da direita para a esquerda).",
+  "faq.a8":"O painel do app está disponível em 27 idiomas, e o bloco que seus clientes veem, em 27, incluindo português do Brasil e hindi, além de árabe e urdu (da direita para a esquerda).",
   "faq.q9":"Como faço para cancelar?",
   "faq.a9":"Desinstale o app no admin da Shopify. A própria Shopify cancela a assinatura; não é preciso mandar e-mail e não há aviso prévio.",
   "close.title":"Ganhe mais com cada pedido com pagamento na entrega",
@@ -3290,7 +3305,7 @@ const PT_BR = {
   "alt.whatsapp":"Botão “Confirmar pelo WhatsApp” na página de agradecimento",
   "alt.pano":"Painel do Codship: pedidos, recebido, receita com ofertas, índice de entrega",
   "alt.abtest":"Teste A/B: duas versões e a vencedora",
-  "serit":["Ofertas por quantidade","Upsell e downsell","Oferta na página de agradecimento","Taxa de pagamento na entrega","Ocultar o pagamento na entrega com regras","Confirmação pelo WhatsApp","Testes A/B","Relatório de índice de entrega","Eventos no servidor para Meta e TikTok","26 idiomas"]
+  "serit":["Ofertas por quantidade","Upsell e downsell","Oferta na página de agradecimento","Taxa de pagamento na entrega","Ocultar o pagamento na entrega com regras","Confirmação pelo WhatsApp","Testes A/B","Relatório de índice de entrega","Eventos no servidor para Meta e TikTok","27 idiomas"]
 };
 
 /* Avrupa Portekizcesi (01.12.2026; Portekiz, satıcıya resmî üçüncü şahıs: "o seu", "pode", "guia-o" —
@@ -3441,7 +3456,7 @@ const PT_PT = {
   "tab.url7":"Página de agradecimento",
   "dash.eyebrow":"Painel",
   "dash.title":"Veja que ofertas trazem realmente dinheiro",
-  "dash.sub":"Dinheiro cobrado, receita das ofertas, taxas de pagamento à cobrança adicionadas e percentagem de entregas. O painel da aplicação está disponível em 26 idiomas, incluindo português europeu.",
+  "dash.sub":"Dinheiro cobrado, receita das ofertas, taxas de pagamento à cobrança adicionadas e percentagem de entregas. O painel da aplicação está disponível em 27 idiomas, incluindo português europeu.",
   "dash.k1t":"Os dados dos clientes ficam na Shopify",
   "dash.k1p":"O bloco nunca pede nome, telefone ou morada. Os clientes introduzem-nos na finalização da compra da Shopify; a encomenda aparece como uma encomenda normal da Shopify.",
   "dash.k2t":"Eventos do lado do servidor para a Meta e o TikTok",
@@ -3463,7 +3478,7 @@ const PT_PT = {
   "int.e5p":"O evento de compra é enviado para o TikTok a partir do servidor. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Os clientes confirmam a encomenda com uma mensagem pronta para o número de WhatsApp da sua loja.",
-  "int.lang":"O bloco abre no idioma da sua loja (26 idiomas, incluindo o árabe e o urdu, escritos da direita para a esquerda); o painel da aplicação está disponível em 26 idiomas.",
+  "int.lang":"O bloco abre no idioma da sua loja (27 idiomas, incluindo o hindi, além do árabe e do urdu, escritos da direita para a esquerda); o painel da aplicação está disponível em 27 idiomas.",
   "rev.eyebrow":"Avaliações",
   "rev.title":"O que dizem as lojas",
   "rev.score":"<b>5,0</b> · 4 avaliações na Shopify App Store",
@@ -3527,7 +3542,7 @@ const PT_PT = {
   "faq.q7":"Existe um período experimental gratuito?",
   "faq.a7":"Os planos pagos não têm período experimental; em contrapartida, o plano Free não tem limite de tempo e inclui todas as funcionalidades principais até 60 encomendas por mês. Quando quiser, mude para o Growth ou o Pro no painel da aplicação.",
   "faq.q8":"Que idiomas são suportados?",
-  "faq.a8":"O painel da aplicação está disponível em 26 idiomas e o bloco que os seus clientes veem em 26, incluindo português europeu, árabe e urdu (da direita para a esquerda).",
+  "faq.a8":"O painel da aplicação está disponível em 27 idiomas e o bloco que os seus clientes veem em 27, incluindo português europeu e hindi, além de árabe e urdu (da direita para a esquerda).",
   "faq.q9":"Como cancelo?",
   "faq.a9":"Desinstale a aplicação no painel de administração da Shopify. A própria Shopify cancela a subscrição; não é preciso enviar e-mail e não há período de pré-aviso.",
   "close.title":"Ganhe mais com cada encomenda à cobrança",
@@ -3556,7 +3571,7 @@ const PT_PT = {
   "alt.whatsapp":"Botão “Confirmar pelo WhatsApp” na página de agradecimento",
   "alt.pano":"Painel do Codship: encomendas, cobrado, receita das ofertas, percentagem de entregas",
   "alt.abtest":"Teste A/B: duas versões e a vencedora",
-  "serit":["Ofertas por quantidade","Upsell e downsell","Oferta na página de agradecimento","Taxa de pagamento à cobrança","Ocultar o pagamento à cobrança com regras","Confirmação pelo WhatsApp","Testes A/B","Relatório da percentagem de entregas","Eventos do lado do servidor para a Meta e o TikTok","26 idiomas"]
+  "serit":["Ofertas por quantidade","Upsell e downsell","Oferta na página de agradecimento","Taxa de pagamento à cobrança","Ocultar o pagamento à cobrança com regras","Confirmação pelo WhatsApp","Testes A/B","Relatório da percentagem de entregas","Eventos do lado do servidor para a Meta e o TikTok","27 idiomas"]
 };
 
 /* Felemenkçe (01.12.2026; Hollanda + Belçika'nın Flaman bölgesi, satıcıya "je" — Shopify'ın Felemenkçe
@@ -3704,7 +3719,7 @@ const NL = {
   "tab.url7":"Bedankpagina",
   "dash.eyebrow":"Beheer",
   "dash.title":"Zie welke aanbiedingen echt geld opleveren",
-  "dash.sub":"Geïnd geld, omzet uit aanbiedingen, toegevoegde rembourskosten en bezorgpercentage. De app is beschikbaar in 26 talen, waaronder het Nederlands.",
+  "dash.sub":"Geïnd geld, omzet uit aanbiedingen, toegevoegde rembourskosten en bezorgpercentage. De app is beschikbaar in 27 talen, waaronder het Nederlands.",
   "dash.k1t":"Klantgegevens blijven in Shopify",
   "dash.k1p":"Het blok vraagt nooit om een naam, telefoonnummer of adres. Klanten vullen die in bij de Shopify-checkout; de bestelling verschijnt als een gewone Shopify-bestelling.",
   "dash.k2t":"Gebeurtenissen via de server voor Meta en TikTok",
@@ -3726,7 +3741,7 @@ const NL = {
   "int.e5p":"De aankoopgebeurtenis gaat via de server naar TikTok. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Klanten bevestigen hun bestelling met een kant-en-klaar bericht naar het WhatsApp-nummer van je winkel.",
-  "int.lang":"Het blok opent in de taal van je webwinkel (26 talen, waaronder Arabisch en Urdu van rechts naar links); de app zelf is beschikbaar in 26 talen.",
+  "int.lang":"Het blok opent in de taal van je webwinkel (27 talen, waaronder Hindi en, van rechts naar links, Arabisch en Urdu); de app zelf is beschikbaar in 27 talen.",
   "rev.eyebrow":"Reviews",
   "rev.title":"Wat winkels zeggen",
   "rev.score":"<b>5,0</b> · 4 reviews in de Shopify App Store",
@@ -3790,7 +3805,7 @@ const NL = {
   "faq.q7":"Is er een gratis proefperiode?",
   "faq.a7":"Betaalde abonnementen hebben geen proefperiode; het Free-abonnement heeft wel geen tijdslimiet en bevat alle basisfuncties tot 60 bestellingen per maand. Stap in de app over naar Growth of Pro wanneer je er klaar voor bent.",
   "faq.q8":"Welke talen worden ondersteund?",
-  "faq.a8":"De app is beschikbaar in 26 talen en het blok dat je klanten zien in 26, waaronder Nederlands, Arabisch en Urdu (van rechts naar links).",
+  "faq.a8":"De app is beschikbaar in 27 talen en het blok dat je klanten zien in 27, waaronder Nederlands en Hindi, plus Arabisch en Urdu (van rechts naar links).",
   "faq.q9":"Hoe zeg ik op?",
   "faq.a9":"Verwijder de app in je Shopify-beheer. Shopify zegt het abonnement zelf op; je hoeft niet te mailen en er is geen opzegtermijn.",
   "close.title":"Haal meer uit elke remboursbestelling",
@@ -3819,7 +3834,7 @@ const NL = {
   "alt.whatsapp":"Knop ‘Bevestigen via WhatsApp’ op de bedankpagina",
   "alt.pano":"Codship-overzicht: bestellingen, geïnd, omzet uit aanbiedingen, bezorgpercentage",
   "alt.abtest":"A/B-test: twee versies en de winnaar",
-  "serit":["Staffelaanbiedingen","Upsell en downsell","Aanbieding op de bedankpagina","Rembourskosten","Rembours verbergen met regels","Bevestiging via WhatsApp","A/B-tests","Rapport over het bezorgpercentage","Gebeurtenissen via de server voor Meta en TikTok","26 talen"]
+  "serit":["Staffelaanbiedingen","Upsell en downsell","Aanbieding op de bedankpagina","Rembourskosten","Rembours verbergen met regels","Bevestiging via WhatsApp","A/B-tests","Rapport over het bezorgpercentage","Gebeurtenissen via de server voor Meta en TikTok","27 talen"]
 };
 
 /* Çekçe (01.12.2026; Çekya, satıcıya "ty" — Shopify'ın Çekçe yönetici arayüzü gibi; müşteri demosu blok gibi "vy").
@@ -3970,7 +3985,7 @@ const CS = {
   "tab.url7":"Stránka s poděkováním",
   "dash.eyebrow":"Přehled",
   "dash.title":"Zjisti, které nabídky opravdu vydělávají",
-  "dash.sub":"Vybrané peníze, tržby z nabídek, připočtené poplatky za dobírku a míra doručení. Aplikace je dostupná ve 26 jazycích, včetně češtiny.",
+  "dash.sub":"Vybrané peníze, tržby z nabídek, připočtené poplatky za dobírku a míra doručení. Aplikace je dostupná ve 27 jazycích, včetně češtiny.",
   "dash.k1t":"Údaje zákazníků zůstávají v Shopify",
   "dash.k1p":"Blok nikdy nežádá jméno, telefonní číslo ani adresu. Zákazníci je zadávají v pokladně Shopify; objednávka se objeví jako běžná objednávka Shopify.",
   "dash.k2t":"Serverové události pro Meta a TikTok",
@@ -3992,7 +4007,7 @@ const CS = {
   "int.e5p":"Událost nákupu jde do TikToku přes server. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Zákazníci potvrzují objednávku připravenou zprávou na WhatsApp číslo tvého obchodu.",
-  "int.lang":"Blok se otevře v jazyce tvého obchodu (26 jazyků, včetně arabštiny a urdštiny psaných zprava doleva); samotná aplikace je dostupná ve 26 jazycích.",
+  "int.lang":"Blok se otevře v jazyce tvého obchodu (27 jazyků, včetně hindštiny a také arabštiny a urdštiny psaných zprava doleva); samotná aplikace je dostupná ve 27 jazycích.",
   "rev.eyebrow":"Recenze",
   "rev.title":"Co říkají obchody",
   "rev.score":"<b>5,0</b> · 4 recenze v Shopify App Store",
@@ -4056,7 +4071,7 @@ const CS = {
   "faq.q7":"Je k dispozici zkušební období zdarma?",
   "faq.a7":"Placené tarify zkušební období nemají; tarif Free ale nemá časový limit a obsahuje všechny základní funkce až do 60 objednávek měsíčně. Na Growth nebo Pro přejdeš v aplikaci, až budeš připraven.",
   "faq.q8":"Které jazyky jsou podporované?",
-  "faq.a8":"Aplikace je dostupná ve 26 jazycích a blok, který vidí tvoji zákazníci, ve 26, včetně češtiny, arabštiny a urdštiny (zprava doleva).",
+  "faq.a8":"Aplikace je dostupná ve 27 jazycích a blok, který vidí tvoji zákazníci, ve 27, včetně češtiny a hindštiny a také arabštiny a urdštiny (zprava doleva).",
   "faq.q9":"Jak předplatné zruším?",
   "faq.a9":"Odinstaluj aplikaci v administraci Shopify. Shopify předplatné zruší samo; nemusíš psát e-mail a není žádná výpovědní lhůta.",
   "close.title":"Získej víc z každé objednávky na dobírku",
@@ -4085,7 +4100,7 @@ const CS = {
   "alt.whatsapp":"Tlačítko „Potvrdit přes WhatsApp“ na stránce s poděkováním",
   "alt.pano":"Přehled Codship: objednávky, vybráno, tržby z nabídek, míra doručení",
   "alt.abtest":"A/B test: dvě verze a vítěz",
-  "serit":["Množstevní nabídky","Upsell a downsell","Nabídka na stránce s poděkováním","Poplatek za dobírku","Skrytí dobírky pomocí pravidel","Potvrzení přes WhatsApp","A/B testy","Přehled míry doručení","Serverové události pro Meta a TikTok","26 jazyků"]
+  "serit":["Množstevní nabídky","Upsell a downsell","Nabídka na stránce s poděkováním","Poplatek za dobírku","Skrytí dobírky pomocí pravidel","Potvrzení přes WhatsApp","A/B testy","Přehled míry doručení","Serverové události pro Meta a TikTok","27 jazyků"]
 };
 
 /* Vietnamca (01.12.2026; Vietnam, satıcıya "bạn" — panel app/lib/i18n/vi.ts gibi).
@@ -4239,7 +4254,7 @@ const VI = {
   "tab.url7":"Trang cảm ơn",
   "dash.eyebrow":"Bảng điều khiển",
   "dash.title":"Biết ưu đãi nào thực sự mang về tiền",
-  "dash.sub":"Tiền đã thu, doanh thu từ ưu đãi, phí thu hộ đã cộng và tỷ lệ giao thành công. Ứng dụng có 26 ngôn ngữ, bao gồm tiếng Việt.",
+  "dash.sub":"Tiền đã thu, doanh thu từ ưu đãi, phí thu hộ đã cộng và tỷ lệ giao thành công. Ứng dụng có 27 ngôn ngữ, bao gồm tiếng Việt.",
   "dash.k1t":"Thông tin khách hàng ở lại trong Shopify",
   "dash.k1p":"Khối không bao giờ hỏi tên, số điện thoại hay địa chỉ. Khách hàng nhập các thông tin đó trên trang thanh toán Shopify; đơn hàng hiện ra như một đơn Shopify bình thường.",
   "dash.k2t":"Sự kiện phía máy chủ cho Meta và TikTok",
@@ -4261,7 +4276,7 @@ const VI = {
   "int.e5p":"Sự kiện mua hàng được gửi đến TikTok từ máy chủ. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Khách hàng xác nhận đơn hàng với số WhatsApp của cửa hàng bằng tin nhắn soạn sẵn.",
-  "int.lang":"Khối hiển thị bằng ngôn ngữ của cửa hàng bạn (26 ngôn ngữ, bao gồm tiếng Ả Rập và tiếng Urdu viết từ phải sang trái); ứng dụng có 26 ngôn ngữ.",
+  "int.lang":"Khối hiển thị bằng ngôn ngữ của cửa hàng bạn (27 ngôn ngữ, bao gồm tiếng Hindi, cùng tiếng Ả Rập và tiếng Urdu viết từ phải sang trái); ứng dụng có 27 ngôn ngữ.",
   "rev.eyebrow":"Đánh giá",
   "rev.title":"Các cửa hàng nói gì",
   "rev.score":"<b>5,0</b> · 4 đánh giá trên Shopify App Store",
@@ -4325,7 +4340,7 @@ const VI = {
   "faq.q7":"Có dùng thử miễn phí không?",
   "faq.a7":"Các gói trả phí không có thời gian dùng thử; thay vào đó, gói Free không giới hạn thời gian và có mọi tính năng cốt lõi cho đến 60 đơn hàng mỗi tháng. Bạn nâng cấp lên Growth hoặc Pro trong ứng dụng khi đã sẵn sàng.",
   "faq.q8":"Ứng dụng hỗ trợ những ngôn ngữ nào?",
-  "faq.a8":"Ứng dụng có 26 ngôn ngữ; khối mà khách hàng của bạn nhìn thấy có 26 ngôn ngữ, bao gồm tiếng Việt, cùng tiếng Ả Rập và tiếng Urdu viết từ phải sang trái.",
+  "faq.a8":"Ứng dụng có 27 ngôn ngữ; khối mà khách hàng của bạn nhìn thấy có 27 ngôn ngữ, bao gồm tiếng Việt, tiếng Hindi, cùng tiếng Ả Rập và tiếng Urdu viết từ phải sang trái.",
   "faq.q9":"Tôi hủy gói đăng ký như thế nào?",
   "faq.a9":"Gỡ cài đặt ứng dụng trong trang quản trị Shopify. Shopify tự hủy gói đăng ký; không cần gửi email và không có thời gian báo trước.",
   "close.title":"Kiếm thêm từ mỗi đơn hàng COD",
@@ -4354,7 +4369,7 @@ const VI = {
   "alt.whatsapp":"Nút “Xác nhận qua WhatsApp” trên trang cảm ơn",
   "alt.pano":"Bảng điều khiển Codship: đơn hàng, đã thu, doanh thu từ ưu đãi, tỷ lệ giao thành công",
   "alt.abtest":"Thử nghiệm A/B: hai phiên bản và phiên bản thắng",
-  "serit":["Ưu đãi theo số lượng","Upsell và downsell","Ưu đãi trên trang cảm ơn","Phí thu hộ","Ẩn COD bằng quy tắc","Xác nhận qua WhatsApp","Thử nghiệm A/B","Báo cáo tỷ lệ giao thành công","Sự kiện phía máy chủ cho Meta và TikTok","26 ngôn ngữ"]
+  "serit":["Ưu đãi theo số lượng","Upsell và downsell","Ưu đãi trên trang cảm ơn","Phí thu hộ","Ẩn COD bằng quy tắc","Xác nhận qua WhatsApp","Thử nghiệm A/B","Báo cáo tỷ lệ giao thành công","Sự kiện phía máy chủ cho Meta và TikTok","27 ngôn ngữ"]
 };
 
 /* Tayca (01.12.2026; Tayland, satıcıya "คุณ" — panel app/lib/i18n/th.ts gibi).
@@ -4507,7 +4522,7 @@ const TH = {
   "tab.url7":"หน้าขอบคุณ",
   "dash.eyebrow":"แดชบอร์ด",
   "dash.title":"ดูว่าข้อเสนอใดทำเงินได้จริง",
-  "dash.sub":"ยอดเงินที่เก็บได้ รายได้จากข้อเสนอ ค่าธรรมเนียมเก็บเงินปลายทางที่เพิ่ม และอัตราการจัดส่งสำเร็จ แอปมี 26 ภาษา รวมถึงภาษาไทย",
+  "dash.sub":"ยอดเงินที่เก็บได้ รายได้จากข้อเสนอ ค่าธรรมเนียมเก็บเงินปลายทางที่เพิ่ม และอัตราการจัดส่งสำเร็จ แอปมี 27 ภาษา รวมถึงภาษาไทย",
   "dash.k1t":"ข้อมูลลูกค้าอยู่ใน Shopify",
   "dash.k1p":"บล็อกไม่เคยขอชื่อ เบอร์โทรศัพท์ หรือที่อยู่ ลูกค้ากรอกข้อมูลเหล่านั้นในหน้าชำระเงินของ Shopify และคำสั่งซื้อจะแสดงเป็นคำสั่งซื้อ Shopify ตามปกติ",
   "dash.k2t":"อีเวนต์ฝั่งเซิร์ฟเวอร์สำหรับ Meta และ TikTok",
@@ -4529,7 +4544,7 @@ const TH = {
   "int.e5p":"อีเวนต์การซื้อถูกส่งไปยัง TikTok จากเซิร์ฟเวอร์ <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"ลูกค้ายืนยันคำสั่งซื้อกับหมายเลข WhatsApp ของร้านคุณด้วยข้อความสำเร็จรูป",
-  "int.lang":"บล็อกแสดงในภาษาของหน้าร้านคุณ (26 ภาษา รวมถึงภาษาอาหรับและภาษาอูรดูที่เขียนจากขวาไปซ้าย) ส่วนแอปมี 26 ภาษา",
+  "int.lang":"บล็อกแสดงในภาษาของหน้าร้านคุณ (27 ภาษา รวมถึงภาษาฮินดี และภาษาอาหรับกับภาษาอูรดูที่เขียนจากขวาไปซ้าย) ส่วนแอปมี 27 ภาษา",
   "rev.eyebrow":"รีวิว",
   "rev.title":"ร้านค้าพูดถึงเราอย่างไร",
   "rev.score":"<b>5.0</b> · 4 รีวิวบน Shopify App Store",
@@ -4593,7 +4608,7 @@ const TH = {
   "faq.q7":"มีช่วงทดลองใช้ฟรีหรือไม่",
   "faq.a7":"แผนแบบชำระเงินไม่มีช่วงทดลองใช้ แต่แผน Free ใช้ได้โดยไม่จำกัดเวลาและมีฟีเจอร์หลักทั้งหมดสูงสุด 60 คำสั่งซื้อต่อเดือน อัปเกรดเป็น Growth หรือ Pro ได้ในแอปเมื่อคุณพร้อม",
   "faq.q8":"รองรับภาษาใดบ้าง",
-  "faq.a8":"แอปมี 26 ภาษา ส่วนบล็อกที่ลูกค้าของคุณเห็นมี 26 ภาษา รวมถึงภาษาไทย ภาษาอาหรับ และภาษาอูรดูที่เขียนจากขวาไปซ้าย",
+  "faq.a8":"แอปมี 27 ภาษา ส่วนบล็อกที่ลูกค้าของคุณเห็นมี 27 ภาษา รวมถึงภาษาไทย ภาษาฮินดี และภาษาอาหรับกับภาษาอูรดูที่เขียนจากขวาไปซ้าย",
   "faq.q9":"ยกเลิกได้อย่างไร",
   "faq.a9":"ถอนการติดตั้งแอปจากหน้าผู้ดูแลระบบ Shopify ของคุณ Shopify จะยกเลิกการสมัครใช้งานให้เอง ไม่ต้องส่งอีเมลและไม่ต้องแจ้งล่วงหน้า",
   "close.title":"ได้มากขึ้นจากทุกคำสั่งซื้อเก็บเงินปลายทาง",
@@ -4622,7 +4637,7 @@ const TH = {
   "alt.whatsapp":"ปุ่ม “ยืนยันทาง WhatsApp” บนหน้าขอบคุณ",
   "alt.pano":"แดชบอร์ด Codship: คำสั่งซื้อ ยอดที่เก็บได้ รายได้จากข้อเสนอ อัตราการจัดส่งสำเร็จ",
   "alt.abtest":"การทดสอบ A/B: สองเวอร์ชันและผู้ชนะ",
-  "serit":["ข้อเสนอตามจำนวน","Upsell และ Downsell","ข้อเสนอบนหน้าขอบคุณ","ค่าธรรมเนียมเก็บเงินปลายทาง","ซ่อน COD ด้วยกฎ","ยืนยันทาง WhatsApp","การทดสอบ A/B","รายงานอัตราการจัดส่งสำเร็จ","อีเวนต์ฝั่งเซิร์ฟเวอร์สำหรับ Meta และ TikTok","26 ภาษา"]
+  "serit":["ข้อเสนอตามจำนวน","Upsell และ Downsell","ข้อเสนอบนหน้าขอบคุณ","ค่าธรรมเนียมเก็บเงินปลายทาง","ซ่อน COD ด้วยกฎ","ยืนยันทาง WhatsApp","การทดสอบ A/B","รายงานอัตราการจัดส่งสำเร็จ","อีเวนต์ฝั่งเซิร์ฟเวอร์สำหรับ Meta และ TikTok","27 ภาษา"]
 };
 
 /* Japonca (01.12.2026; Japonya, satıcıya です/ます, "あなた" yok — panel app/lib/i18n/ja.ts gibi).
@@ -4775,7 +4790,7 @@ const JA = {
   "tab.url7":"サンキューページ",
   "dash.eyebrow":"管理画面",
   "dash.title":"本当に売上につながるオファーがわかる",
-  "dash.sub":"回収済みの金額、オファー売上、加算された代引き手数料、配達率。管理画面は日本語を含む26言語に対応しています。",
+  "dash.sub":"回収済みの金額、オファー売上、加算された代引き手数料、配達率。管理画面は日本語を含む27言語に対応しています。",
   "dash.k1t":"お客様の情報はShopifyに",
   "dash.k1p":"ブロックが氏名、電話番号、住所を尋ねることはありません。お客様はそれらをShopifyのチェックアウトで入力し、注文は通常のShopifyの注文として表示されます。",
   "dash.k2t":"MetaとTikTokのサーバーサイドイベント",
@@ -4797,7 +4812,7 @@ const JA = {
   "int.e5p":"購入イベントはサーバーからTikTokに送信されます。 <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"お客様は用意されたメッセージで、ストアのWhatsApp番号に注文を確認します。",
-  "int.lang":"ブロックはストアフロントの言語で表示されます（右から左に書くアラビア語とウルドゥー語を含む26言語）。管理画面は26言語に対応しています。",
+  "int.lang":"ブロックはストアフロントの言語で表示されます（ヒンディー語や、右から左に書くアラビア語とウルドゥー語を含む27言語）。管理画面は27言語に対応しています。",
   "rev.eyebrow":"レビュー",
   "rev.title":"ストアの声",
   "rev.score":"<b>5.0</b> · Shopify App Storeのレビュー4件",
@@ -4861,7 +4876,7 @@ const JA = {
   "faq.q7":"無料トライアルはありますか？",
   "faq.a7":"有料プランにトライアル期間はありません。その代わり、Freeプランは期間の制限がなく、月60件の注文まで主要機能をすべて使えます。準備ができたら、管理画面からGrowthまたはProにアップグレードできます。",
   "faq.q8":"どの言語に対応していますか？",
-  "faq.a8":"管理画面は26言語、お客様に表示されるブロックは日本語や、右から左に書くアラビア語・ウルドゥー語を含む26言語に対応しています。",
+  "faq.a8":"管理画面は27言語、お客様に表示されるブロックは日本語やヒンディー語、右から左に書くアラビア語・ウルドゥー語を含む27言語に対応しています。",
   "faq.q9":"解約するには？",
   "faq.a9":"Shopify管理画面からアプリをアンインストールしてください。サブスクリプションはShopifyが自動で解約します。メールでのご連絡も事前の通知も不要です。",
   "close.title":"代引きのすべての注文から、もっと売上を",
@@ -4890,7 +4905,7 @@ const JA = {
   "alt.whatsapp":"サンキューページの「WhatsAppで確認する」ボタン",
   "alt.pano":"Codshipのダッシュボード：注文、回収済み、オファー売上、配達率",
   "alt.abtest":"A/Bテスト：2つのバージョンと勝者",
-  "serit":["セット割","アップセルとダウンセル","サンキューページのオファー","代引き手数料","ルールで代引きを非表示","WhatsAppでの注文確認","A/Bテスト","配達率レポート","MetaとTikTokのサーバーサイドイベント","26言語"]
+  "serit":["セット割","アップセルとダウンセル","サンキューページのオファー","代引き手数料","ルールで代引きを非表示","WhatsAppでの注文確認","A/Bテスト","配達率レポート","MetaとTikTokのサーバーサイドイベント","27言語"]
 };
 
 /* Korece (03.12.2026; Güney Kore, satıcıya 합니다/하세요, "당신" yok — panel app/lib/i18n/ko.ts gibi; özne çoğu yerde düşer,
@@ -5042,7 +5057,7 @@ const KO = {
   "tab.url7":"감사 페이지",
   "dash.eyebrow":"관리 화면",
   "dash.title":"실제로 매출을 만드는 오퍼를 확인하세요",
-  "dash.sub":"수금액, 오퍼 매출, 추가된 착불 수수료, 배송 완료율. 관리 화면은 한국어를 포함한 26개 언어를 지원합니다.",
+  "dash.sub":"수금액, 오퍼 매출, 추가된 착불 수수료, 배송 완료율. 관리 화면은 한국어를 포함한 27개 언어를 지원합니다.",
   "dash.k1t":"고객 정보는 Shopify에",
   "dash.k1p":"블록은 이름, 전화번호, 주소를 묻지 않습니다. 고객은 이 정보를 Shopify 결제 화면에서 입력하고, 주문은 일반 Shopify 주문으로 표시됩니다.",
   "dash.k2t":"Meta와 TikTok 서버 측 이벤트",
@@ -5064,7 +5079,7 @@ const KO = {
   "int.e5p":"구매 이벤트가 서버에서 TikTok으로 전송됩니다. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"고객은 준비된 메시지로 스토어의 WhatsApp 번호에 주문을 확인합니다.",
-  "int.lang":"블록은 스토어 언어로 표시됩니다(오른쪽에서 왼쪽으로 쓰는 아랍어와 우르두어를 포함한 26개 언어). 관리 화면은 26개 언어를 지원합니다.",
+  "int.lang":"블록은 스토어 언어로 표시됩니다(힌디어, 그리고 오른쪽에서 왼쪽으로 쓰는 아랍어와 우르두어를 포함한 27개 언어). 관리 화면은 27개 언어를 지원합니다.",
   "rev.eyebrow":"리뷰",
   "rev.title":"스토어들의 후기",
   "rev.score":"<b>5.0</b> · Shopify App Store 리뷰 4개",
@@ -5128,7 +5143,7 @@ const KO = {
   "faq.q7":"무료 체험이 있나요?",
   "faq.a7":"유료 요금제에는 체험 기간이 없습니다. 대신 Free 요금제은 기간 제한이 없으며 월 60건 주문까지 주요 기능을 모두 사용할 수 있습니다. 준비가 되면 관리 화면에서 Growth 또는 Pro로 업그레이드하세요.",
   "faq.q8":"어떤 언어를 지원하나요?",
-  "faq.a8":"관리 화면은 26개 언어, 고객에게 표시되는 블록은 한국어, 그리고 오른쪽에서 왼쪽으로 쓰는 아랍어와 우르두어를 포함한 26개 언어를 지원합니다.",
+  "faq.a8":"관리 화면은 27개 언어, 고객에게 표시되는 블록은 한국어와 힌디어, 그리고 오른쪽에서 왼쪽으로 쓰는 아랍어와 우르두어를 포함한 27개 언어를 지원합니다.",
   "faq.q9":"해지하려면 어떻게 하나요?",
   "faq.a9":"Shopify 관리자에서 앱을 삭제하세요. 구독은 Shopify가 자동으로 해지합니다. 이메일을 보내거나 미리 알릴 필요가 없습니다.",
   "close.title":"모든 착불 주문에서 더 많은 매출을",
@@ -5157,7 +5172,7 @@ const KO = {
   "alt.whatsapp":"감사 페이지의 “WhatsApp으로 확인” 버튼",
   "alt.pano":"Codship 대시보드: 주문, 수금액, 오퍼 매출, 배송 완료율",
   "alt.abtest":"A/B 테스트: 두 버전과 승자",
-  "serit":["번들 할인","업셀과 다운셀","감사 페이지 오퍼","착불 수수료","규칙으로 착불 숨기기","WhatsApp 주문 확인","A/B 테스트","배송 완료율 보고서","Meta와 TikTok 서버 측 이벤트","26개 언어"]
+  "serit":["번들 할인","업셀과 다운셀","감사 페이지 오퍼","착불 수수료","규칙으로 착불 숨기기","WhatsApp 주문 확인","A/B 테스트","배송 완료율 보고서","Meta와 TikTok 서버 측 이벤트","27개 언어"]
 };
 
 /* Arapça (03.12.2026; Modern Standart Arapça — hedef Mısır, Fas, Cezayir, Körfez; satıcıya "أنت", alıcı "العميل").
@@ -5313,7 +5328,7 @@ const AR = {
   "tab.url7":"صفحة الشكر",
   "dash.eyebrow":"لوحة التحكم",
   "dash.title":"اعرف أي العروض تجلب المال فعلًا",
-  "dash.sub":"المبالغ المحصّلة، وإيرادات العروض، ورسوم الدفع عند الاستلام المضافة، ونسبة التسليم. لوحة التحكم متاحة بـ26 لغة، منها العربية.",
+  "dash.sub":"المبالغ المحصّلة، وإيرادات العروض، ورسوم الدفع عند الاستلام المضافة، ونسبة التسليم. لوحة التحكم متاحة بـ27 لغة، منها العربية.",
   "dash.k1t":"بيانات العملاء تبقى في Shopify",
   "dash.k1p":"لا تطلب الكتلة اسمًا ولا هاتفًا ولا عنوانًا؛ يُدخلها العملاء في صفحة الدفع في Shopify، ويظهر الطلب كطلب Shopify عادي.",
   "dash.k2t":"أحداث Meta وTikTok من جهة الخادم",
@@ -5335,7 +5350,7 @@ const AR = {
   "int.e5p":"يُرسَل حدث الشراء إلى TikTok من الخادم. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"يؤكد العملاء طلبهم برسالة جاهزة إلى رقم WhatsApp الخاص بمتجرك.",
-  "int.lang":"تظهر الكتلة بلغة واجهة متجرك (26 لغة، منها العربية والأردية من اليمين إلى اليسار)؛ ولوحة التحكم متاحة بـ26 لغة.",
+  "int.lang":"تظهر الكتلة بلغة واجهة متجرك (27 لغة، منها الهندية، والعربية والأردية من اليمين إلى اليسار)؛ ولوحة التحكم متاحة بـ27 لغة.",
   "rev.eyebrow":"المراجعات",
   "rev.title":"ماذا تقول المتاجر",
   "rev.score":"<b>5.0</b> · 4 مراجعات على Shopify App Store",
@@ -5399,7 +5414,7 @@ const AR = {
   "faq.q7":"هل توجد فترة تجريبية مجانية؟",
   "faq.a7":"لا توجد فترة تجريبية في الخطط المدفوعة؛ لكن خطة Free غير محدودة المدة وتشمل كل الميزات الأساسية حتى 60 طلبًا شهريًا. ويمكنك الترقية إلى Growth أو Pro من لوحة التحكم متى شئت.",
   "faq.q8":"ما اللغات المدعومة؟",
-  "faq.a8":"لوحة التحكم متاحة بـ26 لغة، والكتلة التي يراها عملاؤك متاحة بـ26 لغة كذلك، والعربية منها في الحالتين، وكذلك الأردية، من اليمين إلى اليسار. وتظهر نصوص صفحة الشكر بالعربية أيضًا.",
+  "faq.a8":"لوحة التحكم متاحة بـ27 لغة، والكتلة التي يراها عملاؤك متاحة بـ27 لغة كذلك، والعربية منها في الحالتين، وكذلك الأردية، من اليمين إلى اليسار، ومنها أيضًا الهندية. وتظهر نصوص صفحة الشكر بالعربية أيضًا.",
   "faq.q9":"كيف ألغي الاشتراك؟",
   "faq.a9":"احذف التطبيق من لوحة إدارة Shopify، وستلغي Shopify الاشتراك تلقائيًا؛ لا حاجة إلى بريد إلكتروني ولا إلى مهلة إشعار.",
   "close.title":"احصل على المزيد من كل طلب دفع عند الاستلام",
@@ -5428,7 +5443,7 @@ const AR = {
   "alt.whatsapp":"زر «التأكيد عبر WhatsApp» في صفحة الشكر",
   "alt.pano":"لوحة Codship: الطلبات، والمبالغ المحصّلة، وإيرادات العروض، ونسبة التسليم",
   "alt.abtest":"اختبار A/B: نسختان والفائز",
-  "serit":["عروض الكمية","العروض الإضافية والبديلة","عرض صفحة الشكر","رسوم الدفع عند الاستلام","إخفاء الدفع عند الاستلام بالقواعد","تأكيد الطلب عبر WhatsApp","اختبار A/B","تقرير نسبة التسليم","أحداث Meta وTikTok من جهة الخادم","26 لغة"]
+  "serit":["عروض الكمية","العروض الإضافية والبديلة","عرض صفحة الشكر","رسوم الدفع عند الاستلام","إخفاء الدفع عند الاستلام بالقواعد","تأكيد الطلب عبر WhatsApp","اختبار A/B","تقرير نسبة التسليم","أحداث Meta وTikTok من جهة الخادم","27 لغة"]
 };
 
 /* Romence (05.12.2026; Romanya + Moldova, satıcıya "tu" — Romen e-ticaret yazılımlarındaki yaygın hitap; alıcı "clientul").
@@ -5589,7 +5604,7 @@ const RO = {
   "tab.url7":"Pagina de mulțumire",
   "dash.eyebrow":"Panou de administrare",
   "dash.title":"Vezi ce oferte aduc cu adevărat bani",
-  "dash.sub":"Bani încasați, venituri din oferte, taxe de ramburs adăugate și rata de livrare. Panoul de administrare este disponibil în 26 de limbi, inclusiv în română.",
+  "dash.sub":"Bani încasați, venituri din oferte, taxe de ramburs adăugate și rata de livrare. Panoul de administrare este disponibil în 27 de limbi, inclusiv în română.",
   "dash.k1t":"Datele clienților rămân în Shopify",
   "dash.k1p":"Blocul nu cere niciodată nume, telefon sau adresă. Clienții le introduc pe pagina de plată Shopify; comanda apare ca o comandă Shopify obișnuită.",
   "dash.k2t":"Evenimente de server Meta și TikTok",
@@ -5611,7 +5626,7 @@ const RO = {
   "int.e5p":"Evenimentul de achiziție ajunge la TikTok de pe server. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Clienții își confirmă comanda la numărul de WhatsApp al magazinului tău, cu un mesaj gata scris.",
-  "int.lang":"Blocul se deschide în limba magazinului tău (26 de limbi, inclusiv araba și urdu, scrise de la dreapta la stânga); panoul de administrare este disponibil în 26 de limbi.",
+  "int.lang":"Blocul se deschide în limba magazinului tău (27 de limbi, inclusiv hindi, precum și araba și urdu, scrise de la dreapta la stânga); panoul de administrare este disponibil în 27 de limbi.",
   "rev.eyebrow":"Recenzii",
   "rev.title":"Ce spun magazinele",
   "rev.score":"<b>5,0</b> · 4 recenzii în Shopify App Store",
@@ -5675,7 +5690,7 @@ const RO = {
   "faq.q7":"Există o perioadă de probă gratuită?",
   "faq.a7":"Planurile plătite nu au perioadă de probă; în schimb, planul Free nu are limită de timp și include toate funcționalitățile de bază până la 60 de comenzi pe lună. Treci la Growth sau Pro din panoul de administrare când ești pregătit.",
   "faq.q8":"Ce limbi sunt acceptate?",
-  "faq.a8":"Panoul de administrare este disponibil în 26 de limbi, iar blocul pe care îl văd clienții tăi în 26, inclusiv româna, precum și araba și urdu, scrise de la dreapta la stânga.",
+  "faq.a8":"Panoul de administrare este disponibil în 27 de limbi, iar blocul pe care îl văd clienții tăi în 27, inclusiv româna și hindi, precum și araba și urdu, scrise de la dreapta la stânga.",
   "faq.q9":"Cum anulez abonamentul?",
   "faq.a9":"Dezinstalează aplicația din panoul de administrare Shopify. Shopify anulează singur abonamentul; nu e nevoie de e-mail și nu există perioadă de preaviz.",
   "close.title":"Obține mai mult din fiecare comandă ramburs",
@@ -5704,7 +5719,7 @@ const RO = {
   "alt.whatsapp":"Butonul Confirmă pe WhatsApp pe pagina de mulțumire",
   "alt.pano":"Panoul Codship: comenzi, încasat, venituri din oferte, rata de livrare",
   "alt.abtest":"Test A/B: două versiuni și câștigătoarea",
-  "serit":["Oferte la cantitate","Oferte suplimentare și alternative","Ofertă pe pagina de mulțumire","Taxa de ramburs","Ascunde plata ramburs prin reguli","Confirmare WhatsApp","Test A/B","Raport privind rata de livrare","Evenimente de server Meta și TikTok","26 de limbi"]
+  "serit":["Oferte la cantitate","Oferte suplimentare și alternative","Ofertă pe pagina de mulțumire","Taxa de ramburs","Ascunde plata ramburs prin reguli","Confirmare WhatsApp","Test A/B","Raport privind rata de livrare","Evenimente de server Meta și TikTok","27 de limbi"]
 };
 
 /* Yunanca (05.12.2026; Yunanistan + Kıbrıs, Modern Yunanca, satıcıya kibar çoğul "σας" — Yunan e-ticaret ve Shopify'ın
@@ -5861,7 +5876,7 @@ const EL = {
   "tab.url7":"Σελίδα ευχαριστίας",
   "dash.eyebrow":"Πίνακας διαχείρισης",
   "dash.title":"Δείτε ποιες προσφορές φέρνουν πραγματικά χρήματα",
-  "dash.sub":"Εισπράξεις, έσοδα από προσφορές, χρεώσεις αντικαταβολής που προστέθηκαν και ποσοστό παραδόσεων. Ο πίνακας διαχείρισης είναι διαθέσιμος σε 26 γλώσσες, μεταξύ των οποίων και τα ελληνικά.",
+  "dash.sub":"Εισπράξεις, έσοδα από προσφορές, χρεώσεις αντικαταβολής που προστέθηκαν και ποσοστό παραδόσεων. Ο πίνακας διαχείρισης είναι διαθέσιμος σε 27 γλώσσες, μεταξύ των οποίων και τα ελληνικά.",
   "dash.k1t":"Τα στοιχεία των πελατών μένουν στο Shopify",
   "dash.k1p":"Το μπλοκ δεν ζητά ποτέ όνομα, τηλέφωνο ή διεύθυνση. Οι πελάτες τα συμπληρώνουν στη σελίδα ολοκλήρωσης αγοράς του Shopify· η παραγγελία εμφανίζεται ως κανονική παραγγελία Shopify.",
   "dash.k2t":"Συμβάντα διακομιστή για Meta και TikTok",
@@ -5883,7 +5898,7 @@ const EL = {
   "int.e5p":"Το συμβάν αγοράς φτάνει στο TikTok από τον διακομιστή. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Οι πελάτες επιβεβαιώνουν την παραγγελία τους στον αριθμό WhatsApp του καταστήματός σας με ένα έτοιμο μήνυμα.",
-  "int.lang":"Το μπλοκ ανοίγει στη γλώσσα του καταστήματός σας (26 γλώσσες, μεταξύ των οποίων και τα αραβικά και τα ούρντου, που γράφονται από δεξιά προς τα αριστερά)· ο πίνακας διαχείρισης είναι διαθέσιμος σε 26 γλώσσες.",
+  "int.lang":"Το μπλοκ ανοίγει στη γλώσσα του καταστήματός σας (27 γλώσσες, μεταξύ των οποίων τα χίντι, καθώς και τα αραβικά και τα ούρντου, που γράφονται από δεξιά προς τα αριστερά)· ο πίνακας διαχείρισης είναι διαθέσιμος σε 27 γλώσσες.",
   "rev.eyebrow":"Κριτικές",
   "rev.title":"Τι λένε τα καταστήματα",
   "rev.score":"<b>5,0</b> · 4 κριτικές στο Shopify App Store",
@@ -5947,7 +5962,7 @@ const EL = {
   "faq.q7":"Υπάρχει δωρεάν δοκιμαστική περίοδος;",
   "faq.a7":"Τα προγράμματα επί πληρωμή δεν έχουν δοκιμαστική περίοδο· αντίθετα, το πρόγραμμα Free δεν έχει χρονικό όριο και περιλαμβάνει όλες τις βασικές λειτουργίες έως 60 παραγγελίες τον μήνα. Αναβαθμίστε σε Growth ή Pro από τον πίνακα διαχείρισης όποτε είστε έτοιμοι.",
   "faq.q8":"Ποιες γλώσσες υποστηρίζονται;",
-  "faq.a8":"Ο πίνακας διαχείρισης είναι διαθέσιμος σε 26 γλώσσες και το μπλοκ που βλέπουν οι πελάτες σας σε 26, μεταξύ των οποίων τα ελληνικά, καθώς και τα αραβικά και τα ούρντου, που γράφονται από δεξιά προς τα αριστερά.",
+  "faq.a8":"Ο πίνακας διαχείρισης είναι διαθέσιμος σε 27 γλώσσες και το μπλοκ που βλέπουν οι πελάτες σας σε 27, μεταξύ των οποίων τα ελληνικά και τα χίντι, καθώς και τα αραβικά και τα ούρντου, που γράφονται από δεξιά προς τα αριστερά.",
   "faq.q9":"Πώς ακυρώνω τη συνδρομή;",
   "faq.a9":"Απεγκαταστήστε την εφαρμογή από τον πίνακα διαχείρισης του Shopify. Το Shopify ακυρώνει μόνο του τη συνδρομή· δεν χρειάζεται email και δεν υπάρχει περίοδος προειδοποίησης.",
   "close.title":"Κερδίστε περισσότερα από κάθε παραγγελία με αντικαταβολή",
@@ -5976,7 +5991,7 @@ const EL = {
   "alt.whatsapp":"Κουμπί «Επιβεβαίωση στο WhatsApp» στη σελίδα ευχαριστίας",
   "alt.pano":"Πίνακας διαχείρισης Codship: παραγγελίες, εισπράξεις, έσοδα από προσφορές, ποσοστό παραδόσεων",
   "alt.abtest":"Τεστ A/B: δύο εκδοχές και η νικήτρια",
-  "serit":["Προσφορές ποσότητας","Πρόσθετες και εναλλακτικές προσφορές","Προσφορά στη σελίδα ευχαριστίας","Χρέωση αντικαταβολής","Απόκρυψη αντικαταβολής με κανόνες","Επιβεβαίωση WhatsApp","Τεστ A/B","Αναφορά ποσοστού παραδόσεων","Συμβάντα διακομιστή Meta και TikTok","26 γλώσσες"]
+  "serit":["Προσφορές ποσότητας","Πρόσθετες και εναλλακτικές προσφορές","Προσφορά στη σελίδα ευχαριστίας","Χρέωση αντικαταβολής","Απόκρυψη αντικαταβολής με κανόνες","Επιβεβαίωση WhatsApp","Τεστ A/B","Αναφορά ποσοστού παραδόσεων","Συμβάντα διακομιστή Meta και TikTok","27 γλώσσες"]
 };
 
 /* Bulgarca (05.12.2026; Bulgaristan, satıcıya kibar çoğul "вие" — küçük harfle, Bulgar e-ticaret sitelerindeki ve Shopify'ın
@@ -6132,7 +6147,7 @@ const BG = {
   "tab.url7":"Страница за благодарност",
   "dash.eyebrow":"Панел за управление",
   "dash.title":"Вижте кои оферти наистина носят пари",
-  "dash.sub":"Събрани суми, приходи от оферти, добавени такси за наложен платеж и процент доставени поръчки. Панелът за управление е достъпен на 26 езика, включително на български.",
+  "dash.sub":"Събрани суми, приходи от оферти, добавени такси за наложен платеж и процент доставени поръчки. Панелът за управление е достъпен на 27 езика, включително на български.",
   "dash.k1t":"Данните на клиентите остават в Shopify",
   "dash.k1p":"Блокът никога не иска име, телефон или адрес. Клиентите ги въвеждат на страницата за плащане на Shopify; поръчката се появява като обикновена поръчка в Shopify.",
   "dash.k2t":"Събития от сървъра за Meta и TikTok",
@@ -6154,7 +6169,7 @@ const BG = {
   "int.e5p":"Събитието за покупка стига до TikTok от сървъра. <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"Клиентите потвърждават поръчката си на номера в WhatsApp на магазина ви с готово съобщение.",
-  "int.lang":"Блокът се отваря на езика на магазина ви (26 езика, включително арабски и урду, които се пишат отдясно наляво); панелът за управление е достъпен на 26 езика.",
+  "int.lang":"Блокът се отваря на езика на магазина ви (27 езика, включително хинди, както и арабски и урду, които се пишат отдясно наляво); панелът за управление е достъпен на 27 езика.",
   "rev.eyebrow":"Отзиви",
   "rev.title":"Какво казват магазините",
   "rev.score":"<b>5,0</b> · 4 отзива в Shopify App Store",
@@ -6218,7 +6233,7 @@ const BG = {
   "faq.q7":"Има ли безплатен пробен период?",
   "faq.a7":"Платените планове нямат пробен период; вместо това планът Free няма срок и включва всички основни функции до 60 поръчки на месец. Надградете до Growth или Pro от панела за управление, когато сте готови.",
   "faq.q8":"Кои езици се поддържат?",
-  "faq.a8":"Панелът за управление е достъпен на 26 езика, а блокът, който виждат клиентите ви, също на 26, включително на български, както и на арабски и урду, които се пишат отдясно наляво.",
+  "faq.a8":"Панелът за управление е достъпен на 27 езика, а блокът, който виждат клиентите ви, също на 27, включително на български и хинди, както и на арабски и урду, които се пишат отдясно наляво.",
   "faq.q9":"Как да прекратя абонамента?",
   "faq.a9":"Деинсталирайте приложението от административния панел на Shopify. Shopify сам прекратява абонамента; не е нужен имейл и няма срок за предизвестие.",
   "close.title":"Вземете повече от всяка поръчка с наложен платеж",
@@ -6247,7 +6262,7 @@ const BG = {
   "alt.whatsapp":"Бутон „Потвърждаване в WhatsApp“ на страницата за благодарност",
   "alt.pano":"Табло на Codship: поръчки, събрани суми, приходи от оферти, процент доставени поръчки",
   "alt.abtest":"A/B тест: две версии и победителят",
-  "serit":["Оферти за количество","Допълнителни и алтернативни оферти","Оферта на страницата за благодарност","Такса за наложен платеж","Скриване на наложения платеж с правила","Потвърждение в WhatsApp","A/B тестове","Отчет за доставените поръчки","Събития от сървъра за Meta и TikTok","26 езика"]
+  "serit":["Оферти за количество","Допълнителни и алтернативни оферти","Оферта на страницата за благодарност","Такса за наложен платеж","Скриване на наложения платеж с правила","Потвърждение в WhatsApp","A/B тестове","Отчет за доставените поръчки","Събития от сървъра за Meta и TikTok","27 езика"]
 };
 
 /* Urduca (05.12.2026; Pakistan, satıcıya kibar "آپ" ve kibar emir kipi "شامل کریں"، "منتخب کریں"; alıcı "گاہک"). Sağdan sola:
@@ -6401,7 +6416,7 @@ const UR = {
   "tab.url7":"شکریہ کا صفحہ",
   "dash.eyebrow":"ایڈمن پینل",
   "dash.title":"جانیں کون سی پیشکشیں واقعی پیسہ لاتی ہیں",
-  "dash.sub":"وصول شدہ رقم، پیشکشوں کی آمدنی، شامل کی گئی کیش آن ڈیلیوری فیس اور ڈیلیوری کی شرح۔ ایڈمن پینل 26 زبانوں میں دستیاب ہے، جن میں اردو بھی شامل ہے۔",
+  "dash.sub":"وصول شدہ رقم، پیشکشوں کی آمدنی، شامل کی گئی کیش آن ڈیلیوری فیس اور ڈیلیوری کی شرح۔ ایڈمن پینل 27 زبانوں میں دستیاب ہے، جن میں اردو بھی شامل ہے۔",
   "dash.k1t":"گاہکوں کا ڈیٹا Shopify میں رہتا ہے",
   "dash.k1p":"بلاک کبھی نام، فون یا پتہ نہیں مانگتا۔ گاہک یہ تفصیلات Shopify کے چیک آؤٹ صفحے پر درج کرتے ہیں اور آرڈر عام Shopify آرڈر کی طرح آتا ہے۔",
   "dash.k2t":"Meta اور TikTok کے سرور سائیڈ ایونٹس",
@@ -6423,7 +6438,7 @@ const UR = {
   "int.e5p":"خریداری کا ایونٹ سرور سے TikTok تک جاتا ہے۔ <span class=\"plan-etiket\">Growth</span>",
   "int.e6t":"WhatsApp",
   "int.e6p":"گاہک تیار پیغام کے ذریعے آپ کے اسٹور کے WhatsApp نمبر پر اپنے آرڈر کی تصدیق کرتے ہیں۔",
-  "int.lang":"بلاک آپ کے اسٹور کی زبان میں کھلتا ہے (26 زبانیں، جن میں دائیں سے بائیں لکھی جانے والی اردو اور عربی بھی شامل ہیں)؛ ایڈمن پینل 26 زبانوں میں ہے۔",
+  "int.lang":"بلاک آپ کے اسٹور کی زبان میں کھلتا ہے (27 زبانیں، جن میں ہندی اور دائیں سے بائیں لکھی جانے والی اردو اور عربی بھی شامل ہیں)؛ ایڈمن پینل 27 زبانوں میں ہے۔",
   "rev.eyebrow":"ریویوز",
   "rev.title":"اسٹورز کیا کہتے ہیں",
   "rev.score":"<b>5.0</b> · Shopify App Store پر 4 ریویوز",
@@ -6487,7 +6502,7 @@ const UR = {
   "faq.q7":"کیا مفت ٹرائل ہے؟",
   "faq.a7":"ادا شدہ پلانز میں کوئی ٹرائل نہیں؛ اس کے بجائے Free پلان کی کوئی مدت نہیں اور اس میں ہر ماہ 60 آرڈرز تک تمام بنیادی فیچرز شامل ہیں۔ جب چاہیں ایڈمن پینل سے Growth یا Pro پر اپ گریڈ کریں۔",
   "faq.q8":"کون سی زبانیں دستیاب ہیں؟",
-  "faq.a8":"ایڈمن پینل 26 زبانوں میں دستیاب ہے، اور آپ کے گاہکوں کو نظر آنے والا بلاک بھی 26 زبانوں میں؛ دونوں میں اردو شامل ہے، دائیں سے بائیں۔ شکریہ کے صفحے کی تحریریں بھی اردو میں نظر آتی ہیں۔",
+  "faq.a8":"ایڈمن پینل 27 زبانوں میں دستیاب ہے، اور آپ کے گاہکوں کو نظر آنے والا بلاک بھی 27 زبانوں میں؛ دونوں میں اردو (دائیں سے بائیں) اور ہندی شامل ہیں۔ شکریہ کے صفحے کی تحریریں بھی اردو میں نظر آتی ہیں۔",
   "faq.q9":"سبسکرپشن کیسے منسوخ کروں؟",
   "faq.a9":"Shopify ایڈمن سے ایپ ان انسٹال کریں؛ Shopify سبسکرپشن خود منسوخ کر دیتا ہے۔ نہ ای میل کی ضرورت ہے، نہ نوٹس کی مدت۔",
   "close.title":"ہر کیش آن ڈیلیوری آرڈر سے زیادہ حاصل کریں",
@@ -6516,7 +6531,277 @@ const UR = {
   "alt.whatsapp":"شکریہ کے صفحے پر “WhatsApp پر تصدیق کریں” بٹن",
   "alt.pano":"Codship ڈیش بورڈ: آرڈرز، وصول شدہ رقم، پیشکشوں کی آمدنی، ڈیلیوری کی شرح",
   "alt.abtest":"A/B ٹیسٹ: دو ورژنز اور فاتح",
-  "serit":["مقدار کی پیشکشیں","اضافی اور متبادل پیشکشیں","شکریہ کے صفحے کی پیشکش","کیش آن ڈیلیوری فیس","قواعد سے کیش آن ڈیلیوری چھپانا","WhatsApp پر تصدیق","A/B ٹیسٹ","ڈیلیوری کی شرح کی رپورٹ","Meta اور TikTok کے سرور سائیڈ ایونٹس","26 زبانیں"]
+  "serit":["مقدار کی پیشکشیں","اضافی اور متبادل پیشکشیں","شکریہ کے صفحے کی پیشکش","کیش آن ڈیلیوری فیس","قواعد سے کیش آن ڈیلیوری چھپانا","WhatsApp پر تصدیق","A/B ٹیسٹ","ڈیلیوری کی شرح کی رپورٹ","Meta اور TikTok کے سرور سائیڈ ایونٹس","27 زبانیں"]
+};
+
+/* Hintçe (05.12.2026; Hindistan — kapıda ödeme çok yaygın; sade günlük Hintçe, satıcıya kibar "आप" ve kibar emir "जोड़ें", "चुनें";
+   alıcı "ग्राहक"). Soldan sağa; yazı Devanagari, yazı tipi yalnız sistemden (CSS'teki Hintçe bölümü). Anahtarlar UR ile aynı; eksik
+   anahtarda üretici durur. Noktalama: cümle sonu "।" (danda), soru "?", virgül ",", tırnak “…”. Rakamlar Batı rakamı (0-9), yüzde
+   boşluksuz (10%), puan 5.0, tarih "16 नवंबर 2026". Nukta'lı yazım tutarlı: ऑफ़र, फ़ीचर, मुफ़्त, ज़्यादा, ख़रीदारी, फ़ोन, फ़ॉर्म, प्लेटफ़ॉर्म.
+   Terim (brifing): cash on delivery → "कैश ऑन डिलीवरी"; COD ücreti → "कैश ऑन डिलीवरी शुल्क"; checkout → "चेकआउट पेज" (kısa yerde
+   "चेकआउट", Shopify adıyla "Shopify चेकआउट"); thank-you page → "धन्यवाद पेज"; bundle → "बंडल"; hediye → "उपहार"; upsell → "अतिरिक्त ऑफ़र";
+   downsell → "वैकल्पिक ऑफ़र"; order bump → "ऑर्डर में जोड़ें"; add-on → "अतिरिक्त प्रोडक्ट" (kutusu "अतिरिक्त प्रोडक्ट बॉक्स");
+   plan → "प्लान" (Free/Growth/Pro çevrilmez); uygulama paneli → "एडमिन पैनल"; Shopify admin → "Shopify एडमिन"; blok → "ब्लॉक";
+   theme editor → "थीम एडिटर"; app block → "ऐप ब्लॉक"; teslim oranı → "डिलीवरी दर"; tahsil edilen → "वसूली गई रकम"; geri sayım →
+   "काउंटडाउन"; "सर्वर-साइड इवेंट"; aşım ücreti → "सीमा से ऊपर का शुल्क"; "लाइव चैट सपोर्ट"; "प्राथमिकता वाला सपोर्ट"; gift card → "गिफ़्ट
+   कार्ड"; manuel yöntem → "मैनुअल भुगतान तरीका"; SSS üst yazısı "आम सवाल", menüde "सवाल-जवाब". Shopify menü adları İngilizce yazıldı
+   (Settings → Payments, “Cash on Delivery (COD)”; Hintçe admin'deki adları uydurulmadı). Codship "कैश ऑन डिलीवरी" / "डिलीवरी पर भुगतान"
+   adlı manuel yöntemi tanır (app/lib/cod-fee.ts + extensions/cod-limit: "ऑन डिलीवरी", "डिलीवरी पर"; faq.a4).
+   Dil adı: seçici ve blok listesinde "हिन्दी", metin içinde "हिंदी".
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/hi.json ve extensions/cod-thankyou/locales/hi.json metinleri
+   (README'deki listeye bak; bu iki dosya değişirse demo metinlerini yeniden eşitle).
+   Demo tutarları INR: "₹" önde, boşluksuz, Batı rakamı, virgül binlik ayırıcı, ondalıksız (₹1,499;
+   Intl.NumberFormat("hi-IN-u-nu-latn", {style:"currency", currency:"INR"}) ile aynı yazım). İngilizce demonun oranlarıyla: 1 adet 1,499,
+   2 adet %10 (2,998 → 2,698), 3 adet %18 (4,497 × 0,82 = 3,687.54 → 3,688), ek ürün 299, upsell 399 → 319 (%20), kapıda ödeme ücreti 49,
+   hediye eşiği ₹2,900 (başta "₹1,401"). On bin ve üstü tutar yok (test-planlar-3 on binin virgüllü yazımını yasaklıyor; Hint gruplaması 1,00,000'den
+   sonra ayrılır, demoda o büyüklük yok). Plan fiyatları öbür diller gibi `$7.50`. */
+const HI = {
+  "demo.zaman":"ऑफ़र खत्म होने में",
+  "demo.hediye":"कपड़े का थैला मुफ़्त पाने के लिए ₹1,401 और जोड़ें",
+  "fact.n4":"25%",
+  "nav.feat":"फ़ीचर",
+  "nav.how":"कैसे काम करता है",
+  "nav.price":"कीमतें",
+  "nav.reviews":"रिव्यू",
+  "nav.faq":"सवाल-जवाब",
+  "nav.cta":"मुफ़्त इंस्टॉल करें",
+  "hero.badge":"Shopify App Store पर उपलब्ध",
+  "hero.rating":"<b>5.0</b> · 4 रिव्यू",
+  "hero.h1":"कैश ऑन डिलीवरी पर ख़रीदने वाले हर ग्राहक से <span class=\"vurgu\">बड़े ऑर्डर</span>",
+  "hero.sub":"प्रोडक्ट पेज पर मात्रा वाले ऑफ़र, अतिरिक्त ऑफ़र और मुफ़्त उपहार; बिक्री के बाद कैश ऑन डिलीवरी शुल्क, कैश ऑन डिलीवरी छिपाने के नियम और WhatsApp पर ऑर्डर की पुष्टि। हर ऑर्डर पहले की तरह Shopify के अपने चेकआउट पेज पर पूरा होता है।",
+  "hero.cta1":"Shopify पर मुफ़्त इंस्टॉल करें",
+  "hero.cta2":"फ़ीचर देखें",
+  "hero.g1":"हर महीने 60 ऑर्डर तक मुफ़्त",
+  "hero.g2":"कोई सेटअप शुल्क नहीं",
+  "hero.g3":"ग्राहकों का डेटा Shopify के चेकआउट पेज पर रहता है",
+  "demo.c1":"मात्रा वाला ऑफ़र",
+  "demo.c2":"ऑर्डर में जोड़ें",
+  "demo.c3":"अतिरिक्त ऑफ़र की विंडो",
+  "demo.c4":"Shopify चेकआउट",
+  "demo.c5":"शुल्क + WhatsApp पर पुष्टि",
+  "demo.h":"अपना बंडल चुनें",
+  "demo.sub":"चेकआउट पेज पर कैश ऑन डिलीवरी उपलब्ध है।",
+  "demo.k1":"1 पीस",
+  "demo.r1":"10% की बचत",
+  "demo.k2":"2 पीस",
+  "demo.kazan":"की बचत",
+  "demo.r2":"18% की बचत",
+  "demo.k3":"3 पीस",
+  "demo.kazan2":"की बचत",
+  "demo.ek":"अपने ऑर्डर में केयर किट जोड़ें",
+  "demo.ekAlt":"सिर्फ़ इस ऑर्डर के लिए खास कीमत",
+  "demo.ara":"सबटोटल",
+  "demo.kargo":"शिपिंग चेकआउट पेज पर जुड़ेगी।",
+  "demo.btn":"चेकआउट पर जाएँ",
+  "demo.trust":"डिलीवरी की जानकारी आप चेकआउट पेज पर भरेंगे।",
+  "demo.upH":"इसे भी जोड़ें, 20% की बचत",
+  "demo.upP":"सिर्फ़ इस ऑर्डर के लिए खास कीमत। एक टैप में यह कार्ट में जुड़ जाएगा और आप चेकआउट पर पहुँच जाएँगे।",
+  "demo.upT":"ऑफ़र खत्म होने में",
+  "demo.upU":"बाँस के चम्मचों का सेट",
+  "demo.upR":"20% की बचत",
+  "demo.upY":"हाँ, जोड़ें",
+  "demo.upN":"नहीं, धन्यवाद, चेकआउट पर जाएँ",
+  "demo.co":"Shopify चेकआउट",
+  "demo.coIletisim":"संपर्क",
+  "demo.coTeslimat":"डिलीवरी",
+  "demo.coNot":"ग्राहक अपनी जानकारी यहाँ, Shopify के अपने फ़ॉर्म में भरता है।",
+  "demo.coOdeme":"भुगतान",
+  "demo.coKart":"क्रेडिट कार्ड",
+  "demo.coKapida":"कैश ऑन डिलीवरी (COD)",
+  "demo.coKapidaNot":"डिलीवरी के समय पेमेंट करें। आपके ऑर्डर में कैश ऑन डिलीवरी शुल्क जोड़ा जाता है।",
+  "demo.coToplam":"कुल",
+  "demo.coBtn":"ऑर्डर पूरा करें",
+  "demo.tyNo":"ऑर्डर #1042",
+  "demo.ty":"धन्यवाद!",
+  "demo.tyUcret":"कैश ऑन डिलीवरी शुल्क",
+  "demo.tyToplam":"डिलीवरी पर देने की कुल रकम",
+  "demo.tyBaslik":"डिलीवरी पर पेमेंट",
+  "demo.tyMetin":"इस ऑर्डर का पेमेंट आप डिलीवरी के समय करेंगे। कैश ऑन डिलीवरी शुल्क जोड़ा गया है, इसलिए कृपया कूरियर के लिए कुल रकम तैयार रखें।",
+  "demo.waT":"WhatsApp पर अपना ऑर्डर कन्फ़र्म करें",
+  "demo.waP":"एक टैप में कन्फ़र्म करें, ताकि हम आपका ऑर्डर जल्दी तैयार कर सकें।",
+  "demo.waB":"WhatsApp पर कन्फ़र्म करें",
+  "demo.a1":"प्रोडक्ट पेज",
+  "demo.a2":"अतिरिक्त ऑफ़र",
+  "demo.a3":"चेकआउट",
+  "demo.a4":"धन्यवाद पेज",
+  "fact.f1":"भाषाओं में प्रोडक्ट पेज का ब्लॉक",
+  "fact.f2":"भाषाओं में एडमिन पैनल",
+  "fact.f3":"ऑर्डर हर महीने, Free प्लान में",
+  "fact.f4":"छूट, सालाना भुगतान पर",
+  "how.eyebrow":"यह कैसे काम करता है",
+  "how.title":"तीन कदमों में तैयार; आपके ऑर्डर का रास्ता वही रहता है",
+  "how.sub":"Codship आपके चेकआउट पेज की जगह नहीं लेता; यह प्रोडक्ट पेज पर ऑफ़र बेचता है और ऑर्डर Shopify को सौंप देता है।",
+  "how.s1t":"Shopify App Store से इंस्टॉल करें",
+  "how.s1p":"एक क्लिक में इंस्टॉल। हर महीने 60 ऑर्डर तक मुफ़्त; पेड प्लान आपके Shopify बिल में जुड़ जाते हैं।",
+  "how.s2t":"अपने ऑफ़र सेट करें",
+  "how.s2p":"एडमिन पैनल में मात्रा के स्तर, अतिरिक्त प्रोडक्ट और अतिरिक्त ऑफ़र की विंडो बनाएँ, फिर थीम एडिटर से ब्लॉक को प्रोडक्ट पेज पर जोड़ें। कोई कोड नहीं।",
+  "how.s3t":"ऑर्डर Shopify में पूरा होता है",
+  "how.s3p":"ग्राहक Shopify के चेकआउट पेज पर कैश ऑन डिलीवरी चुनकर ऑर्डर देता है। डिलीवर हुए ऑर्डर और वसूली गई रकम आप एडमिन पैनल में देखते हैं।",
+  "feat.eyebrow":"फ़ीचर",
+  "feat.title":"कैश ऑन डिलीवरी स्टोर की हर ज़रूरत, एक ही ऐप में",
+  "feat.sub":"ग्राहक प्रोडक्ट पेज पर ऑफ़र चुनते हैं और ख़रीदारी Shopify के चेकआउट पेज पर पूरी करते हैं। आप देखते हैं कि कौन-से कैंपेन ऐसे ऑर्डर लाते हैं जो सच में डिलीवर होते हैं।",
+  "tab.t1":"मात्रा वाले ऑफ़र",
+  "tab.t2":"अतिरिक्त और वैकल्पिक ऑफ़र",
+  "tab.t3":"धन्यवाद पेज",
+  "tab.t4":"कैश ऑन डिलीवरी शुल्क",
+  "tab.t5":"नियमों से छिपाना",
+  "tab.t6":"एनालिटिक्स और A/B टेस्ट",
+  "tab.t7":"WhatsApp पर पुष्टि",
+  "tab.p1h":"बंडल कार्ड जो बचत साफ़ दिखाते हैं",
+  "tab.p1p":"ग्राहक 1, 2 या 3 पीस चुनते हैं और हर कार्ड छूट और बचत की रकम दिखाता है। एक बटन बंडल को कार्ट में डालता है और Shopify का चेकआउट पेज खोल देता है।",
+  "tab.p1b1":"मात्रा के हिसाब से स्तरवार छूट, छूट का बैज और बचत की लाइन",
+  "tab.p1b2":"पहले से अनचेक अतिरिक्त प्रोडक्ट बॉक्स (ऑर्डर में जोड़ें) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"बंडल के साथ मुफ़्त उपहार, काउंटडाउन और अपनी पसंद के रंग <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"चेकआउट के रास्ते में एक और प्रोडक्ट ऑफ़र करें",
+  "tab.p2p":"जब ग्राहक चेकआउट बटन दबाता है, तो एक विंडो छूट के साथ एक प्रोडक्ट ऑफ़र करती है। मना करने पर दूसरा, सस्ता ऑफ़र आता है (वैकल्पिक ऑफ़र)। स्वीकार किया गया प्रोडक्ट उसी कार्ट में चेकआउट पेज पर जाता है।",
+  "tab.p2b1":"काउंटडाउन और वैरिएंट चुनने का विकल्प",
+  "tab.p2b2":"मना करने के बाद वैकल्पिक ऑफ़र",
+  "tab.p2b3":"कार्ट की रकम के हिसाब से उपहार, प्रोग्रेस बार के साथ",
+  "tab.p3h":"ऑर्डर के बाद दूसरा मौका, धन्यवाद पेज पर",
+  "tab.p3p":"ऑर्डर देने के बाद धन्यवाद पेज पर एक खास ऑफ़र आता है। एक टैप में प्रोडक्ट उसी ऑर्डर में जुड़ जाता है और उसका भुगतान ऑर्डर के साथ डिलीवरी पर होता है।",
+  "tab.p3b1":"उसी ऑर्डर में जुड़ता है, कोई अलग पार्सल नहीं",
+  "tab.p3b2":"ऑफ़र का काउंटडाउन",
+  "tab.p3b3":"कैश ऑन डिलीवरी शुल्क और चुकाने की रकम उसी पेज पर साफ़",
+  "tab.url3":"धन्यवाद पेज",
+  "tab.p4h":"बिना भुगतान वाले कैश ऑन डिलीवरी ऑर्डर पर शुल्क",
+  "tab.p4p":"तय रकम या प्रतिशत वाला शुल्क सेट करें। यह सिर्फ़ उन बिना भुगतान वाले ऑर्डर में जुड़ता है जिनमें कैश ऑन डिलीवरी चुनी गई हो, ऑनलाइन भुगतान वाले ऑर्डर में कभी नहीं। ग्राहक धन्यवाद पेज पर देखता है कि उसे कूरियर को कितनी रकम देनी है।",
+  "tab.p4b1":"आपकी तय की गई ऑर्डर रकम से ऊपर मुफ़्त",
+  "tab.p4b2":"शुल्क धन्यवाद पेज पर और भुगतान के तरीके के विवरण में दिखता है",
+  "tab.p4b3":"चाहें तो कैश ऑन डिलीवरी को Shopify में एक पेड शिपिंग विकल्प से जोड़ें",
+  "tab.p5h":"जहाँ नहीं चाहिए, वहाँ कैश ऑन डिलीवरी छिपाएँ",
+  "tab.p5p":"Shopify के चेकआउट पेज पर कैश ऑन डिलीवरी कार्ट के कलेक्शन, ऑर्डर की रकम, देश, गिफ़्ट कार्ड या चुने गए शिपिंग रेट के हिसाब से छिप जाती है; जोखिम वाले ऑर्डर होने से पहले ही रुक जाते हैं।",
+  "tab.p5b1":"ऑर्डर की न्यूनतम और अधिकतम रकम",
+  "tab.p5b2":"प्रोडक्ट, कलेक्शन, देश, डिस्काउंट और भी बहुत कुछ",
+  "tab.p5b3":"नियम चेकआउट के अंदर, Shopify के अपने इंफ्रास्ट्रक्चर पर चलते हैं",
+  "tab.p6h":"सिर्फ़ ऑर्डर नहीं, वसूली गई रकम देखें",
+  "tab.p6p":"विज्ञापन प्लेटफ़ॉर्म ऑर्डर गिनते हैं; डिलीवरी बताती है कि पैसा सच में आया या नहीं। Codship डिलीवर हुए, रास्ते में, इंतज़ार वाले और मना किए गए ऑर्डर, ऑफ़र से कमाई और यह दिखाता है कि हर ऑर्डर किस कैंपेन से आया।",
+  "tab.p6b1":"हर कैंपेन के लिए डिलीवरी दर और वसूली गई रकम",
+  "tab.p6b2":"ब्लॉक के दो वर्ज़न का A/B टेस्ट; 95% भरोसे पर विजेता तय",
+  "tab.p6b3":"कैश ऑन डिलीवरी ऑर्डर पर अपने-आप टैग",
+  "tab.p7h":"ग्राहकों से WhatsApp पर ऑर्डर की पुष्टि करवाएँ",
+  "tab.p7p":"कैश ऑन डिलीवरी वाले ग्राहकों को धन्यवाद पेज पर एक बटन दिखता है। यह आपके स्टोर के WhatsApp नंबर के लिए तैयार मैसेज खोलता है, जिसमें ऑर्डर नंबर, प्रोडक्ट और डिलीवरी पर चुकाने की रकम होती है। जो ग्राहक यह मैसेज भेज देता है, उसने अपने ऑर्डर की पुष्टि कर दी।",
+  "tab.p7b1":"नकली ऑर्डर आसानी से पकड़ में आते हैं",
+  "tab.p7b2":"मैसेज और बटन का टेक्स्ट आप खुद तय करते हैं",
+  "tab.p7b3":"Free प्लान में शामिल",
+  "tab.url7":"धन्यवाद पेज",
+  "dash.eyebrow":"एडमिन पैनल",
+  "dash.title":"जानें कि कौन-से ऑफ़र सच में पैसा लाते हैं",
+  "dash.sub":"वसूली गई रकम, ऑफ़र से कमाई, जोड़ा गया कैश ऑन डिलीवरी शुल्क और डिलीवरी दर। एडमिन पैनल 27 भाषाओं में उपलब्ध है, जिनमें हिंदी भी शामिल है।",
+  "dash.k1t":"ग्राहकों का डेटा Shopify में रहता है",
+  "dash.k1p":"ब्लॉक कभी नाम, फ़ोन या पता नहीं माँगता। ग्राहक यह जानकारी Shopify के चेकआउट पेज पर भरते हैं और ऑर्डर आम Shopify ऑर्डर की तरह आता है।",
+  "dash.k2t":"Meta और TikTok के सर्वर-साइड इवेंट",
+  "dash.k2p":"कन्वर्ज़न इवेंट सिर्फ़ ब्राउज़र से नहीं, सर्वर से भी भेजे जाते हैं, ताकि आपका विज्ञापन प्लेटफ़ॉर्म कोई ऑर्डर न चूके। <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"लाइव चैट सपोर्ट",
+  "dash.k3p":"हर प्लान में एडमिन पैनल के अंदर लाइव चैट सपोर्ट, और Pro में प्राथमिकता वाला सपोर्ट।",
+  "int.eyebrow":"इनके साथ काम करता है",
+  "int.title":"Shopify के अपने हिस्सों पर बना",
+  "int.sub":"थीम, चेकआउट पेज और धन्यवाद पेज Shopify के हैं; Codship उनकी जगह लेने के बजाय उनसे जुड़ जाता है।",
+  "int.e1t":"थीम एडिटर",
+  "int.e1p":"ब्लॉक प्रोडक्ट पेज पर ऐप ब्लॉक के रूप में जुड़ता है और आपकी थीम का लुक अपना लेता है।",
+  "int.e2t":"Shopify चेकआउट पेज",
+  "int.e2p":"ग्राहकों का डेटा और भुगतान Shopify में रहते हैं; कैश ऑन डिलीवरी के नियम चेकआउट के अंदर Shopify के इंफ्रास्ट्रक्चर पर चलते हैं।",
+  "int.e3t":"धन्यवाद पेज",
+  "int.e3p":"शुल्क की जानकारी, ऑर्डर में जोड़ने का ऑफ़र और WhatsApp बटन, सब Shopify के धन्यवाद पेज पर।",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"ख़रीदारी का इवेंट सर्वर से Meta तक जाता है। <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"ख़रीदारी का इवेंट सर्वर से TikTok तक जाता है। <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"ग्राहक तैयार मैसेज से आपके स्टोर के WhatsApp नंबर पर अपने ऑर्डर की पुष्टि करते हैं।",
+  "int.lang":"ब्लॉक आपके स्टोर की भाषा में खुलता है (27 भाषाएँ, जिनमें हिंदी और दाएँ से बाएँ लिखी जाने वाली अरबी और उर्दू भी शामिल हैं); एडमिन पैनल 27 भाषाओं में है।",
+  "rev.eyebrow":"रिव्यू",
+  "rev.title":"स्टोर क्या कहते हैं",
+  "rev.score":"<b>5.0</b> · Shopify App Store पर 4 रिव्यू",
+  "rev.five1":"5 में से 5",
+  "rev.r1":"तुर्की · 16 नवंबर 2026",
+  "rev.five2":"5 में से 5",
+  "rev.r2":"यूनाइटेड किंगडम · 14 नवंबर 2026",
+  "rev.five3":"5 में से 5",
+  "rev.r3":"तुर्की · 16 नवंबर 2026",
+  "rev.note":"रिव्यू ठीक वैसे ही दिखाए गए हैं जैसे Shopify App Store पर लिखे गए थे (तुर्की भाषा में)।",
+  "rev.link":"App Store पर सभी रिव्यू",
+  "price.eyebrow":"कीमतें",
+  "price.title":"मुफ़्त शुरू करें, स्टोर बढ़े तो प्लान अपग्रेड करें",
+  "price.sub":"बिल Shopify अमेरिकी डॉलर (USD) में बनाता है और आपके मौजूदा Shopify बिल में जोड़ देता है। कोई सेटअप शुल्क नहीं।",
+  "price.monthly":"मासिक",
+  "price.yearly":"सालाना",
+  "price.save":"25% छूट",
+  "price.p0name":"Free",
+  "price.p0q":"हर महीने 60 ऑर्डर",
+  "price.p0f1":"मात्रा वाले ऑफ़र और बंडल कार्ड",
+  "price.p0f2":"अतिरिक्त ऑफ़र, वैकल्पिक ऑफ़र और धन्यवाद पेज का ऑफ़र",
+  "price.p0f3":"कार्ट की रकम के हिसाब से उपहार",
+  "price.p0f4":"कैश ऑन डिलीवरी शुल्क और सीमा के नियम",
+  "price.p0f5":"WhatsApp पर ऑर्डर की पुष्टि का बटन",
+  "price.p0f6":"ऑर्डर पर अपने-आप टैग, भुगतान की स्थिति",
+  "price.p0f7":"A/B टेस्ट और लाइव चैट सपोर्ट",
+  "price.cta0":"मुफ़्त इंस्टॉल करें",
+  "price.badge":"बढ़ते स्टोर के लिए",
+  "price.mo":"/महीना",
+  "price.yr":"/साल",
+  "price.eq1":"यानी हर महीने $7.50",
+  "price.p1q":"हर महीने 420 ऑर्डर",
+  "price.p1f1":"Free की हर सुविधा",
+  "price.p1f2":"ऑर्डर में जोड़ें (अतिरिक्त प्रोडक्ट बॉक्स)",
+  "price.p1f3":"बंडल के साथ मुफ़्त उपहार और अपनी पसंद के रंग",
+  "price.p1f4":"Meta और TikTok के सर्वर-साइड इवेंट",
+  "price.cta1":"इंस्टॉल करें और Growth चुनें",
+  "price.mo2":"/महीना",
+  "price.yr2":"/साल",
+  "price.eq2":"यानी हर महीने $21.00",
+  "price.p2q":"असीमित ऑर्डर",
+  "price.p2f1":"Growth की हर सुविधा",
+  "price.p2f2":"सीमा से ऊपर का कोई शुल्क नहीं",
+  "price.p2f3":"प्राथमिकता वाला सपोर्ट",
+  "price.cta2":"इंस्टॉल करें और Pro चुनें",
+  "price.note":"<b>मासिक सीमा से ऊपर:</b> मासिक Growth में 420वें ऑर्डर के बाद हर ऑर्डर पर $0.05 लगते हैं, कुल ज़्यादा से ज़्यादा $50। Pro में न ऑर्डर की कोई सीमा है, न सीमा से ऊपर का शुल्क। Free और सालाना प्लान में सीमा से ऊपर का शुल्क कभी नहीं लिया जाता; कोटा खत्म होने पर ब्लॉक महीने के अंत तक छिप जाता है और ग्राहक आम कार्ट और चेकआउट पेज से ख़रीदारी जारी रखते हैं।",
+  "faq.eyebrow":"आम सवाल",
+  "faq.title":"अक्सर पूछे जाने वाले सवाल",
+  "faq.q1":"क्या ऐप मेरे ग्राहकों का डेटा इकट्ठा करता है?",
+  "faq.a1":"नहीं। ब्लॉक कभी नाम, फ़ोन, ईमेल या पता नहीं माँगता। ग्राहक यह जानकारी चेकआउट पेज पर, Shopify के अपने फ़ॉर्म में भरते हैं। रिपोर्ट के लिए ऐप सिर्फ़ ऑर्डर नंबर, रकम, चुना गया ऑफ़र और डिलीवरी का नतीजा रखता है।",
+  "faq.q2":"क्या Shopify में ऑर्डर आम ऑर्डर ही रहते हैं?",
+  "faq.a2":"हाँ। ग्राहक Shopify के चेकआउट पेज पर कैश ऑन डिलीवरी चुनकर ऑर्डर पूरा करता है; Codship ऑर्डर नहीं बनाता। ये ऑर्डर आपकी ऑर्डर सूची, रिपोर्ट और फ़ुलफ़िलमेंट में किसी भी दूसरे ऑर्डर की तरह दिखते हैं।",
+  "faq.q3":"क्या कैश ऑन डिलीवरी शुल्क चेकआउट पेज की कुल रकम में दिखता है?",
+  "faq.a3":"Shopify ऐप्स को चेकआउट पेज की कुल रकम बदलने नहीं देता। इसलिए Codship ऑर्डर पूरा होने के कुछ सेकंड बाद शुल्क को कैश ऑन डिलीवरी ऑर्डर में एक अलग लाइन के रूप में जोड़ता है; ग्राहक शुल्क को भुगतान के तरीके के विवरण में और धन्यवाद पेज पर देखता है। आप चाहें तो कैश ऑन डिलीवरी को Shopify में बनाए गए एक पेड शिपिंग विकल्प से जोड़ सकते हैं; तब शुल्क चेकआउट पेज पर शिपिंग शुल्क के रूप में दिखता है।",
+  "faq.q4":"कैश ऑन डिलीवरी कहाँ चुनी जाती है?",
+  "faq.a4":"Shopify के चेकआउट पेज पर। आप अपने स्टोर में Settings → Payments से मैनुअल भुगतान तरीका “Cash on Delivery (COD)” चालू करते हैं, या “कैश ऑन डिलीवरी” या “डिलीवरी पर भुगतान” नाम से एक मैनुअल भुगतान तरीका बनाते हैं, जिसे Codship भी पहचानता है; फिर ग्राहक इसे चेकआउट पेज पर चुनता है। Codship कोई भुगतान नहीं लेता।",
+  "faq.q5":"क्या इसे सेट करने के लिए कोडिंग आनी चाहिए?",
+  "faq.a5":"नहीं। App Store से इंस्टॉल करें, एडमिन पैनल में ऑफ़र सेट करें और थीम एडिटर से ब्लॉक को प्रोडक्ट पेज पर जोड़ें। एडमिन पैनल हर कदम पर आपको राह दिखाता है।",
+  "faq.q6":"अगर मैं अपने प्लान की सीमा तक पहुँच जाऊँ तो क्या होगा?",
+  "faq.a6":"मासिक Growth में ऑर्डर $0.05 प्रति ऑर्डर पर चलते रहते हैं, कुल ज़्यादा से ज़्यादा $50। Pro में ऑर्डर की कोई सीमा नहीं। Free और सालाना Growth में ब्लॉक महीने के अंत तक छिप जाता है और ग्राहक आम कार्ट और चेकआउट पेज से ख़रीदारी पूरी करते हैं। दोनों ही हालात में आपकी कोई बिक्री नहीं छूटती।",
+  "faq.q7":"क्या फ़्री ट्रायल है?",
+  "faq.a7":"पेड प्लान में कोई ट्रायल नहीं है; इसके बजाय Free प्लान की कोई समय-सीमा नहीं है और इसमें हर महीने 60 ऑर्डर तक सभी मुख्य फ़ीचर शामिल हैं। जब चाहें, एडमिन पैनल से Growth या Pro पर अपग्रेड करें।",
+  "faq.q8":"कौन-सी भाषाएँ उपलब्ध हैं?",
+  "faq.a8":"एडमिन पैनल 27 भाषाओं में उपलब्ध है, और आपके ग्राहकों को दिखने वाला ब्लॉक भी 27 भाषाओं में; दोनों में हिंदी शामिल है, साथ ही दाएँ से बाएँ लिखी जाने वाली अरबी और उर्दू भी। धन्यवाद पेज के टेक्स्ट भी हिंदी में दिखते हैं।",
+  "faq.q9":"सब्सक्रिप्शन कैसे रद्द करूँ?",
+  "faq.a9":"Shopify एडमिन से ऐप अनइंस्टॉल करें; Shopify सब्सक्रिप्शन खुद रद्द कर देता है। न ईमेल की ज़रूरत, न नोटिस की अवधि।",
+  "close.title":"हर कैश ऑन डिलीवरी ऑर्डर से ज़्यादा पाएँ",
+  "close.sub":"हर महीने 60 ऑर्डर तक मुफ़्त। न सेटअप शुल्क, न कोड; आपके ऑर्डर का रास्ता Shopify में ही रहता है।",
+  "close.cta":"Shopify पर मुफ़्त इंस्टॉल करें",
+  "foot.tag":"Shopify स्टोर के लिए कैश ऑन डिलीवरी ऑफ़र और अतिरिक्त ऑफ़र।",
+  "foot.product":"प्रोडक्ट",
+  "foot.feat":"फ़ीचर",
+  "foot.price":"कीमतें",
+  "foot.legal":"कानूनी",
+  "foot.l1":"प्राइवेसी पॉलिसी",
+  "foot.l2":"डेटा प्रोसेसिंग समझौता (DPA)",
+  "foot.l3":"हम डेटा कैसे प्रोसेस करते हैं",
+  "foot.l4":"डेटा अनुरोध",
+  "foot.contact":"संपर्क",
+  "foot.copy":"© 2026 Codship। Shopify Inc. से जुड़ा या उसके द्वारा समर्थित नहीं है। Shopify, Shopify Inc. का ट्रेडमार्क है।",
+  "alt.blok":"प्रोडक्ट पेज पर बंडल कार्ड, अतिरिक्त प्रोडक्ट बॉक्स और चेकआउट बटन",
+  "alt.upsell":"अतिरिक्त ऑफ़र की विंडो का लाइव प्रीव्यू: ऑफ़र, और मना करने के बाद दूसरा ऑफ़र",
+  "alt.hediye":"कार्ट की रकम के हिसाब से उपहार: सीमा से पहले और बाद",
+  "alt.tesekkur":"धन्यवाद पेज पर ऑर्डर के लिए खास ऑफ़र",
+  "alt.ucret":"एडमिन पैनल में कैश ऑन डिलीवरी शुल्क की सेटिंग और धन्यवाद पेज का प्रीव्यू",
+  "alt.ucretOn":"धन्यवाद पेज पर कैश ऑन डिलीवरी शुल्क और चुकाने की रकम",
+  "alt.kurallar":"कैश ऑन डिलीवरी छिपाने वाले नियमों की सूची",
+  "alt.analitik":"एनालिटिक्स: वसूली गई रकम, डिलीवरी के नतीजे, रोज़ के ऑर्डर",
+  "alt.kaynaklar":"ऑर्डर कहाँ से आते हैं: हर स्रोत की डिलीवरी दर",
+  "alt.whatsapp":"धन्यवाद पेज पर “WhatsApp पर पुष्टि करें” बटन",
+  "alt.pano":"Codship डैशबोर्ड: ऑर्डर, वसूली गई रकम, ऑफ़र से कमाई, डिलीवरी दर",
+  "alt.abtest":"A/B टेस्ट: दो वर्ज़न और विजेता",
+  "serit":["मात्रा वाले ऑफ़र","अतिरिक्त और वैकल्पिक ऑफ़र","धन्यवाद पेज का ऑफ़र","कैश ऑन डिलीवरी शुल्क","नियमों से कैश ऑन डिलीवरी छिपाना","WhatsApp पर पुष्टि","A/B टेस्ट","डिलीवरी दर की रिपोर्ट","Meta और TikTok के सर्वर-साइड इवेंट","27 भाषाएँ"]
 };
 
 const MAGAZA = "https://apps.shopify.com/codship-cod-form-upsells";
@@ -6524,13 +6809,13 @@ const MAGAZA = "https://apps.shopify.com/codship-cod-form-upsells";
 /* Sayfanın kendi dili HTML'de yazılı: kök sayfa (index.html) İngilizce,
    tr/index.html Türkçe, es/index.html İspanyolca, fr/index.html Fransızca,
    it/index.html İtalyanca, de/index.html Almanca, pl/index.html Lehçe, pt-br/index.html
-   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe, cs/index.html Çekçe, vi/index.html Vietnamca, th/index.html Tayca, ja/index.html Japonca, ko/index.html Korece, ar/index.html Arapça (sağdan sola), ro/index.html Romence, el/index.html Yunanca, bg/index.html Bulgarca, ur/index.html Urduca (sağdan sola). Dil sayfaları
+   Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe, cs/index.html Çekçe, vi/index.html Vietnamca, th/index.html Tayca, ja/index.html Japonca, ko/index.html Korece, ar/index.html Arapça (sağdan sola), ro/index.html Romence, el/index.html Yunanca, bg/index.html Bulgarca, ur/index.html Urduca (sağdan sola), hi/index.html Hintçe. Dil sayfaları
    elle yazılmaz; bu dosyadan `node scripts/site-dil-sayfa.mjs` ile üretilir (README).
-   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA, KO, AR, RO, EL, BG ve UR sözlükleri
+   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA, KO, AR, RO, EL, BG, UR ve HI sözlükleri
    yukarıda; dil sayfalarında İngilizce metin üretici tarafından
    EN_HAZIR'a gömülür. Dil anahtarı klasör adıyla aynı, küçük harf ("pt-br");
    <html lang>, hreflang ve App Store ?locale= için BCP 47 yazımı ("pt-BR") LANG_KOD'dan. */
-const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs", "vi", "th", "ja", "ko", "ar", "ro", "el", "bg", "ur"];
+const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs", "vi", "th", "ja", "ko", "ar", "ro", "el", "bg", "ur", "hi"];
 /* Sağdan sola yazılan diller: <html dir="rtl"> (CSS'teki "sağdan sola" bölümü bununla çalışır). */
 const RTL_DILLER = ["ar", "ur"];
 const LANG_KOD = { "pt-br": "pt-BR", "pt-pt": "pt-PT" };
@@ -6541,12 +6826,12 @@ const SAYFA_DILI = DILLER.includes(document.documentElement.lang.toLowerCase()) 
 const KOK = document.documentElement.dataset.kok || "";
 const dilSec = document.getElementById("dil-sec");
 const dilKodEl = document.getElementById("dil-kod");
-const EN_HAZIR = {"nav.feat":"Features","nav.how":"How it works","nav.price":"Pricing","nav.reviews":"Reviews","nav.faq":"FAQ","nav.cta":"Install free","hero.badge":"Live on the Shopify App Store","hero.rating":"<b>5.0</b> · 4 reviews","hero.h1":"<span class=\"vurgu\">Bigger orders</span> from every cash on delivery customer.","hero.sub":"Quantity breaks, upsells and free gifts on your product page. COD fees, rules that hide COD and WhatsApp order confirmation after the sale. Every order still goes through the native Shopify checkout.","hero.cta1":"Install free on Shopify","hero.cta2":"Explore features","hero.g1":"Free up to 60 orders a month","hero.g2":"No setup fee","hero.g3":"Customer data stays in Shopify checkout","demo.c1":"Quantity offer","demo.c2":"Order bump","demo.c3":"Upsell window","demo.c4":"Shopify checkout","demo.c5":"Fee + WhatsApp confirmation","demo.zaman":"Offer ends in","demo.h":"Choose your bundle","demo.sub":"Cash on delivery is available at checkout.","demo.k1":"1 item","demo.r1":"Save 10%","demo.k2":"2 items","demo.kazan":"Save","demo.r2":"Save 18%","demo.k3":"3 items","demo.kazan2":"Save","demo.ek":"Add a care kit to your order","demo.ekAlt":"A special price for this order only","demo.hediye":"Add $60.01 more to get a tote bag free","demo.ara":"Subtotal","demo.kargo":"Shipping is calculated at checkout.","demo.btn":"Continue to checkout","demo.trust":"You enter your delivery details at checkout.","demo.upH":"Add this too, 20% off","demo.upP":"A special price for this order only. One tap adds it to your cart and takes you to checkout.","demo.upT":"Offer ends in","demo.upU":"Bamboo spoon set","demo.upR":"Save 20%","demo.upY":"Yes, add it","demo.upN":"No thanks, go to checkout","demo.co":"Shopify checkout","demo.coIletisim":"Contact","demo.coTeslimat":"Delivery","demo.coNot":"The customer enters their details here, in Shopify's own form.","demo.coOdeme":"Payment","demo.coKart":"Credit card","demo.coKapida":"Cash on delivery","demo.coKapidaNot":"Pay when it arrives. A cash on delivery fee is added to the order.","demo.coToplam":"Total","demo.coBtn":"Complete order","demo.tyNo":"Order #1042","demo.ty":"Thank you!","demo.tyUcret":"Cash on delivery fee","demo.tyToplam":"Total to pay on delivery","demo.tyBaslik":"Paying on delivery","demo.tyMetin":"You'll pay for this order when it arrives. A cash on delivery fee has been added, so please have the total ready for the courier.","demo.waT":"Confirm your order on WhatsApp","demo.waP":"Confirm with one tap so we can prepare your order quickly.","demo.waB":"Confirm on WhatsApp","demo.a1":"Product page","demo.a2":"Upsell","demo.a3":"Checkout","demo.a4":"Thank-you page","fact.f1":"languages for the product page block","fact.f2":"languages for the admin","fact.f3":"orders a month on the free plan","fact.n4":"25%","fact.f4":"off with yearly billing","how.eyebrow":"How it works","how.title":"Live in three steps. Your order flow doesn't change.","how.sub":"Codship doesn't replace your checkout. It sells the offer on the product page and hands the order to Shopify.","how.s1t":"Install from the Shopify App Store","how.s1p":"One-click install. Free up to 60 orders a month; paid plans are added to your Shopify bill.","how.s2t":"Set up your offers","how.s2p":"Build quantity tiers, an add-on and the upsell window in the admin; add the block to your product page in the theme editor. No code.","how.s3t":"The order is completed in Shopify","how.s3p":"The customer chooses cash on delivery in Shopify checkout and places the order. You follow delivered orders and collected cash in the admin.","feat.eyebrow":"Features","feat.title":"Everything a cash on delivery store needs, in one app","feat.sub":"Customers pick the offer on the product page and finish in Shopify checkout. You see which campaigns bring orders that actually get delivered.","tab.t1":"Quantity offers","tab.t2":"Upsell & downsell","tab.t3":"Thank-you page","tab.t4":"COD fee","tab.t5":"Hide with rules","tab.t6":"Analytics & A/B test","tab.t7":"WhatsApp confirmation","tab.p1h":"Bundle cards that make the savings obvious","tab.p1p":"Customers choose 1, 2 or 3 items, and every card spells out the discount and how much they save. One button adds the bundle to the cart and opens Shopify checkout.","tab.p1b1":"Tiered quantity discounts, discount badge and a savings line","tab.p1b2":"An unticked add-on box (order bump) <span class=\"plan-etiket\">Growth</span>","tab.p1b3":"Free gifts in bundles, countdown and custom colors <span class=\"plan-etiket\">Growth</span>","tab.p2h":"Offer one more product on the way to checkout","tab.p2p":"When the customer taps the checkout button, a window offers a discounted product. If they decline, a second, cheaper offer (downsell) appears. An accepted product goes to checkout in the same cart.","tab.p2b1":"Countdown and variant picker","tab.p2b2":"Downsell after a decline","tab.p2b3":"Gift by cart value, with a progress bar","tab.p3h":"A second chance after the order, on the thank-you page","tab.p3p":"After the order is placed, a special offer appears on the thank-you page. One tap adds the product to the same order, paid on delivery together with it.","tab.p3b1":"Added to the same order, no separate shipment","tab.p3b2":"Countdown for the offer","tab.p3b3":"The cash on delivery fee and the total to pay are explained on the same page","tab.url3":"Thank-you page","tab.p4h":"A fee on unpaid cash-on-delivery orders","tab.p4p":"Set a fixed or percentage fee. It is only added to unpaid orders placed with cash on delivery, never to orders paid online. The customer sees what to pay the courier on the thank-you page.","tab.p4b1":"Free above an order total you choose","tab.p4b2":"The fee is shown on the thank-you page and in the payment method description","tab.p4b3":"Optionally link cash on delivery to a paid shipping option in Shopify","tab.p5h":"Hide cash on delivery where you don't want it","tab.p5p":"Cash on delivery is hidden in Shopify checkout based on collections in the cart, order total, country, gift cards or the chosen shipping rate. Risky orders are stopped before they happen.","tab.p5b1":"Minimum and maximum order total","tab.p5b2":"Product, collection, country, discount and more","tab.p5b3":"Rules run in checkout on Shopify's own infrastructure","tab.p6h":"See delivered cash, not just orders","tab.p6p":"Ad managers count orders; delivery tells you whether the money came in. Codship shows delivered, in-transit, awaiting and refused orders, offer revenue and the campaign each order came from.","tab.p6b1":"Delivery rate and collected cash per campaign","tab.p6b2":"A/B test two versions of the block; the winner is declared at 95% confidence","tab.p6b3":"Automatic order tags on cash-on-delivery orders","tab.p7h":"Have orders confirmed on WhatsApp","tab.p7p":"Cash-on-delivery customers see a button on the thank-you page. It opens a ready message to your store's WhatsApp number with the order number, items and amount to pay on delivery. A customer who sends it has confirmed the order.","tab.p7b1":"Fake orders are easy to spot","tab.p7b2":"You set the message and button text","tab.p7b3":"Included in the free plan","tab.url7":"Thank-you page","dash.eyebrow":"Admin","dash.title":"See which offers actually bring in cash","dash.sub":"Collected cash, offer revenue, cash on delivery fees added and delivery rate. The admin is available in 26 languages.","dash.k1t":"Customer details stay in Shopify","dash.k1p":"The block never asks for a name, phone or address. Customers enter them in Shopify checkout; the order shows up as a regular Shopify order.","dash.k2t":"Meta and TikTok server events","dash.k2p":"Conversion events are also sent from the server, not only the browser, so your ad manager doesn't miss orders. <span class=\"plan-etiket\">Growth</span>","dash.k3t":"Live chat support","dash.k3p":"Live support chat inside the admin on every plan, plus priority support on Pro.","int.eyebrow":"Works with","int.title":"Built on Shopify's native building blocks","int.sub":"The theme, checkout and thank-you page belong to Shopify; Codship plugs into them instead of replacing them.","int.e1t":"Theme editor","int.e1p":"The block is added to the product page as an app block and takes on your theme's look.","int.e2t":"Shopify checkout","int.e2p":"Customer details and payment stay in Shopify. Cash on delivery rules run in checkout on Shopify's infrastructure.","int.e3t":"Thank-you page","int.e3p":"Fee explanation, add-to-order offer and the WhatsApp button live on Shopify's thank-you page.","int.e4t":"Meta Conversions API","int.e4p":"The purchase event goes to Meta from the server. <span class=\"plan-etiket\">Growth</span>","int.e5t":"TikTok Events API","int.e5p":"The purchase event goes to TikTok from the server. <span class=\"plan-etiket\">Growth</span>","int.e6t":"WhatsApp","int.e6p":"Customers confirm their order to your store's WhatsApp number with a ready message.","int.lang":"The block opens in your storefront's language (26 languages, including right-to-left Arabic and Urdu); the admin is in 26 languages.","rev.eyebrow":"Reviews","rev.title":"What stores say","rev.score":"<b>5.0</b> · 4 reviews on the Shopify App Store","rev.five1":"5 out of 5","rev.r1":"Türkiye · November 16, 2026","rev.five2":"5 out of 5","rev.r2":"United Kingdom · November 14, 2026","rev.five3":"5 out of 5","rev.r3":"Türkiye · November 16, 2026","rev.note":"Reviews are shown exactly as written on the Shopify App Store (in Turkish).","rev.link":"All reviews on the App Store","price.eyebrow":"Pricing","price.title":"Start free. Upgrade when you grow.","price.sub":"Billed by Shopify in USD, added to your existing Shopify bill. No setup fee.","price.monthly":"Monthly","price.yearly":"Yearly","price.save":"25% off","price.p0name":"Free","price.p0q":"60 orders a month","price.p0f1":"Quantity offers and bundle cards","price.p0f2":"Upsell, downsell and thank-you page offer","price.p0f3":"Gift by cart value","price.p0f4":"Cash on delivery fee and limit rules","price.p0f5":"WhatsApp order confirmation button","price.p0f6":"Automatic order tags, payment status","price.p0f7":"A/B testing and live chat support","price.cta0":"Install free","price.badge":"For growing stores","price.mo":"/mo","price.yr":"/yr","price.eq1":"Works out to $7.50 a month","price.p1q":"420 orders a month","price.p1f1":"Everything in Free","price.p1f2":"Order bump (add-on box)","price.p1f3":"Free gifts in bundles and custom colors","price.p1f4":"Meta and TikTok server events","price.cta1":"Install and choose Growth","price.mo2":"/mo","price.yr2":"/yr","price.eq2":"Works out to $21.00 a month","price.p2q":"Unlimited orders","price.p2f1":"Everything in Growth","price.p2f2":"No overage fees","price.p2f3":"Priority support","price.cta2":"Install and choose Pro","price.note":"<b>Above your monthly limit:</b> on monthly Growth, each order after 420 costs $0.05, capped at $50. Pro has no order limit and no overage fee. Free and yearly plans never charge overage; when the quota is used up, the block is hidden until the end of the month and customers keep shopping through the normal cart and checkout.","faq.eyebrow":"FAQ","faq.title":"Frequently asked questions","faq.q1":"Does the app collect my customers' details?","faq.a1":"No. The block never asks for a name, phone, email or address. Customers enter those in Shopify checkout, in Shopify's own form. The app only keeps the order number, amount, chosen offer and delivery outcome for reports.","faq.q2":"Do orders still look normal in Shopify?","faq.a2":"Yes. The customer places the order in Shopify checkout by choosing cash on delivery; Codship doesn't create orders. They appear in your order list, reports and fulfillment flow like any other order.","faq.q3":"Does the cash on delivery fee show in the checkout total?","faq.a3":"Shopify doesn't let apps change the checkout total. Codship adds the fee to the cash-on-delivery order as a separate line a few seconds after it is placed; the customer sees the fee in the payment method description and on the thank-you page. If you prefer, you can link cash on delivery to a paid shipping option you create in Shopify; the fee then shows in checkout as shipping.","faq.q4":"Where is cash on delivery chosen?","faq.a4":"In Shopify checkout. You turn on the manual \"Cash on Delivery\" method in your store's Payments settings, and the customer picks it in checkout. Codship takes no payments.","faq.q5":"Do I need to code to set it up?","faq.a5":"No. Install from the App Store, set up offers in the admin and add the block to your product page in the theme editor. The admin walks you through the steps.","faq.q6":"What happens if I reach my plan limit?","faq.a6":"On monthly Growth, orders keep going through at $0.05 each, capped at $50. Pro has no order limit. On Free and yearly Growth, the block is hidden until the end of the month and customers continue with the normal cart and checkout. Either way, no sale is lost.","faq.q7":"Is there a free trial?","faq.a7":"Paid plans have no trial period; instead, the Free plan has no time limit and includes all core features up to 60 orders a month. Upgrade to Growth or Pro from the admin when you're ready.","faq.q8":"Which languages are supported?","faq.a8":"The admin is available in 26 languages; the block your customers see comes in 26, including Turkish and right-to-left Arabic and Urdu.","faq.q9":"How do I cancel?","faq.a9":"Uninstall the app from your Shopify admin. Shopify cancels the subscription itself; no email needed and no notice period.","close.title":"Get more from every cash on delivery order","close.sub":"Free up to 60 orders a month. No setup fee, no code; your order flow stays in Shopify.","close.cta":"Install free on Shopify","foot.tag":"Cash-on-delivery offers and upsells for Shopify stores.","foot.product":"Product","foot.feat":"Features","foot.price":"Pricing","foot.legal":"Legal","foot.l1":"Privacy policy","foot.l2":"Data processing addendum (DPA)","foot.l3":"How we process data","foot.l4":"Data request","foot.contact":"Contact","foot.copy":"© 2026 Codship. Not affiliated with or endorsed by Shopify Inc. Shopify is a trademark of Shopify Inc.","alt.blok":"Bundle cards, add-on box and checkout button on the product page","alt.upsell":"Live preview of the upsell window: the offer and the second offer after a decline","alt.hediye":"Gift by cart value: before and after the threshold","alt.tesekkur":"Special offer for the order on the thank-you page","alt.ucret":"Cash on delivery fee settings and thank-you page preview in the admin","alt.ucretOn":"Cash on delivery fee and total to pay on the thank-you page","alt.kurallar":"List of rules that hide cash on delivery","alt.analitik":"Analytics: collected cash, delivery outcomes, daily orders","alt.kaynaklar":"Where orders come from: delivery rate by source","alt.whatsapp":"Confirm on WhatsApp button on the thank-you page","alt.pano":"Codship dashboard: orders, collected, offer revenue, delivery rate","alt.abtest":"A/B test: two versions and the winner"}; /*EN_HAZIR*/
+const EN_HAZIR = {"nav.feat":"Features","nav.how":"How it works","nav.price":"Pricing","nav.reviews":"Reviews","nav.faq":"FAQ","nav.cta":"Install free","hero.badge":"Live on the Shopify App Store","hero.rating":"<b>5.0</b> · 4 reviews","hero.h1":"<span class=\"vurgu\">Bigger orders</span> from every cash on delivery customer.","hero.sub":"Quantity breaks, upsells and free gifts on your product page. COD fees, rules that hide COD and WhatsApp order confirmation after the sale. Every order still goes through the native Shopify checkout.","hero.cta1":"Install free on Shopify","hero.cta2":"Explore features","hero.g1":"Free up to 60 orders a month","hero.g2":"No setup fee","hero.g3":"Customer data stays in Shopify checkout","demo.c1":"Quantity offer","demo.c2":"Order bump","demo.c3":"Upsell window","demo.c4":"Shopify checkout","demo.c5":"Fee + WhatsApp confirmation","demo.zaman":"Offer ends in","demo.h":"Choose your bundle","demo.sub":"Cash on delivery is available at checkout.","demo.k1":"1 item","demo.r1":"Save 10%","demo.k2":"2 items","demo.kazan":"Save","demo.r2":"Save 18%","demo.k3":"3 items","demo.kazan2":"Save","demo.ek":"Add a care kit to your order","demo.ekAlt":"A special price for this order only","demo.hediye":"Add $60.01 more to get a tote bag free","demo.ara":"Subtotal","demo.kargo":"Shipping is calculated at checkout.","demo.btn":"Continue to checkout","demo.trust":"You enter your delivery details at checkout.","demo.upH":"Add this too, 20% off","demo.upP":"A special price for this order only. One tap adds it to your cart and takes you to checkout.","demo.upT":"Offer ends in","demo.upU":"Bamboo spoon set","demo.upR":"Save 20%","demo.upY":"Yes, add it","demo.upN":"No thanks, go to checkout","demo.co":"Shopify checkout","demo.coIletisim":"Contact","demo.coTeslimat":"Delivery","demo.coNot":"The customer enters their details here, in Shopify's own form.","demo.coOdeme":"Payment","demo.coKart":"Credit card","demo.coKapida":"Cash on delivery","demo.coKapidaNot":"Pay when it arrives. A cash on delivery fee is added to the order.","demo.coToplam":"Total","demo.coBtn":"Complete order","demo.tyNo":"Order #1042","demo.ty":"Thank you!","demo.tyUcret":"Cash on delivery fee","demo.tyToplam":"Total to pay on delivery","demo.tyBaslik":"Paying on delivery","demo.tyMetin":"You'll pay for this order when it arrives. A cash on delivery fee has been added, so please have the total ready for the courier.","demo.waT":"Confirm your order on WhatsApp","demo.waP":"Confirm with one tap so we can prepare your order quickly.","demo.waB":"Confirm on WhatsApp","demo.a1":"Product page","demo.a2":"Upsell","demo.a3":"Checkout","demo.a4":"Thank-you page","fact.f1":"languages for the product page block","fact.f2":"languages for the admin","fact.f3":"orders a month on the free plan","fact.n4":"25%","fact.f4":"off with yearly billing","how.eyebrow":"How it works","how.title":"Live in three steps. Your order flow doesn't change.","how.sub":"Codship doesn't replace your checkout. It sells the offer on the product page and hands the order to Shopify.","how.s1t":"Install from the Shopify App Store","how.s1p":"One-click install. Free up to 60 orders a month; paid plans are added to your Shopify bill.","how.s2t":"Set up your offers","how.s2p":"Build quantity tiers, an add-on and the upsell window in the admin; add the block to your product page in the theme editor. No code.","how.s3t":"The order is completed in Shopify","how.s3p":"The customer chooses cash on delivery in Shopify checkout and places the order. You follow delivered orders and collected cash in the admin.","feat.eyebrow":"Features","feat.title":"Everything a cash on delivery store needs, in one app","feat.sub":"Customers pick the offer on the product page and finish in Shopify checkout. You see which campaigns bring orders that actually get delivered.","tab.t1":"Quantity offers","tab.t2":"Upsell & downsell","tab.t3":"Thank-you page","tab.t4":"COD fee","tab.t5":"Hide with rules","tab.t6":"Analytics & A/B test","tab.t7":"WhatsApp confirmation","tab.p1h":"Bundle cards that make the savings obvious","tab.p1p":"Customers choose 1, 2 or 3 items, and every card spells out the discount and how much they save. One button adds the bundle to the cart and opens Shopify checkout.","tab.p1b1":"Tiered quantity discounts, discount badge and a savings line","tab.p1b2":"An unticked add-on box (order bump) <span class=\"plan-etiket\">Growth</span>","tab.p1b3":"Free gifts in bundles, countdown and custom colors <span class=\"plan-etiket\">Growth</span>","tab.p2h":"Offer one more product on the way to checkout","tab.p2p":"When the customer taps the checkout button, a window offers a discounted product. If they decline, a second, cheaper offer (downsell) appears. An accepted product goes to checkout in the same cart.","tab.p2b1":"Countdown and variant picker","tab.p2b2":"Downsell after a decline","tab.p2b3":"Gift by cart value, with a progress bar","tab.p3h":"A second chance after the order, on the thank-you page","tab.p3p":"After the order is placed, a special offer appears on the thank-you page. One tap adds the product to the same order, paid on delivery together with it.","tab.p3b1":"Added to the same order, no separate shipment","tab.p3b2":"Countdown for the offer","tab.p3b3":"The cash on delivery fee and the total to pay are explained on the same page","tab.url3":"Thank-you page","tab.p4h":"A fee on unpaid cash-on-delivery orders","tab.p4p":"Set a fixed or percentage fee. It is only added to unpaid orders placed with cash on delivery, never to orders paid online. The customer sees what to pay the courier on the thank-you page.","tab.p4b1":"Free above an order total you choose","tab.p4b2":"The fee is shown on the thank-you page and in the payment method description","tab.p4b3":"Optionally link cash on delivery to a paid shipping option in Shopify","tab.p5h":"Hide cash on delivery where you don't want it","tab.p5p":"Cash on delivery is hidden in Shopify checkout based on collections in the cart, order total, country, gift cards or the chosen shipping rate. Risky orders are stopped before they happen.","tab.p5b1":"Minimum and maximum order total","tab.p5b2":"Product, collection, country, discount and more","tab.p5b3":"Rules run in checkout on Shopify's own infrastructure","tab.p6h":"See delivered cash, not just orders","tab.p6p":"Ad managers count orders; delivery tells you whether the money came in. Codship shows delivered, in-transit, awaiting and refused orders, offer revenue and the campaign each order came from.","tab.p6b1":"Delivery rate and collected cash per campaign","tab.p6b2":"A/B test two versions of the block; the winner is declared at 95% confidence","tab.p6b3":"Automatic order tags on cash-on-delivery orders","tab.p7h":"Have orders confirmed on WhatsApp","tab.p7p":"Cash-on-delivery customers see a button on the thank-you page. It opens a ready message to your store's WhatsApp number with the order number, items and amount to pay on delivery. A customer who sends it has confirmed the order.","tab.p7b1":"Fake orders are easy to spot","tab.p7b2":"You set the message and button text","tab.p7b3":"Included in the free plan","tab.url7":"Thank-you page","dash.eyebrow":"Admin","dash.title":"See which offers actually bring in cash","dash.sub":"Collected cash, offer revenue, cash on delivery fees added and delivery rate. The admin is available in 27 languages.","dash.k1t":"Customer details stay in Shopify","dash.k1p":"The block never asks for a name, phone or address. Customers enter them in Shopify checkout; the order shows up as a regular Shopify order.","dash.k2t":"Meta and TikTok server events","dash.k2p":"Conversion events are also sent from the server, not only the browser, so your ad manager doesn't miss orders. <span class=\"plan-etiket\">Growth</span>","dash.k3t":"Live chat support","dash.k3p":"Live support chat inside the admin on every plan, plus priority support on Pro.","int.eyebrow":"Works with","int.title":"Built on Shopify's native building blocks","int.sub":"The theme, checkout and thank-you page belong to Shopify; Codship plugs into them instead of replacing them.","int.e1t":"Theme editor","int.e1p":"The block is added to the product page as an app block and takes on your theme's look.","int.e2t":"Shopify checkout","int.e2p":"Customer details and payment stay in Shopify. Cash on delivery rules run in checkout on Shopify's infrastructure.","int.e3t":"Thank-you page","int.e3p":"Fee explanation, add-to-order offer and the WhatsApp button live on Shopify's thank-you page.","int.e4t":"Meta Conversions API","int.e4p":"The purchase event goes to Meta from the server. <span class=\"plan-etiket\">Growth</span>","int.e5t":"TikTok Events API","int.e5p":"The purchase event goes to TikTok from the server. <span class=\"plan-etiket\">Growth</span>","int.e6t":"WhatsApp","int.e6p":"Customers confirm their order to your store's WhatsApp number with a ready message.","int.lang":"The block opens in your storefront's language (27 languages, including Hindi and right-to-left Arabic and Urdu); the admin is in 27 languages.","rev.eyebrow":"Reviews","rev.title":"What stores say","rev.score":"<b>5.0</b> · 4 reviews on the Shopify App Store","rev.five1":"5 out of 5","rev.r1":"Türkiye · November 16, 2026","rev.five2":"5 out of 5","rev.r2":"United Kingdom · November 14, 2026","rev.five3":"5 out of 5","rev.r3":"Türkiye · November 16, 2026","rev.note":"Reviews are shown exactly as written on the Shopify App Store (in Turkish).","rev.link":"All reviews on the App Store","price.eyebrow":"Pricing","price.title":"Start free. Upgrade when you grow.","price.sub":"Billed by Shopify in USD, added to your existing Shopify bill. No setup fee.","price.monthly":"Monthly","price.yearly":"Yearly","price.save":"25% off","price.p0name":"Free","price.p0q":"60 orders a month","price.p0f1":"Quantity offers and bundle cards","price.p0f2":"Upsell, downsell and thank-you page offer","price.p0f3":"Gift by cart value","price.p0f4":"Cash on delivery fee and limit rules","price.p0f5":"WhatsApp order confirmation button","price.p0f6":"Automatic order tags, payment status","price.p0f7":"A/B testing and live chat support","price.cta0":"Install free","price.badge":"For growing stores","price.mo":"/mo","price.yr":"/yr","price.eq1":"Works out to $7.50 a month","price.p1q":"420 orders a month","price.p1f1":"Everything in Free","price.p1f2":"Order bump (add-on box)","price.p1f3":"Free gifts in bundles and custom colors","price.p1f4":"Meta and TikTok server events","price.cta1":"Install and choose Growth","price.mo2":"/mo","price.yr2":"/yr","price.eq2":"Works out to $21.00 a month","price.p2q":"Unlimited orders","price.p2f1":"Everything in Growth","price.p2f2":"No overage fees","price.p2f3":"Priority support","price.cta2":"Install and choose Pro","price.note":"<b>Above your monthly limit:</b> on monthly Growth, each order after 420 costs $0.05, capped at $50. Pro has no order limit and no overage fee. Free and yearly plans never charge overage; when the quota is used up, the block is hidden until the end of the month and customers keep shopping through the normal cart and checkout.","faq.eyebrow":"FAQ","faq.title":"Frequently asked questions","faq.q1":"Does the app collect my customers' details?","faq.a1":"No. The block never asks for a name, phone, email or address. Customers enter those in Shopify checkout, in Shopify's own form. The app only keeps the order number, amount, chosen offer and delivery outcome for reports.","faq.q2":"Do orders still look normal in Shopify?","faq.a2":"Yes. The customer places the order in Shopify checkout by choosing cash on delivery; Codship doesn't create orders. They appear in your order list, reports and fulfillment flow like any other order.","faq.q3":"Does the cash on delivery fee show in the checkout total?","faq.a3":"Shopify doesn't let apps change the checkout total. Codship adds the fee to the cash-on-delivery order as a separate line a few seconds after it is placed; the customer sees the fee in the payment method description and on the thank-you page. If you prefer, you can link cash on delivery to a paid shipping option you create in Shopify; the fee then shows in checkout as shipping.","faq.q4":"Where is cash on delivery chosen?","faq.a4":"In Shopify checkout. You turn on the manual \"Cash on Delivery\" method in your store's Payments settings, and the customer picks it in checkout. Codship takes no payments.","faq.q5":"Do I need to code to set it up?","faq.a5":"No. Install from the App Store, set up offers in the admin and add the block to your product page in the theme editor. The admin walks you through the steps.","faq.q6":"What happens if I reach my plan limit?","faq.a6":"On monthly Growth, orders keep going through at $0.05 each, capped at $50. Pro has no order limit. On Free and yearly Growth, the block is hidden until the end of the month and customers continue with the normal cart and checkout. Either way, no sale is lost.","faq.q7":"Is there a free trial?","faq.a7":"Paid plans have no trial period; instead, the Free plan has no time limit and includes all core features up to 60 orders a month. Upgrade to Growth or Pro from the admin when you're ready.","faq.q8":"Which languages are supported?","faq.a8":"The admin is available in 27 languages; the block your customers see comes in 27, including Turkish, Hindi and right-to-left Arabic and Urdu.","faq.q9":"How do I cancel?","faq.a9":"Uninstall the app from your Shopify admin. Shopify cancels the subscription itself; no email needed and no notice period.","close.title":"Get more from every cash on delivery order","close.sub":"Free up to 60 orders a month. No setup fee, no code; your order flow stays in Shopify.","close.cta":"Install free on Shopify","foot.tag":"Cash-on-delivery offers and upsells for Shopify stores.","foot.product":"Product","foot.feat":"Features","foot.price":"Pricing","foot.legal":"Legal","foot.l1":"Privacy policy","foot.l2":"Data processing addendum (DPA)","foot.l3":"How we process data","foot.l4":"Data request","foot.contact":"Contact","foot.copy":"© 2026 Codship. Not affiliated with or endorsed by Shopify Inc. Shopify is a trademark of Shopify Inc.","alt.blok":"Bundle cards, add-on box and checkout button on the product page","alt.upsell":"Live preview of the upsell window: the offer and the second offer after a decline","alt.hediye":"Gift by cart value: before and after the threshold","alt.tesekkur":"Special offer for the order on the thank-you page","alt.ucret":"Cash on delivery fee settings and thank-you page preview in the admin","alt.ucretOn":"Cash on delivery fee and total to pay on the thank-you page","alt.kurallar":"List of rules that hide cash on delivery","alt.analitik":"Analytics: collected cash, delivery outcomes, daily orders","alt.kaynaklar":"Where orders come from: delivery rate by source","alt.whatsapp":"Confirm on WhatsApp button on the thank-you page","alt.pano":"Codship dashboard: orders, collected, offer revenue, delivery rate","alt.abtest":"A/B test: two versions and the winner"}; /*EN_HAZIR*/
 const TOPLANAN = {};
 document.querySelectorAll("[data-t]").forEach(el => { TOPLANAN[el.dataset.t] = el.innerHTML; });
 document.querySelectorAll("[data-alt]").forEach(el => { TOPLANAN[el.dataset.alt] = el.alt; });
-const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS, vi: VI, th: TH, ja: JA, ko: KO, ar: AR, ro: RO, el: EL, bg: BG, ur: UR };
-const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit, vi: VI.serit, th: TH.serit, ja: JA.serit, ko: KO.serit, ar: AR.serit, ro: RO.serit, el: EL.serit, bg: BG.serit, ur: UR.serit };
+const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS, vi: VI, th: TH, ja: JA, ko: KO, ar: AR, ro: RO, el: EL, bg: BG, ur: UR, hi: HI };
+const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit, vi: VI.serit, th: TH.serit, ja: JA.serit, ko: KO.serit, ar: AR.serit, ro: RO.serit, el: EL.serit, bg: BG.serit, ur: UR.serit, hi: HI.serit };
 
 const SAYFA_BASLIK = {
   en: "Codship — COD fees, quantity offers and upsells for Shopify",
@@ -6568,7 +6853,8 @@ const SAYFA_BASLIK = {
   ro: "Codship — Plata ramburs pe Shopify: oferte la cantitate și oferte suplimentare",
   el: "Codship — Αντικαταβολή στο Shopify: προσφορές ποσότητας και πρόσθετες προσφορές",
   bg: "Codship — Наложен платеж в Shopify: оферти за количество и допълнителни оферти",
-  ur: "Codship — Shopify میں کیش آن ڈیلیوری: مقدار کی پیشکشیں اور اضافی پیشکشیں"
+  ur: "Codship — Shopify میں کیش آن ڈیلیوری: مقدار کی پیشکشیں اور اضافی پیشکشیں",
+  hi: "Codship — Shopify में कैश ऑन डिलीवरी: मात्रा वाले ऑफ़र और अतिरिक्त ऑफ़र"
 };
 
 /* ── demo tutarları ─────────────────────────────────────────
@@ -6601,6 +6887,10 @@ const SAYFA_BASLIK = {
    Urducada PKR (Pakistan rupisi): "Rs" önde ve bölünmez boşlukla, Batı rakamı, virgül binlik ayırıcı, ondalıksız (Rs 2,499;
    Intl.NumberFormat("ur-PK-u-nu-latn", {style:"currency", currency:"PKR"}) ile aynı yazım); rakamlar İngilizce demonun oranlarıyla
    (1 adet 2,499, ek ürün 499, upsell 599 → 479, kapıda ödeme ücreti 150, hediye eşiği Rs 4,800; 3 adet 7,497 × 0,82 = 6,147.54 → 6,148).
+   Hintçede INR (Hindistan rupisi): "₹" önde ve boşluksuz, Batı rakamı, virgül binlik ayırıcı, ondalıksız (₹1,499;
+   Intl.NumberFormat("hi-IN-u-nu-latn", {style:"currency", currency:"INR"}) ile aynı yazım; Hint gruplaması 1,00,000'den sonra ayrılır,
+   demoda o büyüklük yok); rakamlar İngilizce demonun oranlarıyla (1 adet 1,499, ek ürün 299, upsell 399 → 319, kapıda ödeme ücreti 49,
+   hediye eşiği ₹2,900; 3 adet 4,497 × 0,82 = 3,687.54 → 3,688).
    Hesaplar: 2 adet %10, 3 adet %18 indirim, upsell %20. */
 const TUTAR = {
   tr:{p0:699.90,p1:1259.82,o1:1399.80,s1:139.98,p2:1721.75,o2:2099.70,s2:377.95,ek:99.90,up:119.20,upo:149.00,ucret:150.00},
@@ -6624,6 +6914,7 @@ TUTAR.ro = {p0:149.90,p1:269.82,o1:299.80,s1:29.98,p2:368.75,o2:449.70,s2:80.95,
 TUTAR.el = { ...TUTAR.en };
 TUTAR.bg = { ...TUTAR.en };
 TUTAR.ur = {p0:2499,p1:4498,o1:4998,s1:500,p2:6148,o2:7497,s2:1349,ek:499,up:479,upo:599,ucret:150};
+TUTAR.hi = {p0:1499,p1:2698,o1:2998,s1:300,p2:3688,o2:4497,s2:809,ek:299,up:319,upo:399,ucret:49};
 for (const d of DILLER) {
   const t = TUTAR[d];
   t.top = +(t.p1 + t.ek + t.up).toFixed(2);
@@ -6651,14 +6942,16 @@ const bicimEL = new Intl.NumberFormat("el-GR",{minimumFractionDigits:2,maximumFr
 const bicimBG = new Intl.NumberFormat("bg-BG",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 /* Urduca: PKR, "Rs" önde ve bölünmez boşlukla, Batı rakamı, virgül binlik ayırıcı, ondalıksız (Rs 2,499; ur-PK para biçimiyle aynı). */
 const bicimUR = new Intl.NumberFormat("ur-PK-u-nu-latn",{maximumFractionDigits:0});
-const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : dil === "vi" ? bicimVI.format(n) + "\u00a0₫" : dil === "th" ? "฿" + bicimTH.format(n) : dil === "ja" ? "¥" + bicimJA.format(n) : dil === "ko" ? "₩" + bicimKO.format(n) : dil === "ar" ? bicimAR.format(n) + "\u00a0ج.م." : dil === "ro" ? bicimRO.format(n) + "\u00a0lei" : dil === "el" ? bicimEL.format(n) + "\u00a0€" : dil === "bg" ? bicimBG.format(n) + "\u00a0€" : dil === "ur" ? "Rs\u00a0" + bicimUR.format(n) : bicimTR.format(n) + " ₺";
+/* Hintçe: INR, "₹" önde ve boşluksuz, Batı rakamı, virgül binlik ayırıcı, ondalıksız (₹1,499; hi-IN para biçimiyle aynı). */
+const bicimHI = new Intl.NumberFormat("hi-IN-u-nu-latn",{maximumFractionDigits:0});
+const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : dil === "vi" ? bicimVI.format(n) + "\u00a0₫" : dil === "th" ? "฿" + bicimTH.format(n) : dil === "ja" ? "¥" + bicimJA.format(n) : dil === "ko" ? "₩" + bicimKO.format(n) : dil === "ar" ? bicimAR.format(n) + "\u00a0ج.م." : dil === "ro" ? bicimRO.format(n) + "\u00a0lei" : dil === "el" ? bicimEL.format(n) + "\u00a0€" : dil === "bg" ? bicimBG.format(n) + "\u00a0€" : dil === "ur" ? "Rs\u00a0" + bicimUR.format(n) : dil === "hi" ? "₹" + bicimHI.format(n) : bicimTR.format(n) + " ₺";
 function tutarlariBas(){
   document.querySelectorAll("[data-tutar]").forEach(el => { el.textContent = para(TUTAR[dil][el.dataset.tutar]); });
   araGoster(araDeger);
   tasarrufGoster();
 }
 
-/* Dil değişince ara toplam yeni para biriminde aynı duruma çevrilir (01.12.2026): ₺, ₫, ฿, ¥, ₩, ج.م., lei ve Rs rakamları
+/* Dil değişince ara toplam yeni para biriminde aynı duruma çevrilir (01.12.2026): ₺, ₫, ฿, ¥, ₩, ج.م., lei, Rs ve ₹ rakamları
    İngilizceden farklı; çevrilmezse kökte tarayıcı dili tr/vi iken "70 ₫" gibi İngilizce rakam basılıyordu. */
 function araCevir(eski, yeni){
   const a = TUTAR[eski], b = TUTAR[yeni], durumlar = [["p0"], ["p1"], ["p2"], ["p0","ek"], ["p1","ek"], ["p2","ek"]];
@@ -6679,14 +6972,14 @@ function dilUygula(d, kaydet){
   if (RTL_DILLER.includes(d)) document.documentElement.dir = "rtl"; else document.documentElement.removeAttribute("dir");
   document.title = SAYFA_BASLIK[d];
   /* Ekran görüntüleri de dile uyar: İngilizce takım gorsel/, Türkçe gorsel/tr/,
-     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/, Vietnamca gorsel/vi/, Tayca gorsel/th/, Japonca gorsel/ja/ (01.12.2026), Korece gorsel/ko/, Arapça gorsel/ar/ (03.12.2026), Romence gorsel/ro/, Yunanca gorsel/el/, Bulgarca gorsel/bg/, Urduca gorsel/ur/ (05.12.2026). */
+     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/, Vietnamca gorsel/vi/, Tayca gorsel/th/, Japonca gorsel/ja/ (01.12.2026), Korece gorsel/ko/, Arapça gorsel/ar/ (03.12.2026), Romence gorsel/ro/, Yunanca gorsel/el/, Bulgarca gorsel/bg/, Urduca gorsel/ur/, Hintçe gorsel/hi/ (05.12.2026). */
   document.querySelectorAll("[data-gorsel]").forEach(img => {
     img.src = KOK + (d === "en" ? "gorsel/" : "gorsel/" + d + "/") + img.dataset.gorsel;
     const a = s[img.dataset.alt];
     if (a != null) img.alt = a;
   });
   /* App Store bağlantıları: Türkçede ?locale=tr, İspanyolcada ?locale=es, Fransızcada ?locale=fr, İtalyancada ?locale=it,
-     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl, Çekçede ?locale=cs, Vietnamcada ?locale=vi, Taycada ?locale=th, Japoncada ?locale=ja, Korecede ?locale=ko, Arapçada ?locale=ar, Romencede ?locale=ro, Yunancada ?locale=el, Bulgarcada ?locale=bg, Urducada ?locale=ur */
+     Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl, Çekçede ?locale=cs, Vietnamcada ?locale=vi, Taycada ?locale=th, Japoncada ?locale=ja, Korecede ?locale=ko, Arapçada ?locale=ar, Romencede ?locale=ro, Yunancada ?locale=el, Bulgarcada ?locale=bg, Urducada ?locale=ur, Hintçede ?locale=hi */
   const ek = d === "en" ? "" : "?locale=" + langKod(d);
   document.querySelectorAll("a.magaza").forEach(a => { a.href = MAGAZA + ek; });
   document.querySelectorAll("a.magaza-yorum").forEach(a => { a.href = MAGAZA + "/reviews" + ek; });
@@ -6718,7 +7011,7 @@ let araDeger = TUTAR[SAYFA_DILI].p0;
 let sureSn = 897;
 /* Sepet tutarına göre hediye çubuğu (gerçek bloktaki gift_bar / gift_won metinleri). */
 /* Paket tasarruf özeti (gerçek bloktaki paket_summary). */
-const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}`, vi: k => `Tổng tiết kiệm: ${k}`, th: k => `ยอดประหยัดรวม: ${k}`, ja: k => `お得額合計：${k}`, ko: k => `이번 주문의 총 혜택: ${k}`, ar: k => `إجمالي ما توفّره في هذا الطلب: ${k}`, ro: k => `Economia ta totală: ${k}`, el: k => `Συνολικό όφελος: ${k}`, bg: k => `Общо спестявате с тази поръчка: ${k}`, ur: k => `اس آرڈر پر آپ کی کل بچت: ${k}` };
+const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}`, vi: k => `Tổng tiết kiệm: ${k}`, th: k => `ยอดประหยัดรวม: ${k}`, ja: k => `お得額合計：${k}`, ko: k => `이번 주문의 총 혜택: ${k}`, ar: k => `إجمالي ما توفّره في هذا الطلب: ${k}`, ro: k => `Economia ta totală: ${k}`, el: k => `Συνολικό όφελος: ${k}`, bg: k => `Общо спестявате с тази поръчка: ${k}`, ur: k => `اس آرڈر پر آپ کی کل بچت: ${k}`, hi: k => `इस ऑर्डर पर आपकी कुल बचत: ${k}` };
 let seciliKart = 0;
 function tasarrufGoster(){
   const el = document.getElementById("d-tasarruf");
@@ -6745,7 +7038,8 @@ const HEDIYE = {
   ro: { esik: 280, bar: k => `Mai adaugă ${k} și primești gratuit o sacoșă`, won: "Primești o sacoșă cadou" },
   el: { esik: 130, bar: k => `Προσθέστε ${k} και κερδίστε δώρο: τσάντα`, won: "Κερδίσατε δώρο: τσάντα" },
   bg: { esik: 130, bar: k => `Добавете още ${k} за безплатна чанта`, won: "Спечелихте безплатна чанта" },
-  ur: { esik: 4800, bar: k => `مزید ${k} کی خریداری کریں اور کپڑے کا تھیلا مفت پائیں`, won: "آپ نے کپڑے کا تھیلا مفت تحفے کے طور پر حاصل کر لیا ہے" }
+  ur: { esik: 4800, bar: k => `مزید ${k} کی خریداری کریں اور کپڑے کا تھیلا مفت پائیں`, won: "آپ نے کپڑے کا تھیلا مفت تحفے کے طور پر حاصل کر لیا ہے" },
+  hi: { esik: 2900, bar: k => `कपड़े का थैला मुफ़्त पाने के लिए ${k} और जोड़ें`, won: "आपको कपड़े का थैला मुफ़्त उपहार के रूप में मिल गया है" }
 };
 function araGoster(n){
   araDeger = n; araEl.textContent = para(n);
@@ -6968,13 +7262,13 @@ addEventListener("scroll", barKontrol, { passive: true });
 /* ── ilk dil ── */
 let secili = null;
 try { secili = localStorage.getItem("codship-dil"); } catch(e){}
-/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/, cs/, vi/, th/, ja/, ko/, ar/, ro/, el/, bg/ ve ur/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
+/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/, cs/, vi/, th/, ja/, ko/, ar/, ro/, el/, bg/, ur/ ve hi/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
    o dilde diye gelir). Kökte: önce ziyaretçinin seçimi, yoksa tarayıcı dili (pt-PT → Avrupa
-   Portekizcesi, öbür pt / pt-BR → Brezilya Portekizcesi; ro, ro-RO, ro-MD → Romence; el, el-GR, el-CY → Yunanca; bg, bg-BG → Bulgarca; ur, ur-PK, ur-IN → Urduca). */
+   Portekizcesi, öbür pt / pt-BR → Brezilya Portekizcesi; ro, ro-RO, ro-MD → Romence; el, el-GR, el-CY → Yunanca; bg, bg-BG → Bulgarca; ur, ur-PK, ur-IN → Urduca; hi, hi-IN → Hintçe). */
 if (SAYFA_DILI !== "en") secili = SAYFA_DILI;
 else if (!DILLER.includes(secili)) {
   const tarayici = (navigator.language || "en").toLowerCase();
-  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : tarayici.startsWith("vi") ? "vi" : tarayici.startsWith("th") ? "th" : tarayici.startsWith("ja") ? "ja" : tarayici.startsWith("ko") ? "ko" : tarayici.startsWith("ar") ? "ar" : tarayici.startsWith("ro") ? "ro" : tarayici.startsWith("el") ? "el" : tarayici.startsWith("bg") ? "bg" : tarayici.startsWith("ur") ? "ur" : "en";
+  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : tarayici.startsWith("vi") ? "vi" : tarayici.startsWith("th") ? "th" : tarayici.startsWith("ja") ? "ja" : tarayici.startsWith("ko") ? "ko" : tarayici.startsWith("ar") ? "ar" : tarayici.startsWith("ro") ? "ro" : tarayici.startsWith("el") ? "el" : tarayici.startsWith("bg") ? "bg" : tarayici.startsWith("ur") ? "ur" : tarayici.startsWith("hi") ? "hi" : "en";
 }
 dilSec.addEventListener("change", () => dilUygula(dilSec.value, true));
 
