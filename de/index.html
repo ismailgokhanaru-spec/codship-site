@@ -37,6 +37,12 @@
 <link rel="alternate" hreflang="sl" href="https://cod-ship.com/sl/">
 <link rel="alternate" hreflang="lt" href="https://cod-ship.com/lt/">
 <link rel="alternate" hreflang="he" href="https://cod-ship.com/he/">
+<link rel="alternate" hreflang="da" href="https://cod-ship.com/da/">
+<link rel="alternate" hreflang="fi" href="https://cod-ship.com/fi/">
+<link rel="alternate" hreflang="nb" href="https://cod-ship.com/nb/">
+<link rel="alternate" hreflang="sv" href="https://cod-ship.com/sv/">
+<link rel="alternate" hreflang="zh-CN" href="https://cod-ship.com/zh-cn/">
+<link rel="alternate" hreflang="zh-TW" href="https://cod-ship.com/zh-tw/">
 <link rel="alternate" hreflang="x-default" href="https://cod-ship.com/">
 <link rel="icon" href="../gorsel/simge-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../gorsel/simge-192.png">
@@ -74,6 +80,12 @@
 <meta property="og:locale:alternate" content="sl_SI">
 <meta property="og:locale:alternate" content="lt_LT">
 <meta property="og:locale:alternate" content="he_IL">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="fi_FI">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1F8A70">
 <style>
@@ -221,6 +233,25 @@
   html:lang(he) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Arial Hebrew","Noto Sans Hebrew",Arial,sans-serif}
   html:lang(he) :is(h1,h2,h3){letter-spacing:0}
   html:lang(he) :is(.sekme,.donem button){font-family:inherit}
+  /* Çince (05.12.2026): zh-CN Basitleştirilmiş, zh-TW Geleneksel. Yazı tipi yalnız sistemden (dış font yok): macOS/iOS PingFang SC / TC
+     (eski macOS Hiragino Sans GB), Windows Microsoft YaHei / Microsoft JhengHei, Android ve Linux Noto Sans SC / TC (Noto Sans CJK SC / TC).
+     Basit ve Geleneksel yığın ayrı: aynı kod noktası iki yazıda farklı çizilebilir (令 骨 直 …), Japonca yazı tipine düşmesin diye
+     dil sayfası kendi yığınını açıkça yazar. Latin harf ve rakamlar önce gelen -apple-system / Segoe UI ile çıkar (JA/KO gibi).
+     Satır kırma JA ile aynı ilke: Çincede sözcük arası boşluk yok, tarayıcı karakter arasından böler; line-break:strict ，。、：？！
+     ve kapanış ayraçları satır başına düşmesin diye. word-break:keep-all KULLANILMAZ (boşluksuz cümleyi tek parça sayıp taşırır);
+     word-break:auto-phrase Chrome'da yalnız Japoncada çalıştığı için eklenmedi. Başlıklarda iki satırlık Çince 1.12'de sıkışık →
+     1.35 ve harf aralığı 0 (eksi aralık karakterleri birbirine yapıştırıyor). Sekme/dönem düğmelerinde aile sayfadan (TH notu). */
+  html:lang(zh) body{line-break:strict}
+  html:lang(zh-CN) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",Helvetica,Arial,sans-serif}
+  html:lang(zh-TW) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",Helvetica,Arial,sans-serif}
+  html:lang(zh) :is(h1,h2,h3){line-height:1.35;letter-spacing:0}
+  html:lang(zh) :is(.sekme,.donem button){font-family:inherit}
+  html:lang(zh) .ust-yazi{letter-spacing:.04em}
+  /* Çincede satır sonunda tek karakter kalması (…收|款, …安|装) başlık, düğme ve kısa etikette çirkin: başlık/düğme/SSS sorusu/rakam kutusu
+     satırları dengelenir (text-wrap:balance), öbür metinlerde tarayıcı son satırı tek karakter bırakmamaya çalışır (pretty, kalıtılır).
+     Desteklemeyen tarayıcı yok sayar (eski davranış). Ölçüm: README. */
+  html:lang(zh) :is(h1,h2,h3,summary,.btn,.gercek span){text-wrap:balance}
+  html:lang(zh) body{text-wrap:pretty}
 
   /* ── hareket ───────────────────────────────────────── */
   .gorun{
@@ -260,8 +291,8 @@
   /* 980: menü + yedi dil düğmesi + Almanca "Kostenlos installieren" 961–966 px'te barı taşırıyordu (01.12.2026). */
   @media(max-width:980px){nav{display:none}.dil{margin-left:auto}}
 
-  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir, VI ile on iki, TH ile on üç, JA ile on dört, KO ile on beş, AR ile on altı, RO ile on yedi, EL ile on sekiz, BG ile on dokuz, UR ile yirmi, HI ile yirmi bir, ID ile yirmi iki, MS ile yirmi üç, RU ile yirmi dört, HU, HR, SK, SL, LT ve HE ile otuz dil; AR seçeneği "العربية", RO seçeneği "Română", EL seçeneği "Ελληνικά", BG seçeneği "Български", HI seçeneği "हिन्दी", ID seçeneği "Bahasa Indonesia", MS seçeneği "Bahasa Melayu", RU seçeneği "Русский", HU "Magyar", HR "Hrvatski", SK "Slovenčina", SL "Slovenščina", LT "Lietuvių", HE "עברית").
-     30 dilde liste tarayıcının/telefonun kendi açılır menüsü: uzun listeyi kendisi kaydırır, sayfaya taşmaz (hap yalnız kısa kod).
+  /* Dil seçici (01.12.2026): dokuz dil düğmesi (TR … PT-BR/PT-PT) 320/375 px'e sığmadığı için açılır liste (NL ile on, CS ile on bir, VI ile on iki, TH ile on üç, JA ile on dört, KO ile on beş, AR ile on altı, RO ile on yedi, EL ile on sekiz, BG ile on dokuz, UR ile yirmi, HI ile yirmi bir, ID ile yirmi iki, MS ile yirmi üç, RU ile yirmi dört, HU, HR, SK, SL, LT ve HE ile otuz, DA, FI, NB, SV, ZH-CN ve ZH-TW ile otuz altı dil; AR seçeneği "العربية", RO seçeneği "Română", EL seçeneği "Ελληνικά", BG seçeneği "Български", HI seçeneği "हिन्दी", ID seçeneği "Bahasa Indonesia", MS seçeneği "Bahasa Melayu", RU seçeneği "Русский", HU "Magyar", HR "Hrvatski", SK "Slovenčina", SL "Slovenščina", LT "Lietuvių", HE "עברית", DA "Dansk", FI "Suomi", NB "Norsk", SV "Svenska", ZH-CN "简体中文", ZH-TW "繁體中文").
+     36 dilde liste tarayıcının/telefonun kendi açılır menüsü: uzun listeyi kendisi kaydırır, sayfaya taşmaz (hap yalnız kısa kod).
      Görünen hap yalnız seçili dilin kodunu gösterir; üstünde görünmez yerel <select> durur: tıklama,
      dokunma ve klavye doğrudan ona gider, liste tarayıcının/telefonun kendi menüsüyle açılır ve dil
      adlarını tam yazar ("Português (Brasil)" / "Português (Portugal)"). font-size 16px: iOS odakta
@@ -401,7 +432,7 @@
   .d-kart-ad{flex:1;display:flex;flex-direction:column}
   .d-kart-ad b{font-size:11.5px}
   .d-kazan{font-size:9.5px;font-weight:700;color:#1a2b27;display:flex;gap:3px}
-  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz,html[lang="de"] .d-kazan .kz,html[lang="pl"] .d-kazan .kz,html[lang="pt-BR"] .d-kazan .kz,html[lang="pt-PT"] .d-kazan .kz,html[lang="nl"] .d-kazan .kz,html[lang="cs"] .d-kazan .kz,html[lang="vi"] .d-kazan .kz,html[lang="th"] .d-kazan .kz,html[lang="ar"] .d-kazan .kz,html[lang="ro"] .d-kazan .kz,html[lang="el"] .d-kazan .kz,html[lang="bg"] .d-kazan .kz,html[lang="id"] .d-kazan .kz,html[lang="ms"] .d-kazan .kz,html[lang="ru"] .d-kazan .kz,html[lang="hu"] .d-kazan .kz,html[lang="hr"] .d-kazan .kz,html[lang="sk"] .d-kazan .kz,html[lang="sl"] .d-kazan .kz,html[lang="lt"] .d-kazan .kz,html[lang="he"] .d-kazan .kz{order:-1}
+  html[lang="en"] .d-kazan .kz,html[lang="fr"] .d-kazan .kz,html[lang="it"] .d-kazan .kz,html[lang="de"] .d-kazan .kz,html[lang="pl"] .d-kazan .kz,html[lang="pt-BR"] .d-kazan .kz,html[lang="pt-PT"] .d-kazan .kz,html[lang="nl"] .d-kazan .kz,html[lang="cs"] .d-kazan .kz,html[lang="vi"] .d-kazan .kz,html[lang="th"] .d-kazan .kz,html[lang="ar"] .d-kazan .kz,html[lang="ro"] .d-kazan .kz,html[lang="el"] .d-kazan .kz,html[lang="bg"] .d-kazan .kz,html[lang="id"] .d-kazan .kz,html[lang="ms"] .d-kazan .kz,html[lang="ru"] .d-kazan .kz,html[lang="hu"] .d-kazan .kz,html[lang="hr"] .d-kazan .kz,html[lang="sk"] .d-kazan .kz,html[lang="sl"] .d-kazan .kz,html[lang="lt"] .d-kazan .kz,html[lang="he"] .d-kazan .kz,html[lang="da"] .d-kazan .kz,html[lang="fi"] .d-kazan .kz,html[lang="nb"] .d-kazan .kz,html[lang="sv"] .d-kazan .kz,html[lang="zh-CN"] .d-kazan .kz,html[lang="zh-TW"] .d-kazan .kz{order:-1}
   .d-fiyat{text-align:right;display:flex;flex-direction:column;font-weight:700;font-size:11.5px}
   .d-fiyat s{font-weight:400;color:#8a9692;font-size:9.5px}
   .d-rozet{position:absolute;top:-8px;right:9px;background:#1a2b27;color:#fff;font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
@@ -910,7 +941,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
       <span id="dil-kod" aria-hidden="true">DE</span>
       <svg class="dil-ok" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal / Jazyk / Ngôn ngữ / ภาษา / 言語 / 언어 / اللغة / Limbă / Γλώσσα / Nyelv / Jezik / Jazyk / Kalba / שפה">
+      <select id="dil-sec" aria-label="Dil / Language / Idioma / Langue / Lingua / Sprache / Język / Taal / Jazyk / Ngôn ngữ / ภาษา / 言語 / 언어 / اللغة / Limbă / Γλώσσα / Nyelv / Jezik / Jazyk / Kalba / שפה / Sprog / Kieli / Språk / 语言 / 語言">
         <option value="tr" lang="tr">Türkçe</option>
         <option value="en" lang="en">English</option>
         <option value="es" lang="es">Español</option>
@@ -941,6 +972,12 @@
         <option value="sl" lang="sl">Slovenščina</option>
         <option value="lt" lang="lt">Lietuvių</option>
         <option value="he" lang="he">עברית</option>
+        <option value="da" lang="da">Dansk</option>
+        <option value="fi" lang="fi">Suomi</option>
+        <option value="nb" lang="nb">Norsk</option>
+        <option value="sv" lang="sv">Svenska</option>
+        <option value="zh-cn" lang="zh-CN">简体中文</option>
+        <option value="zh-tw" lang="zh-TW">繁體中文</option>
       </select>
     </div>
     <a class="btn kucuk magaza" href="https://apps.shopify.com/codship-cod-form-upsells?locale=de" data-t="nav.cta">Kostenlos installieren</a>
@@ -9360,22 +9397,1752 @@ const HE = {
   "serit":["מבצעי כמות","הצעה נוספת וחלופית","הצעה בדף התודה","עמלת תשלום לשליח","הסתרת התשלום לשליח לפי כללים","אישור ב-WhatsApp","בדיקות A/B","דוח שיעור מסירה","אירועים בצד השרת ל-Meta ול-TikTok","36 שפות"]
 };
 
+/* Danca (05.12.2026; Danca konuşan satıcılar; metinde ülke adı geçmez, pazar anlatılmaz, "efterkrav yaygın" gibi bir iddia yok).
+   Satıcıya samimi "du" (panel app/lib/i18n/da.ts ve blok json'ları gibi: "Vælg din pakke", "Opsæt…", "Installér…"), alıcı "kunde".
+   Soldan sağa, Latin yazı; dış font yok. Anahtarlar HU / en-kaynak ile aynı sırada. Rakamlar: ondalık virgül (puan 5,0), yüzde
+   bölünmez boşluklu (25 %, 95 %, 20 %; blok rozetleri label_save gibi düz boşluklu "Spar 10 %"), tarih "16. november 2026",
+   tırnak »…« (panel da.ts gibi), tire "–". Plan fiyatları öbür diller gibi `$7.50` / `$21.00` / `$0.05` / `$50` (panel da.ts de
+   "$0.05" yazıyor). Free / Growth / Pro çevrilmez ("Free-abonnementet", "på månedlig Growth").
+   Terim (brifing + da.ts): cash on delivery → "efterkrav" / "betaling ved levering" (sıfat-bileşik "efterkravsordre",
+   "efterkravsbutik"); COD ücreti → "efterkravsgebyr" (da.ts "Efterkravsgebyr"; demo tyUcret blokta "Gebyr for efterkrav");
+   checkout → "Shopify-checkout" (da.ts "Gaverne er gratis i Shopify-checkout"), genel "checkout"; blokta "kassen"; thank-you page →
+   "takkeside"; bundle → "pakke" (kart "pakkekort"); hediye → "gave"; gift by cart value → "kurvgave"; upsell / downsell → "upsell" /
+   "downsell" (da.ts aynen); order bump → "order bump" (kutusu "afkrydsningsfelt uden flueben", add-on → "tilkøb"); plan →
+   "abonnement"; uygulama paneli → "panel" (da.ts "panelets sprog"; bölüm etiketi "Panel"; Codship dashboard → "Codship-oversigt",
+   da.ts nav "Oversigt"); Shopify admin → "Shopify-admin"; blok → "blok" (da.ts "tilbudsblok"); theme editor → "temaeditor"; app block
+   → "app-blok"; teslim oranı → "leveringsrate"; tahsil edilen → "indkasseret / indkasserede penge"; gelir → "omsætning fra tilbud";
+   geri sayım → "nedtælling"; ilerleme çubuğu → "statuslinje"; etiket → "ordretags"; server-side event → "konverteringshændelser fra
+   serveren" (kısa: "serverhændelser"); aşım ücreti → "ekstragebyr" (da.ts plan.feat.noOverage "Ingen ekstragebyrer"); canlı destek →
+   "live supportchat"; öncelikli destek → "prioriteret support"; gift card → "gavekort"; kargo seçeneği → "forsendelsespris" (da.ts
+   limit.kargo); A/B testi → "A/B-test"; güven eşiği → "sikkerhed" (da.ts ab.*). Shopify ayar adları İngilizce (Settings → Payments,
+   »Cash on Delivery (COD)«; faq.a4). faq.a4: yerel ad ("Efterkrav") için "Codship onu da tanır" denmedi (brifing; o tanıma ayrı işte).
+   Dil adı: seçicide "Dansk", metin içinde "dansk".
+   Yorum tarihlerindeki ülke adları (Tyrkiet, Storbritannien) yorumların gerçek kaynağı, pazar anlatımı değil.
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/da.json ve extensions/cod-thankyou/locales/da.json metinleri:
+   demo.zaman = paket_timer "Tilbuddet slutter om"; upT = upsell_timer başı "Tilbuddet udløber om"; h = headline; sub = subheadline
+   (aynen, "Du kan betale ved levering (efterkrav) i kassen."); k1 = paket_one "1 stk."; k2/k3 = label_units "2 stk." / "3 stk.";
+   r1/r2/upR = label_save "Spar 10 %" / "Spar 18 %" / "Spar 20 %" (json'daki gibi düz boşluk); kazan/kazan2 = paket_saved'ın tutarsız
+   kısmı "Spar" (kelime tutardan ÖNCE, İngilizce "Save" gibi; .d-kazan .kz{order:-1} listesine "da" eklenmeli); ara = label_total
+   "Subtotal"; kargo = checkout_note'un ilk cümlesi "Fragt beregnes i kassen."; btn = button_text; trust = trust_text; upH =
+   upsell_headline ({discount} → 20 %); upP = upsell_text; upY/upN = upsell_accept/decline; coKapida = embed_kisa "Efterkrav";
+   coKapidaNot = ozet_trust ilk cümlesi + fee_later ("Du betaler ved levering. Et gebyr for betaling ved levering lægges til din
+   ordre."); tyUcret/tyToplam/tyBaslik = feeDefault/total/messageTitle; tyMetin = messageTextFee tutarsız (tutarlar çıkarıldı,
+   "{{total}}" yerine "det samlede beløb"); waT/waP/waB = ty waTitle/waText/waButton; tasarruf = paket_summary aynen ("Din samlede
+   fordel på denne ordre: …"; uzun gelirse ilk aday "Samlet fordel: …"); hediye çubuğu = gift_bar ("Tilføj for … mere, og få en
+   mulepose gratis"), kazanınca gift_won "Du får en mulepose gratis". demo.ek bump_headline kalıbında kısa ("Tilføj et plejesæt til
+   din ordre"), ekAlt = upsell_text'in ilk cümlesi ("Særpris kun for denne ordre"), upsell ürünü "Bambusskesæt". Kısaltma yapılmadı.
+   Demo tutarları DKK: Intl.NumberFormat("da-DK",{maximumFractionDigits:0}) rakamı (binlik nokta: "1.497") + bölünmez boşluk + "kr."
+   ("499 kr."). 1 adet 499, 2 adet 998 → 898 (tasarruf 100), 3 adet 1.497 → 1.228 (tasarruf 269), ek ürün 69, upsell 99 → 79,
+   efterkrav ücreti 29, hediye eşiği 950 kr. (başta "451 kr."), toplam 1.046, ödenecek 1.075. Hiçbir tutar on binin yazımını alt
+   dizi olarak içermemeli (test-planlar-3). */
+const DA = {
+  "demo.zaman":"Tilbuddet slutter om",
+  "demo.hediye":"Tilføj for 451\u00a0kr. mere, og få en mulepose gratis",
+  "fact.n4":"25\u00a0%",
+  "nav.feat":"Funktioner",
+  "nav.how":"Sådan virker det",
+  "nav.price":"Priser",
+  "nav.reviews":"Anmeldelser",
+  "nav.faq":"FAQ",
+  "nav.cta":"Installér gratis",
+  "hero.badge":"Tilgængelig i Shopify App Store",
+  "hero.rating":"<b>5,0</b> · 4 anmeldelser",
+  "hero.h1":"<span class=\"vurgu\">Større ordrer</span> fra hver kunde, der betaler med efterkrav.",
+  "hero.sub":"Mængderabatter, upsells og gratis gaver på produktsiden. Efterkravsgebyr, regler der skjuler efterkrav, og ordrebekræftelse via WhatsApp efter salget. Hver ordre går stadig gennem Shopifys egen checkout.",
+  "hero.cta1":"Installér gratis på Shopify",
+  "hero.cta2":"Se funktionerne",
+  "hero.g1":"Gratis op til 60 ordrer om måneden",
+  "hero.g2":"Intet oprettelsesgebyr",
+  "hero.g3":"Kundedata bliver i Shopify-checkout",
+  "demo.c1":"Mængdetilbud",
+  "demo.c2":"Order bump",
+  "demo.c3":"Upsell-vindue",
+  "demo.c4":"Shopify-checkout",
+  "demo.c5":"Gebyr + WhatsApp-bekræftelse",
+  "demo.h":"Vælg din pakke",
+  "demo.sub":"Du kan betale ved levering (efterkrav) i kassen.",
+  "demo.k1":"1 stk.",
+  "demo.r1":"Spar 10 %",
+  "demo.k2":"2 stk.",
+  "demo.kazan":"Spar",
+  "demo.r2":"Spar 18 %",
+  "demo.k3":"3 stk.",
+  "demo.kazan2":"Spar",
+  "demo.ek":"Tilføj et plejesæt til din ordre",
+  "demo.ekAlt":"Særpris kun for denne ordre",
+  "demo.ara":"Subtotal",
+  "demo.kargo":"Fragt beregnes i kassen.",
+  "demo.btn":"Fortsæt til betaling",
+  "demo.trust":"Du indtaster dine leveringsoplysninger i kassen.",
+  "demo.upH":"Tag også denne, 20\u00a0% rabat",
+  "demo.upP":"Særpris kun for denne ordre. Ét tryk lægger den i din kurv og fører dig til betaling.",
+  "demo.upT":"Tilbuddet udløber om",
+  "demo.upU":"Bambusskesæt",
+  "demo.upR":"Spar 20 %",
+  "demo.upY":"Ja, tilføj",
+  "demo.upN":"Nej tak, gå til betaling",
+  "demo.co":"Shopify-checkout",
+  "demo.coIletisim":"Kontakt",
+  "demo.coTeslimat":"Levering",
+  "demo.coNot":"Kunden indtaster sine oplysninger her, i Shopifys egen formular.",
+  "demo.coOdeme":"Betaling",
+  "demo.coKart":"Kreditkort",
+  "demo.coKapida":"Efterkrav",
+  "demo.coKapidaNot":"Du betaler ved levering. Et gebyr for betaling ved levering lægges til din ordre.",
+  "demo.coToplam":"I alt",
+  "demo.coBtn":"Gennemfør ordre",
+  "demo.tyNo":"Ordre #1042",
+  "demo.ty":"Tak!",
+  "demo.tyUcret":"Gebyr for efterkrav",
+  "demo.tyToplam":"I alt at betale ved levering",
+  "demo.tyBaslik":"Betaling ved levering",
+  "demo.tyMetin":"Du betaler for denne ordre, når den bliver leveret. Der er lagt et efterkravsgebyr til, så hav venligst det samlede beløb klar til budet.",
+  "demo.waT":"Bekræft din ordre på WhatsApp",
+  "demo.waP":"Bekræft med ét tryk, så vi hurtigt kan gøre din ordre klar.",
+  "demo.waB":"Bekræft på WhatsApp",
+  "demo.a1":"Produktside",
+  "demo.a2":"Upsell",
+  "demo.a3":"Checkout",
+  "demo.a4":"Takkeside",
+  "fact.f1":"sprog til blokken på produktsiden",
+  "fact.f2":"sprog til panelet",
+  "fact.f3":"ordrer om måneden på Free-abonnementet",
+  "fact.f4":"rabat ved årlig betaling",
+  "how.eyebrow":"Sådan virker det",
+  "how.title":"Klar i tre trin. Dit ordreflow ændrer sig ikke.",
+  "how.sub":"Codship erstatter ikke din checkout. Den sælger tilbuddet på produktsiden og giver ordren videre til Shopify.",
+  "how.s1t":"Installér fra Shopify App Store",
+  "how.s1p":"Installation med ét klik. Gratis op til 60 ordrer om måneden; betalte abonnementer lægges på din Shopify-regning.",
+  "how.s2t":"Opsæt dine tilbud",
+  "how.s2p":"Opret mængdetrin, et tilkøb og upsell-vinduet i panelet; tilføj blokken til din produktside i temaeditoren. Ingen kode.",
+  "how.s3t":"Ordren gennemføres i Shopify",
+  "how.s3p":"Kunden vælger efterkrav i Shopify-checkout og afgiver ordren. Du følger leverede ordrer og indkasserede penge i panelet.",
+  "feat.eyebrow":"Funktioner",
+  "feat.title":"Alt, hvad en efterkravsbutik har brug for, i én app",
+  "feat.sub":"Kunderne vælger tilbuddet på produktsiden og afslutter i Shopify-checkout. Du ser, hvilke kampagner der giver ordrer, som faktisk bliver leveret.",
+  "tab.t1":"Mængdetilbud",
+  "tab.t2":"Upsell og downsell",
+  "tab.t3":"Takkeside",
+  "tab.t4":"Efterkravsgebyr",
+  "tab.t5":"Skjul med regler",
+  "tab.t6":"Analyser og A/B-test",
+  "tab.t7":"WhatsApp-bekræftelse",
+  "tab.p1h":"Pakkekort, der gør besparelsen tydelig",
+  "tab.p1p":"Kunden vælger 1, 2 eller 3 stk., og hvert kort viser rabatten og hvor meget der spares. Én knap lægger pakken i kurven og åbner Shopify-checkout.",
+  "tab.p1b1":"Trinvise mængderabatter, rabatmærke og en linje med besparelsen",
+  "tab.p1b2":"Et afkrydsningsfelt uden flueben med et tilkøb (order bump) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"Gratis gaver i pakker, nedtælling og egne farver <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"Tilbyd ét produkt mere på vej til checkout",
+  "tab.p2p":"Når kunden trykker på knappen til betaling, tilbyder et vindue et produkt med rabat. Siger kunden nej, vises et andet, billigere tilbud (downsell). Et accepteret produkt går til checkout i samme kurv.",
+  "tab.p2b1":"Nedtælling og variantvælger",
+  "tab.p2b2":"Downsell efter et nej",
+  "tab.p2b3":"Kurvgave med statuslinje",
+  "tab.p3h":"En chance til efter ordren, på takkesiden",
+  "tab.p3p":"Når ordren er afgivet, vises et særligt tilbud på takkesiden. Ét tryk føjer produktet til samme ordre, og det betales ved levering sammen med den.",
+  "tab.p3b1":"Føjes til samme ordre, ingen separat forsendelse",
+  "tab.p3b2":"Nedtælling på tilbuddet",
+  "tab.p3b3":"Efterkravsgebyret og beløbet, der skal betales, forklares på samme side",
+  "tab.url3":"Takkeside",
+  "tab.p4h":"Et gebyr på ubetalte efterkravsordrer",
+  "tab.p4p":"Sæt et fast eller procentvist gebyr. Det lægges kun på ubetalte ordrer afgivet med efterkrav, aldrig på ordrer betalt online. Kunden ser på takkesiden, hvad der skal betales til budet.",
+  "tab.p4b1":"Gratis over en ordretotal, du selv vælger",
+  "tab.p4b2":"Gebyret vises på takkesiden og i betalingsmetodens beskrivelse",
+  "tab.p4b3":"Knyt eventuelt efterkrav til en betalt forsendelsespris i Shopify",
+  "tab.p5h":"Skjul efterkrav, hvor du ikke vil have det",
+  "tab.p5p":"Efterkrav skjules i Shopify-checkout ud fra kollektioner i kurven, ordretotal, land, gavekort eller den valgte forsendelsespris. Risikable ordrer stoppes, før de opstår.",
+  "tab.p5b1":"Mindste og største ordretotal",
+  "tab.p5b2":"Produkt, kollektion, land, rabat og meget mere",
+  "tab.p5b3":"Reglerne kører i checkout på Shopifys egen infrastruktur",
+  "tab.p6h":"Se indkasserede penge, ikke kun ordrer",
+  "tab.p6p":"Annonceværktøjer tæller ordrer; leveringen viser, om pengene kom ind. Codship viser leverede, undervejs, afventende og afviste ordrer, omsætning fra tilbud og den kampagne, hver ordre kom fra.",
+  "tab.p6b1":"Leveringsrate og indkasserede penge pr. kampagne",
+  "tab.p6b2":"A/B-test af to versioner af blokken; vinderen kåres ved 95\u00a0% sikkerhed",
+  "tab.p6b3":"Automatiske ordretags på efterkravsordrer",
+  "tab.p7h":"Få ordrer bekræftet på WhatsApp",
+  "tab.p7p":"Kunder, der betaler med efterkrav, ser en knap på takkesiden. Den åbner en færdig besked til butikkens WhatsApp-nummer med ordrenummer, varer og beløbet, der skal betales ved levering. En kunde, der sender den, har bekræftet ordren.",
+  "tab.p7b1":"Falske ordrer er nemme at opdage",
+  "tab.p7b2":"Du bestemmer teksten i beskeden og på knappen",
+  "tab.p7b3":"Med i Free-abonnementet",
+  "tab.url7":"Takkeside",
+  "dash.eyebrow":"Panel",
+  "dash.title":"Se, hvilke tilbud der faktisk bringer penge ind",
+  "dash.sub":"Indkasserede penge, omsætning fra tilbud, tilføjede efterkravsgebyrer og leveringsrate. Panelet findes på 36 sprog, også på dansk.",
+  "dash.k1t":"Kundeoplysninger bliver i Shopify",
+  "dash.k1p":"Blokken beder aldrig om navn, telefonnummer eller adresse. Kunderne indtaster dem i Shopify-checkout; ordren vises som en almindelig Shopify-ordre.",
+  "dash.k2t":"Serverhændelser til Meta og TikTok",
+  "dash.k2p":"Konverteringshændelser sendes også fra serveren, ikke kun fra browseren, så dit annonceværktøj ikke går glip af ordrer. <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"Live supportchat",
+  "dash.k3p":"Live supportchat i panelet på alle abonnementer og desuden prioriteret support på Pro.",
+  "int.eyebrow":"Fungerer med",
+  "int.title":"Bygget på Shopifys egne byggesten",
+  "int.sub":"Temaet, checkout og takkesiden tilhører Shopify; Codship kobler sig på dem i stedet for at erstatte dem.",
+  "int.e1t":"Temaeditor",
+  "int.e1p":"Blokken føjes til produktsiden som en app-blok og får dit temas udseende.",
+  "int.e2t":"Shopify-checkout",
+  "int.e2p":"Kundeoplysninger og betaling bliver i Shopify. Reglerne for efterkrav kører i checkout på Shopifys infrastruktur.",
+  "int.e3t":"Takkeside",
+  "int.e3p":"Forklaringen af gebyret, tilbuddet om at tilføje til ordren og WhatsApp-knappen ligger på Shopifys takkeside.",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"Købshændelsen sendes til Meta fra serveren. <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"Købshændelsen sendes til TikTok fra serveren. <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"Kunderne bekræfter ordren til butikkens WhatsApp-nummer med en færdig besked.",
+  "int.lang":"Blokken vises på din butiks sprog (36 sprog, bl.a. dansk, hindi, indonesisk, malajisk, russisk, ungarsk, kroatisk, slovakisk, slovensk og litauisk samt arabisk, urdu og hebraisk, der skrives fra højre mod venstre); panelet findes på 36 sprog.",
+  "rev.eyebrow":"Anmeldelser",
+  "rev.title":"Det siger butikkerne",
+  "rev.score":"<b>5,0</b> · 4 anmeldelser i Shopify App Store",
+  "rev.five1":"5 ud af 5",
+  "rev.r1":"Tyrkiet · 16. november 2026",
+  "rev.five2":"5 ud af 5",
+  "rev.r2":"Storbritannien · 14. november 2026",
+  "rev.five3":"5 ud af 5",
+  "rev.r3":"Tyrkiet · 16. november 2026",
+  "rev.note":"Anmeldelserne vises præcis, som de er skrevet i Shopify App Store (på tyrkisk).",
+  "rev.link":"Alle anmeldelser i App Store",
+  "price.eyebrow":"Priser",
+  "price.title":"Start gratis. Opgrader, når du vokser.",
+  "price.sub":"Faktureres af Shopify i USD og lægges på din eksisterende Shopify-regning. Intet oprettelsesgebyr.",
+  "price.monthly":"Månedlig",
+  "price.yearly":"Årlig",
+  "price.save":"25\u00a0% rabat",
+  "price.p0name":"Free",
+  "price.p0q":"60 ordrer om måneden",
+  "price.p0f1":"Mængdetilbud og pakkekort",
+  "price.p0f2":"Upsell, downsell og tilbud på takkesiden",
+  "price.p0f3":"Kurvgave",
+  "price.p0f4":"Efterkravsgebyr og regler til at begrænse efterkrav",
+  "price.p0f5":"Knap til ordrebekræftelse via WhatsApp",
+  "price.p0f6":"Automatiske ordretags, betalingsstatus",
+  "price.p0f7":"A/B-test og live supportchat",
+  "price.cta0":"Installér gratis",
+  "price.badge":"Til butikker i vækst",
+  "price.mo":"/md.",
+  "price.yr":"/år",
+  "price.eq1":"Svarer til $7.50 om måneden",
+  "price.p1q":"420 ordrer om måneden",
+  "price.p1f1":"Alt i Free",
+  "price.p1f2":"Order bump (afkrydsningsfelt med tilkøb)",
+  "price.p1f3":"Gratis gaver i pakker og egne farver",
+  "price.p1f4":"Serverhændelser til Meta og TikTok",
+  "price.cta1":"Installér og vælg Growth",
+  "price.mo2":"/md.",
+  "price.yr2":"/år",
+  "price.eq2":"Svarer til $21.00 om måneden",
+  "price.p2q":"Ubegrænset antal ordrer",
+  "price.p2f1":"Alt i Growth",
+  "price.p2f2":"Ingen ekstragebyrer",
+  "price.p2f3":"Prioriteret support",
+  "price.cta2":"Installér og vælg Pro",
+  "price.note":"<b>Over din månedlige grænse:</b> på månedlig Growth koster hver ordre efter nr. 420 $0.05, dog højst $50 i alt. Pro har ingen ordregrænse og ingen ekstragebyrer. Free og årsabonnementer opkræver aldrig ekstragebyrer; når kvoten er brugt, skjules blokken til månedens udgang, og kunderne handler videre via den normale kurv og checkout.",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"Ofte stillede spørgsmål",
+  "faq.q1":"Indsamler appen mine kunders oplysninger?",
+  "faq.a1":"Nej. Blokken beder aldrig om navn, telefonnummer, e-mail eller adresse. Kunderne indtaster dem i Shopify-checkout, i Shopifys egen formular. Appen gemmer kun ordrenummer, beløb, valgt tilbud og leveringsresultat til rapporterne.",
+  "faq.q2":"Ser ordrerne stadig normale ud i Shopify?",
+  "faq.a2":"Ja. Kunden afgiver ordren i Shopify-checkout ved at vælge efterkrav; Codship opretter ikke ordrer. De vises i din ordreliste, dine rapporter og din ordrehåndtering som alle andre ordrer.",
+  "faq.q3":"Vises efterkravsgebyret i totalen i checkout?",
+  "faq.a3":"Shopify lader ikke apps ændre totalen i checkout. Codship lægger gebyret til efterkravsordren som en separat linje få sekunder efter, at den er afgivet; kunden ser gebyret i betalingsmetodens beskrivelse og på takkesiden. Hvis du foretrækker det, kan du knytte efterkrav til en betalt forsendelsespris, som du opretter i Shopify; gebyret vises så i checkout som fragt.",
+  "faq.q4":"Hvor vælges efterkrav?",
+  "faq.a4":"I Shopify-checkout. Du slår den manuelle betalingsmetode »Cash on Delivery (COD)« til i din butiks betalingsindstillinger (Settings → Payments), og kunden vælger den i checkout. Codship modtager ingen betalinger.",
+  "faq.q5":"Skal jeg kunne kode for at sætte det op?",
+  "faq.a5":"Nej. Installér fra App Store, opsæt tilbud i panelet, og tilføj blokken til din produktside i temaeditoren. Panelet guider dig gennem trinnene.",
+  "faq.q6":"Hvad sker der, hvis jeg når mit abonnements grænse?",
+  "faq.a6":"På månedlig Growth kommer ordrerne fortsat igennem til $0.05 stykket, dog højst $50 i alt. Pro har ingen ordregrænse. På Free og årlig Growth skjules blokken til månedens udgang, og kunderne fortsætter via den normale kurv og checkout. Uanset hvad går intet salg tabt.",
+  "faq.q7":"Er der en gratis prøveperiode?",
+  "faq.a7":"Betalte abonnementer har ingen prøveperiode; til gengæld har Free-abonnementet ingen tidsgrænse og indeholder alle kernefunktioner op til 60 ordrer om måneden. Opgrader til Growth eller Pro i panelet, når du er klar.",
+  "faq.q8":"Hvilke sprog understøttes?",
+  "faq.a8":"Panelet findes på 36 sprog; blokken, som dine kunder ser, findes også på 36, bl.a. dansk, tyrkisk, hindi, indonesisk, malajisk, russisk, ungarsk, kroatisk, slovakisk, slovensk og litauisk samt arabisk, urdu og hebraisk, der skrives fra højre mod venstre.",
+  "faq.q9":"Hvordan opsiger jeg?",
+  "faq.a9":"Afinstaller appen i din Shopify-admin. Shopify opsiger selv abonnementet; ingen e-mail og ingen opsigelsesperiode.",
+  "close.title":"Få mere ud af hver efterkravsordre",
+  "close.sub":"Gratis op til 60 ordrer om måneden. Intet oprettelsesgebyr, ingen kode; dit ordreflow bliver i Shopify.",
+  "close.cta":"Installér gratis på Shopify",
+  "foot.tag":"Efterkravstilbud og upsells til Shopify-butikker.",
+  "foot.product":"Produkt",
+  "foot.feat":"Funktioner",
+  "foot.price":"Priser",
+  "foot.legal":"Juridisk",
+  "foot.l1":"Privatlivspolitik",
+  "foot.l2":"Databehandleraftale (DPA)",
+  "foot.l3":"Sådan behandler vi data",
+  "foot.l4":"Anmodning om data",
+  "foot.contact":"Kontakt",
+  "foot.copy":"© 2026 Codship. Ikke tilknyttet eller godkendt af Shopify Inc. Shopify er et varemærke tilhørende Shopify Inc.",
+  "alt.blok":"Pakkekort, afkrydsningsfelt med tilkøb og betalingsknap på produktsiden",
+  "alt.upsell":"Live-forhåndsvisning af upsell-vinduet: tilbuddet og det andet tilbud efter et nej",
+  "alt.hediye":"Kurvgave: før og efter grænsen",
+  "alt.tesekkur":"Særligt tilbud til ordren på takkesiden",
+  "alt.ucret":"Indstillinger for efterkravsgebyr og forhåndsvisning af takkesiden i panelet",
+  "alt.ucretOn":"Efterkravsgebyr og beløb at betale på takkesiden",
+  "alt.kurallar":"Liste over regler, der skjuler efterkrav",
+  "alt.analitik":"Analyser: indkasserede penge, leveringsresultater, ordrer pr. dag",
+  "alt.kaynaklar":"Hvor ordrerne kommer fra: leveringsrate pr. kilde",
+  "alt.whatsapp":"Knappen »Bekræft på WhatsApp« på takkesiden",
+  "alt.pano":"Codship-oversigt: ordrer, indkasseret, omsætning fra tilbud, leveringsrate",
+  "alt.abtest":"A/B-test: to versioner og vinderen",
+  "serit":["Mængdetilbud","Upsell og downsell","Tilbud på takkesiden","Efterkravsgebyr","Skjul efterkrav med regler","WhatsApp-bekræftelse","A/B-test","Rapport over leveringsrate","Serverhændelser til Meta og TikTok","36 sprog"]
+};
+
+/* Fince (05.12.2026; Fince konuşan satıcılar; metinde ülke adı geçmez, pazar anlatılmaz, "postiennakko yaygın" gibi bir iddia yok).
+   Satıcıya samimi "sinä" (panel app/lib/i18n/fi.ts ve blok json'ları gibi: "Ota…", "Valitse…", "kauppasi"), alıcı "asiakas".
+   Soldan sağa, Latin yazı; dış font yok. Anahtarlar HU / en-kaynak ile aynı sırada. Rakamlar: ondalık virgül (puan 5,0), yüzde
+   bölünmez boşluklu (25\u00a0%, ekli hâli "95\u00a0%:n"; yalnız demo.r1/r2/upR json'daki label_save gibi düz boşluklu "Säästä 10 %"),
+   tarih "16. marraskuuta 2026" (panel dash.news.0.date biçimi), tırnak ”…” (panel gibi). Plan fiyatları öbür diller gibi `$7.50`,
+   `$21.00`, `$0.05`, `$50`. Free / Growth / Pro çevrilmez ("Free-paketissa", "Growth-paketti").
+   Terim (brifing + fi.ts): cash on delivery → "postiennakko" (sıfat/bileşik "postiennakko-": postiennakkotilaus, postiennakkokauppa,
+   postiennakkoasiakas); COD ücreti → "postiennakkomaksu"; checkout → "kassa" ("Shopifyn kassa"); thank-you page → "kiitossivu";
+   bundle → "paketti" (kart "pakettikortti"); quantity offer → "määrätarjous", quantity break → "määräalennus"; gift → "ilmaislahja";
+   gift by cart value → "ostoskorilahja"; upsell / downsell → "upsell" / "downsell" (panel de böyle; grup adı "Lisämyynti");
+   order bump → "tilauksen lisätuote" (kutusu "valintaruutu"); plan → "paketti" (panel nav.billing "Paketti"; abonelik → "sovellustilaus");
+   uygulama paneli → "hallintapaneeli" (panel upsell.stats.revenueHelp); Shopify admin → "Shopify-hallinta"; blok → "lohko"
+   (panel "tarjouslohko"); theme editor → "teemaeditori"; app block → "sovelluslohko"; teslim oranı → "toimitusaste"; tahsil edilen →
+   "peritty (raha)"; teklif geliri → "tarjousten tuotto"; geri sayım → "ajastin"; ilerleme çubuğu → "edistymispalkki"; etiket →
+   "tilaustunniste"; server-side event → "palvelinpuolen (konversio)tapahtumat"; aşım ücreti → "ylitysmaksu"; kota → "kiintiö";
+   canlı destek → "live-tukichat"; öncelikli destek → "ensisijainen tuki"; gift card → "lahjakortti"; koleksiyon → "kokoelma";
+   variant seçici → "variantin valinta"; A/B test → "A/B-testi", güven → "luotettavuus"; kazanan → "voittaja"; sahte sipariş →
+   "valetilaus"; kurye → "lähetti"; ad manager → "mainostyökalu"; kurulum ücreti → "aloitusmaksu".
+   faq.a4: Shopify menü adları İngilizce (Settings → Payments, ”Cash on Delivery (COD)”). Yerel ad ("Postiennakko") için
+   "Codship onu da tanır" denmedi (brifing: o tanıma başka işte ekleniyor). Not: panel dash.step.form.text Shopify'ın Fince
+   arayüzündeki adı "Maksu toimituksen yhteydessä (COD)" yazıyor; sitede brifing gereği İngilizce ad kullanıldı.
+   Dil adı: seçicide "Suomi", metin içinde "suomi"/"suomeksi" (dash.sub "myös suomeksi"; int.lang / faq.a8 listesinin başında
+   "suomi", faq.a8'de "turkki" hemen ardından). Yorum tarihlerindeki ülke adları (Turkki, Iso-Britannia) yorumların gerçek kaynağı.
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/fi.json ve extensions/cod-thankyou/locales/fi.json metinleri:
+   demo.zaman = paket_timer "Tarjousta jäljellä"; demo.upT de aynı (upsell_timer "Tarjous päättyy [time] kuluttua" sonda
+   "kuluttua" istediği için başı tek başına süreyle okunmuyor; paket_timer süreyle doğal); h = headline; sub = subheadline (aynen);
+   k1 = paket_one "1 kpl"; k2/k3 = label_units; r1/r2/upR = label_save ("Säästä 10 %", "Säästä 18 %", "Säästä 20 %", düz boşluk);
+   kazan/kazan2 = paket_saved'ın tutarsız kısmı "Säästä" (kelime tutardan ÖNCE okunur: fi, .d-kazan .kz{order:-1} listesine
+   eklenmeli); ara = label_total; kargo = checkout_note'un ilk cümlesi "Toimituskulut lasketaan kassalla."; btn = button_text;
+   trust = trust_text; upH = upsell_headline ({discount} → "20\u00a0%"); upP = upsell_text; upY/upN = upsell_accept/decline;
+   coKapida = embed_kisa "Postiennakko"; coKapidaNot = ozet_trust ilk cümlesi + fee_later; tyUcret/tyToplam/tyBaslik =
+   feeDefault/total/messageTitle; tyMetin = messageTextFee tutarsız ("…postiennakkomaksu, joten varaa koko summa valmiiksi
+   lähettiä varten."); waT/waP/waB = ty waTitle/waText/waButton; tasarruf = paket_summary aynen ("Kokonaisetusi tässä tilauksessa: …");
+   hediye çubuğu = gift_bar aynen ("Lisää vielä … edestä, niin saat kangaskassin kaupan päälle"), kazanınca gift_won "Saat
+   kangaskassin kaupan päälle". Kısaltmalar (telefon iç genişliği ≈254 px, Fince bileşikler uzun): demo.ek bump_headline
+   kalıbında kısa "Lisää hoitosarja tilaukseen" ("care kit" → "hoitosarja"); demo.ekAlt = upsell_text'in ilk cümlesi; upsell ürünü
+   "Bambulusikat" (ilk hâli "Bambulusikkasetti" tek sözcük olarak 92 px'lik ad sütununa sığmıyor, rozete biniyordu — 05.12 ölçümü);
+   demo.coNot kısa tutuldu. Taşma olursa ilk adaylar: tasarruf → "Kokonaisetusi: …" (paket_summary'nin başı),
+   hediye çubuğunda "kangaskassin" → "kassin", demo.upN zaten kısa ("Ei kiitos, kassalle").
+   Demo tutarları EUR: İngilizce demoyla aynı rakamlar, Intl.NumberFormat("fi-FI",{style:"currency",currency:"EUR"}) biçimi:
+   ondalık virgül + bölünmez boşluk + "€" sonda ("69,99\u00a0€"). Hediye eşiği 130\u00a0€ (başta "60,01\u00a0€"); öbür tutarlar ana
+   ajanın TUTAR tablosunda. Hiçbir tutar on binin yazımını alt dizi olarak içermemeli. */
+const FI = {
+  "demo.zaman":"Tarjousta jäljellä",
+  "demo.hediye":"Lisää vielä 60,01\u00a0€ edestä, niin saat kangaskassin kaupan päälle",
+  "fact.n4":"25\u00a0%",
+  "nav.feat":"Ominaisuudet",
+  "nav.how":"Näin se toimii",
+  "nav.price":"Hinnat",
+  "nav.reviews":"Arvostelut",
+  "nav.faq":"UKK",
+  "nav.cta":"Asenna ilmaiseksi",
+  "hero.badge":"Nyt Shopify App Storessa",
+  "hero.rating":"<b>5,0</b> · 4 arvostelua",
+  "hero.h1":"<span class=\"vurgu\">Isompia tilauksia</span> jokaiselta asiakkaalta, joka maksaa postiennakolla.",
+  "hero.sub":"Määräalennukset, upsellit ja ilmaislahjat tuotesivulla. Postiennakkomaksu, postiennakon piilottavat säännöt ja tilauksen vahvistus WhatsAppissa oston jälkeen. Jokainen tilaus kulkee edelleen Shopifyn oman kassan kautta.",
+  "hero.cta1":"Asenna ilmaiseksi Shopifyhin",
+  "hero.cta2":"Tutustu ominaisuuksiin",
+  "hero.g1":"Ilmainen 60 tilaukseen asti kuukaudessa",
+  "hero.g2":"Ei aloitusmaksua",
+  "hero.g3":"Asiakastiedot pysyvät Shopifyn kassalla",
+  "demo.c1":"Määrätarjous",
+  "demo.c2":"Tilauksen lisätuote",
+  "demo.c3":"Upsell-ikkuna",
+  "demo.c4":"Shopifyn kassa",
+  "demo.c5":"Maksu + WhatsApp-vahvistus",
+  "demo.h":"Valitse pakettisi",
+  "demo.sub":"Postiennakko on valittavissa kassalla.",
+  "demo.k1":"1 kpl",
+  "demo.r1":"Säästä 10 %",
+  "demo.k2":"2 kpl",
+  "demo.kazan":"Säästä",
+  "demo.r2":"Säästä 18 %",
+  "demo.k3":"3 kpl",
+  "demo.kazan2":"Säästä",
+  "demo.ek":"Lisää hoitosarja tilaukseen",
+  "demo.ekAlt":"Erikoishinta vain tähän tilaukseen",
+  "demo.ara":"Välisumma",
+  "demo.kargo":"Toimituskulut lasketaan kassalla.",
+  "demo.btn":"Siirry kassalle",
+  "demo.trust":"Syötät toimitustietosi kassalla.",
+  "demo.upH":"Ota tämäkin, 20\u00a0% alennus",
+  "demo.upP":"Erikoishinta vain tähän tilaukseen. Yksi napautus lisää sen ostoskoriin ja vie sinut kassalle.",
+  "demo.upT":"Tarjousta jäljellä",
+  "demo.upU":"Bambulusikat",
+  "demo.upR":"Säästä 20 %",
+  "demo.upY":"Kyllä, lisää",
+  "demo.upN":"Ei kiitos, kassalle",
+  "demo.co":"Shopifyn kassa",
+  "demo.coIletisim":"Yhteystiedot",
+  "demo.coTeslimat":"Toimitus",
+  "demo.coNot":"Asiakas syöttää tietonsa tähän, Shopifyn omalle lomakkeelle.",
+  "demo.coOdeme":"Maksu",
+  "demo.coKart":"Luottokortti",
+  "demo.coKapida":"Postiennakko",
+  "demo.coKapidaNot":"Maksat toimituksen yhteydessä. Tilaukseesi lisätään postiennakkomaksu.",
+  "demo.coToplam":"Yhteensä",
+  "demo.coBtn":"Viimeistele tilaus",
+  "demo.tyNo":"Tilaus #1042",
+  "demo.ty":"Kiitos!",
+  "demo.tyUcret":"Postiennakkomaksu",
+  "demo.tyToplam":"Maksettava toimituksen yhteydessä",
+  "demo.tyBaslik":"Maksu toimituksen yhteydessä",
+  "demo.tyMetin":"Maksat tämän tilauksen, kun se toimitetaan. Tilaukseen on lisätty postiennakkomaksu, joten varaa koko summa valmiiksi lähettiä varten.",
+  "demo.waT":"Vahvista tilauksesi WhatsAppissa",
+  "demo.waP":"Vahvista yhdellä napautuksella, niin voimme valmistella tilauksesi nopeasti.",
+  "demo.waB":"Vahvista WhatsAppissa",
+  "demo.a1":"Tuotesivu",
+  "demo.a2":"Upsell",
+  "demo.a3":"Kassa",
+  "demo.a4":"Kiitossivu",
+  "fact.f1":"kieltä tuotesivun lohkolle",
+  "fact.f2":"kieltä hallintapaneelille",
+  "fact.f3":"tilausta kuukaudessa Free-paketissa",
+  "fact.f4":"alennus vuosilaskutuksella",
+  "how.eyebrow":"Näin se toimii",
+  "how.title":"Käyttöön kolmessa vaiheessa. Tilausprosessisi ei muutu.",
+  "how.sub":"Codship ei korvaa kassaasi. Se myy tarjouksen tuotesivulla ja ojentaa tilauksen Shopifylle.",
+  "how.s1t":"Asenna Shopify App Storesta",
+  "how.s1p":"Asennus yhdellä napsautuksella. Ilmainen 60 tilaukseen asti kuukaudessa; maksulliset paketit lisätään Shopify-laskuusi.",
+  "how.s2t":"Määritä tarjouksesi",
+  "how.s2p":"Luo määräportaat, lisätuote ja upsell-ikkuna hallintapaneelissa; lisää lohko tuotesivullesi teemaeditorissa. Ei koodia.",
+  "how.s3t":"Tilaus viimeistellään Shopifyssa",
+  "how.s3p":"Asiakas valitsee Shopifyn kassalla postiennakon ja tekee tilauksen. Seuraat toimitettuja tilauksia ja perittyä rahaa hallintapaneelissa.",
+  "feat.eyebrow":"Ominaisuudet",
+  "feat.title":"Kaikki, mitä postiennakkokauppa tarvitsee, yhdessä sovelluksessa",
+  "feat.sub":"Asiakkaat valitsevat tarjouksen tuotesivulla ja viimeistelevät oston Shopifyn kassalla. Sinä näet, mitkä kampanjat tuovat tilauksia, jotka todella toimitetaan.",
+  "tab.t1":"Määrätarjoukset",
+  "tab.t2":"Upsell ja downsell",
+  "tab.t3":"Kiitossivu",
+  "tab.t4":"Postiennakkomaksu",
+  "tab.t5":"Piilotus säännöillä",
+  "tab.t6":"Analytiikka ja A/B-testi",
+  "tab.t7":"WhatsApp-vahvistus",
+  "tab.p1h":"Pakettikortit, joista säästö näkyy heti",
+  "tab.p1p":"Asiakas valitsee 1, 2 tai 3 kappaletta, ja jokainen kortti kertoo alennuksen ja säästön. Yksi painike lisää paketin ostoskoriin ja avaa Shopifyn kassan.",
+  "tab.p1b1":"Porrastetut määräalennukset, alennusmerkki ja säästörivi",
+  "tab.p1b2":"Tilauksen lisätuote valitsemattomana valintaruutuna <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"Ilmaislahjat paketeissa, ajastin ja omat värit <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"Tarjoa vielä yhtä tuotetta matkalla kassalle",
+  "tab.p2p":"Kun asiakas napauttaa kassapainiketta, ikkuna tarjoaa alennettua tuotetta. Jos hän kieltäytyy, näkyviin tulee toinen, edullisempi tarjous (downsell). Hyväksytty tuote siirtyy kassalle samassa ostoskorissa.",
+  "tab.p2b1":"Ajastin ja variantin valinta",
+  "tab.p2b2":"Downsell kieltäytymisen jälkeen",
+  "tab.p2b3":"Ostoskorilahja edistymispalkilla",
+  "tab.p3h":"Toinen mahdollisuus tilauksen jälkeen, kiitossivulla",
+  "tab.p3p":"Kun tilaus on tehty, kiitossivulla näkyy erikoistarjous. Yksi napautus lisää tuotteen samaan tilaukseen, ja se maksetaan toimituksen yhteydessä tilauksen mukana.",
+  "tab.p3b1":"Lisätään samaan tilaukseen, ei erillistä lähetystä",
+  "tab.p3b2":"Ajastin tarjoukselle",
+  "tab.p3b3":"Postiennakkomaksu ja maksettava summa selitetään samalla sivulla",
+  "tab.url3":"Kiitossivu",
+  "tab.p4h":"Maksu maksamattomiin postiennakkotilauksiin",
+  "tab.p4p":"Aseta kiinteä tai prosentuaalinen maksu. Se lisätään vain maksamattomiin postiennakkotilauksiin, ei koskaan verkossa maksettuihin. Asiakas näkee kiitossivulla, paljonko hän maksaa lähetille.",
+  "tab.p4b1":"Maksuton valitsemasi tilaussumman yli",
+  "tab.p4b2":"Maksu näkyy kiitossivulla ja maksutavan kuvauksessa",
+  "tab.p4b3":"Voit halutessasi kytkeä postiennakon maksulliseen toimitustapaan Shopifyssa",
+  "tab.p5h":"Piilota postiennakko siellä, missä et sitä halua",
+  "tab.p5p":"Postiennakko piilotetaan Shopifyn kassalla ostoskorin kokoelmien, tilaussumman, maan, lahjakorttien tai valitun toimitushinnan perusteella. Riskialttiit tilaukset pysäytetään ennen kuin niitä syntyy.",
+  "tab.p5b1":"Tilauksen vähimmäis- ja enimmäissumma",
+  "tab.p5b2":"Tuote, kokoelma, maa, alennus ja muuta",
+  "tab.p5b3":"Säännöt toimivat kassalla Shopifyn omalla infrastruktuurilla",
+  "tab.p6h":"Näe peritty raha, ei pelkkiä tilauksia",
+  "tab.p6p":"Mainostyökalut laskevat tilauksia; toimitus kertoo, tuliko raha perille. Codship näyttää toimitetut, matkalla olevat, odottavat ja hylätyt tilaukset, tarjousten tuoton ja kampanjan, josta kukin tilaus tuli.",
+  "tab.p6b1":"Toimitusaste ja peritty raha kampanjoittain",
+  "tab.p6b2":"A/B-testaa lohkon kahta versiota; voittaja julistetaan 95\u00a0%:n luotettavuudella",
+  "tab.p6b3":"Automaattiset tilaustunnisteet postiennakkotilauksiin",
+  "tab.p7h":"Vahvistuta tilaukset WhatsAppissa",
+  "tab.p7p":"Postiennakkoasiakkaat näkevät kiitossivulla painikkeen. Se avaa valmiin viestin kauppasi WhatsApp-numeroon, ja viestissä on tilausnumero, tuotteet ja toimituksen yhteydessä maksettava summa. Viestin lähettänyt asiakas on vahvistanut tilauksen.",
+  "tab.p7b1":"Valetilaukset on helppo tunnistaa",
+  "tab.p7b2":"Määrität itse viestin ja painikkeen tekstin",
+  "tab.p7b3":"Sisältyy Free-pakettiin",
+  "tab.url7":"Kiitossivu",
+  "dash.eyebrow":"Hallintapaneeli",
+  "dash.title":"Näe, mitkä tarjoukset todella tuovat rahaa",
+  "dash.sub":"Peritty raha, tarjousten tuotto, lisätyt postiennakkomaksut ja toimitusaste. Hallintapaneeli on saatavilla 36 kielellä, myös suomeksi.",
+  "dash.k1t":"Asiakastiedot pysyvät Shopifyssa",
+  "dash.k1p":"Lohko ei koskaan kysy nimeä, puhelinnumeroa tai osoitetta. Asiakkaat syöttävät ne Shopifyn kassalla; tilaus näkyy tavallisena Shopify-tilauksena.",
+  "dash.k2t":"Metan ja TikTokin palvelinpuolen tapahtumat",
+  "dash.k2p":"Konversiotapahtumat lähetetään myös palvelimelta eikä vain selaimesta, joten mainostyökalusi ei menetä tilauksia. <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"Live-tukichat",
+  "dash.k3p":"Live-tukichat hallintapaneelissa kaikissa paketeissa, Pro-paketissa lisäksi ensisijainen tuki.",
+  "int.eyebrow":"Toimii yhdessä",
+  "int.title":"Rakennettu Shopifyn omien rakennuspalikoiden varaan",
+  "int.sub":"Teema, kassa ja kiitossivu ovat Shopifyn; Codship liittyy niihin eikä korvaa niitä.",
+  "int.e1t":"Teemaeditori",
+  "int.e1p":"Lohko lisätään tuotesivulle sovelluslohkona, ja se mukautuu teemasi ulkoasuun.",
+  "int.e2t":"Shopifyn kassa",
+  "int.e2p":"Asiakastiedot ja maksu pysyvät Shopifyssa. Postiennakkosäännöt toimivat kassalla Shopifyn infrastruktuurilla.",
+  "int.e3t":"Kiitossivu",
+  "int.e3p":"Maksun selitys, tilaukseen lisättävä tarjous ja WhatsApp-painike ovat Shopifyn kiitossivulla.",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"Ostotapahtuma lähtee Metaan palvelimelta. <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"Ostotapahtuma lähtee TikTokiin palvelimelta. <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"Asiakkaat vahvistavat tilauksensa kauppasi WhatsApp-numeroon valmiilla viestillä.",
+  "int.lang":"Lohko avautuu verkkokauppasi kielellä (36 kieltä, mm. suomi, hindi, indonesia, malaiji, venäjä, unkari, kroatia, slovakki, sloveeni, liettua sekä oikealta vasemmalle kirjoitettavat arabia, urdu ja heprea); hallintapaneeli on saatavilla 36 kielellä.",
+  "rev.eyebrow":"Arvostelut",
+  "rev.title":"Mitä kaupat sanovat",
+  "rev.score":"<b>5,0</b> · 4 arvostelua Shopify App Storessa",
+  "rev.five1":"5/5",
+  "rev.r1":"Turkki · 16. marraskuuta 2026",
+  "rev.five2":"5/5",
+  "rev.r2":"Iso-Britannia · 14. marraskuuta 2026",
+  "rev.five3":"5/5",
+  "rev.r3":"Turkki · 16. marraskuuta 2026",
+  "rev.note":"Arvostelut näytetään täsmälleen sellaisina kuin ne on kirjoitettu Shopify App Storeen (turkiksi).",
+  "rev.link":"Kaikki arvostelut App Storessa",
+  "price.eyebrow":"Hinnat",
+  "price.title":"Aloita ilmaiseksi. Päivitä, kun kasvat.",
+  "price.sub":"Shopify laskuttaa Yhdysvaltain dollareina (USD) osana nykyistä Shopify-laskuasi. Ei aloitusmaksua.",
+  "price.monthly":"Kuukausittain",
+  "price.yearly":"Vuosittain",
+  "price.save":"25\u00a0% alennus",
+  "price.p0name":"Free",
+  "price.p0q":"60 tilausta kuukaudessa",
+  "price.p0f1":"Määrätarjoukset ja pakettikortit",
+  "price.p0f2":"Upsell, downsell ja kiitossivun tarjous",
+  "price.p0f3":"Ostoskorilahja",
+  "price.p0f4":"Postiennakkomaksu ja rajoitussäännöt",
+  "price.p0f5":"Tilauksen WhatsApp-vahvistuspainike",
+  "price.p0f6":"Automaattiset tilaustunnisteet, maksun tila",
+  "price.p0f7":"A/B-testaus ja live-tukichat",
+  "price.cta0":"Asenna ilmaiseksi",
+  "price.badge":"Kasvaville kaupoille",
+  "price.mo":"/kk",
+  "price.yr":"/vuosi",
+  "price.eq1":"Vastaa $7.50 kuukaudessa",
+  "price.p1q":"420 tilausta kuukaudessa",
+  "price.p1f1":"Kaikki Free-paketin ominaisuudet",
+  "price.p1f2":"Tilauksen lisätuote (valintaruutu)",
+  "price.p1f3":"Ilmaislahjat paketeissa ja omat värit",
+  "price.p1f4":"Metan ja TikTokin palvelinpuolen tapahtumat",
+  "price.cta1":"Asenna ja valitse Growth",
+  "price.mo2":"/kk",
+  "price.yr2":"/vuosi",
+  "price.eq2":"Vastaa $21.00 kuukaudessa",
+  "price.p2q":"Rajattomasti tilauksia",
+  "price.p2f1":"Kaikki Growth-paketin ominaisuudet",
+  "price.p2f2":"Ei ylitysmaksuja",
+  "price.p2f3":"Ensisijainen tuki",
+  "price.cta2":"Asenna ja valitse Pro",
+  "price.note":"<b>Kuukausirajan ylittyessä:</b> kuukausilaskutteisessa Growth-paketissa jokainen 420:n jälkeinen tilaus maksaa $0.05, yhteensä enintään $50. Pro-paketissa ei ole tilausrajaa eikä ylitysmaksua. Free- ja vuosipaketeissa ylitysmaksuja ei koskaan veloiteta; kun kiintiö on käytetty, lohko piilotetaan kuun loppuun asti ja asiakkaat jatkavat ostoksia tavallisen ostoskorin ja kassan kautta.",
+  "faq.eyebrow":"UKK",
+  "faq.title":"Usein kysytyt kysymykset",
+  "faq.q1":"Kerääkö sovellus asiakkaideni tietoja?",
+  "faq.a1":"Ei. Lohko ei koskaan kysy nimeä, puhelinnumeroa, sähköpostia tai osoitetta. Asiakkaat syöttävät ne Shopifyn kassalla, Shopifyn omalla lomakkeella. Sovellus säilyttää raportteja varten vain tilausnumeron, summan, valitun tarjouksen ja toimituksen tuloksen.",
+  "faq.q2":"Näyttävätkö tilaukset Shopifyssa tavallisilta?",
+  "faq.a2":"Kyllä. Asiakas tekee tilauksen Shopifyn kassalla valitsemalla postiennakon; Codship ei luo tilauksia. Ne näkyvät tilauslistassasi, raporteissa ja toimitusprosessissa kuten mikä tahansa muu tilaus.",
+  "faq.q3":"Näkyykö postiennakkomaksu kassan loppusummassa?",
+  "faq.a3":"Shopify ei anna sovellusten muuttaa kassan loppusummaa. Codship lisää maksun postiennakkotilaukseen erillisenä rivinä muutama sekunti tilauksen tekemisen jälkeen; asiakas näkee maksun maksutavan kuvauksessa ja kiitossivulla. Halutessasi voit kytkeä postiennakon maksulliseen toimitustapaan, jonka luot Shopifyssa; silloin maksu näkyy kassalla toimituskuluna.",
+  "faq.q4":"Missä postiennakko valitaan?",
+  "faq.a4":"Shopifyn kassalla. Otat kauppasi maksuasetuksissa (Settings → Payments) käyttöön manuaalisen maksutavan ”Cash on Delivery (COD)”, ja asiakas valitsee sen kassalla. Codship ei vastaanota maksuja.",
+  "faq.q5":"Tarvitseeko käyttöönottoon koodausta?",
+  "faq.a5":"Ei. Asenna App Storesta, määritä tarjoukset hallintapaneelissa ja lisää lohko tuotesivullesi teemaeditorissa. Hallintapaneeli opastaa sinut vaihe vaiheelta.",
+  "faq.q6":"Mitä tapahtuu, jos paketin raja tulee täyteen?",
+  "faq.a6":"Kuukausilaskutteisessa Growth-paketissa tilaukset jatkuvat hintaan $0.05 kappaleelta, yhteensä enintään $50. Pro-paketissa ei ole tilausrajaa. Free-paketissa ja vuosilaskutteisessa Growth-paketissa lohko piilotetaan kuun loppuun asti, ja asiakkaat jatkavat tavallisen ostoskorin ja kassan kautta. Kummassakaan tapauksessa myyntiä ei menetetä.",
+  "faq.q7":"Onko ilmaista kokeilujaksoa?",
+  "faq.a7":"Maksullisissa paketeissa ei ole kokeilujaksoa; sen sijaan Free-paketilla ei ole aikarajaa, ja se sisältää kaikki perusominaisuudet 60 tilaukseen asti kuukaudessa. Päivitä Growth- tai Pro-pakettiin hallintapaneelista, kun olet valmis.",
+  "faq.q8":"Mitä kieliä tuetaan?",
+  "faq.a8":"Hallintapaneeli on saatavilla 36 kielellä; asiakkaidesi näkemä lohko samoin 36 kielellä, joihin kuuluvat suomi, turkki, hindi, indonesia, malaiji, venäjä, unkari, kroatia, slovakki, sloveeni, liettua sekä oikealta vasemmalle kirjoitettavat arabia, urdu ja heprea.",
+  "faq.q9":"Miten peruutan?",
+  "faq.a9":"Poista sovellus Shopify-hallinnassa. Shopify päättää sovellustilauksen itse; sähköpostia ei tarvita, eikä irtisanomisaikaa ole.",
+  "close.title":"Saa enemmän irti jokaisesta postiennakkotilauksesta",
+  "close.sub":"Ilmainen 60 tilaukseen asti kuukaudessa. Ei aloitusmaksua, ei koodia; tilausprosessisi pysyy Shopifyssa.",
+  "close.cta":"Asenna ilmaiseksi Shopifyhin",
+  "foot.tag":"Postiennakkotarjoukset ja upsellit Shopify-kaupoille.",
+  "foot.product":"Tuote",
+  "foot.feat":"Ominaisuudet",
+  "foot.price":"Hinnat",
+  "foot.legal":"Juridiset tiedot",
+  "foot.l1":"Tietosuojakäytäntö",
+  "foot.l2":"Tietojenkäsittelyliite (DPA)",
+  "foot.l3":"Miten käsittelemme tietoja",
+  "foot.l4":"Tietopyyntö",
+  "foot.contact":"Yhteystiedot",
+  "foot.copy":"© 2026 Codship. Ei sidoksissa Shopify Inc:iin eikä Shopify Inc:n hyväksymä. Shopify on Shopify Inc:n tavaramerkki.",
+  "alt.blok":"Pakettikortit, lisätuotteen valintaruutu ja kassapainike tuotesivulla",
+  "alt.upsell":"Upsell-ikkunan live-esikatselu: tarjous ja toinen tarjous kieltäytymisen jälkeen",
+  "alt.hediye":"Ostoskorilahja: ennen rajaa ja sen jälkeen",
+  "alt.tesekkur":"Erikoistarjous tilaukseen kiitossivulla",
+  "alt.ucret":"Postiennakkomaksun asetukset ja kiitossivun esikatselu hallintapaneelissa",
+  "alt.ucretOn":"Postiennakkomaksu ja maksettava summa kiitossivulla",
+  "alt.kurallar":"Luettelo postiennakon piilottavista säännöistä",
+  "alt.analitik":"Analytiikka: peritty raha, toimitustulokset, tilaukset päivittäin",
+  "alt.kaynaklar":"Mistä tilaukset tulevat: toimitusaste lähteittäin",
+  "alt.whatsapp":"”Vahvista WhatsAppissa” -painike kiitossivulla",
+  "alt.pano":"Codshipin koontinäyttö: tilaukset, peritty raha, tarjousten tuotto, toimitusaste",
+  "alt.abtest":"A/B-testi: kaksi versiota ja voittaja",
+  "serit":["Määrätarjoukset", "Upsell ja downsell", "Kiitossivun tarjous", "Postiennakkomaksu", "Postiennakon piilotus säännöillä", "WhatsApp-vahvistus", "A/B-testaus", "Toimitusasteraportti", "Metan ja TikTokin palvelintapahtumat", "36 kieltä"]
+};
+
+/* Norveççe Bokmål (05.12.2026; Norveççe konuşan satıcılar; yalnız Bokmål, Nynorsk değil; metinde ülke adı geçmez, pazar
+   anlatılmaz, "kapıda ödeme yaygın" gibi cümle yok). Satıcıya samimi "du" (panel app/lib/i18n/nb.ts ve blok json'ları gibi:
+   "Velg pakken din", "Sett opp tilbudene dine"), alıcı "kunde(n)". Soldan sağa, Latin yazı; dış font yok. Anahtarlar HU ile aynı
+   sırada. Rakamlar: ondalık virgül (puan 5,0), yüzde bölünmez boşlukla (25 %, 95 %, 20 %; label_save rozetleri json'daki gibi düz
+   boşlukla "Spar 10 %"), tarih "16. november 2026", tırnak «…», tire "–". Plan fiyatları öbür diller gibi `$7.50` (panel nb.ts de
+   "$0.05" yazıyor). Free / Growth / Pro çevrilmez ("Free-planen", panel billing.cancelConfirm gibi).
+   Terim (brifing + nb.ts): cash on delivery → "betaling ved levering" (kısa/sıfat "oppkrav": "oppkravsbestilling", panel
+   nav.codGroup "Oppkrav"); COD ücreti → "oppkravsgebyr" (panel fee.title, ty feeDefault); checkout → "kassen" ("Shopify-kassen");
+   thank-you page → "takkeside(n)"; bundle → "pakke" (kart "pakkekort"); quantity offers → "mengdetilbud" (plan.feat.quantity),
+   quantity break → "mengderabatt"; hediye → "gave"; gift by cart value → "handlekurvgave" (upsell.gift.title); upsell →
+   "mersalg" (nav.upsell); downsell → "downsell" (panel metinlerinde böyle; tür etiketi "Nedsalg"); order bump → "ordretillegg"
+   (plan.feat.bumps; kutusu "tilleggsboks"); plan → "abonnement" (nav.billing; "Free-planen" panelde de geçiyor); uygulama paneli
+   → "panelet" (panel "panelspråket"; bölüm etiketi "Panel"); dashboard → "oversikt" (nav.dashboard); Shopify admin →
+   "Shopify-admin"; blok → "blokk"/"tilbudsblokk"; theme editor → "temaredigeringsprogrammet" (kart başlığında kısa "Temaredigering");
+   app block → "appblokk"; teslim oranı → "leveringsrate"; tahsil edilen → "innkrevd" (innkrevde beløp); teklif geliri →
+   "tilbudsinntekter"; geri sayım → "nedtelling"; ilerleme çubuğu → "fremdriftslinje"; etiket → "ordreetiketter"; server-side event
+   → "konverteringshendelser fra serveren" / "serverhendelser"; aşım ücreti → "tilleggskostnader" (plan.feat.noOverage); canlı
+   destek → "live supportchat" (plan.feat.chat); öncelikli destek → "prioritert kundestøtte"; gift card → "gavekort"; A/B testi →
+   "A/B-test"; ad manager → "annonseverktøy"; kurulum ücreti → "etableringsgebyr".
+   faq.a4: Shopify menü adı İngilizce (Settings → Payments) ve yöntem adı «Cash on Delivery (COD)» (panel nb.ts aynı adı
+   kullanıyor; menüyü "Innstillinger → Betalinger" diye çeviriyor, sitede brifing gereği İngilizce). Yerel ad ("Oppkrav" vb.) için
+   "Codship onu da tanır" denmedi; yalnız: yöntemi açarsın, müşteri kasada seçer, Codship ödeme almaz.
+   Dil adı: seçicide "Norsk", metin içinde "norsk" (int.lang / faq.a8 listesinin başında).
+   Yorum tarihlerindeki ülke adları (Tyrkia, Storbritannia) yorumların gerçek kaynağı, pazar anlatımı değil.
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/nb.json ve extensions/cod-thankyou/locales/nb.json
+   metinleri (bu iki dosya değişirse demo metinlerini yeniden eşitle): demo.zaman/upT = paket_timer "Tilbudet slutter om"
+   (upsell_timer'ın başı da aynı); h = headline; sub = subheadline (aynen); k1 = paket_one "1 stk."; k2/k3 = label_units
+   ("2 stk.", "3 stk."); r1/r2/upR = label_save ("Spar 10 %", "Spar 18 %", "Spar 20 %", json'daki gibi düz boşluk); kazan/kazan2 =
+   paket_saved'ın tutarsız kısmı "Spar" (kelime tutardan ÖNCE okunur: "Spar 140 kr" — .d-kazan .kz{order:-1} listesine eklenmeli);
+   ara = label_total "Delsum"; kargo = checkout_note'un ilk cümlesi "Frakt beregnes i kassen."; btn = button_text; trust =
+   trust_text (aynen); upH = upsell_headline ({discount} → "20 %"); upP = upsell_text; upY/upN = upsell_accept/decline; coKapida =
+   embed_kisa "Oppkrav"; coKapidaNot = ozet_trust ilk cümlesi + fee_later; tyUcret/tyToplam/tyBaslik = feeDefault/total/
+   messageTitle; tyMetin = messageTextFee tutarsız ("…et oppkravsgebyr, så ha totalbeløpet klart til budet"); waT/waP/waB = ty
+   waTitle/waText/waButton; demo.ekAlt = upsell_text'in ilk cümlesi. tasarruf satırı sitede kısaltıldı: "Din samlede fordel: …"
+   (paket_summary "Din samlede fordel på denne bestillingen: …"'in başı; 05.12 ölçümünde ürün sahnesi 9–10 px taşıyordu); hediye çubuğu = gift_bar aynen ("Legg til for … til og få en
+   tøypose gratis"), kazanınca gift_won "Du får en tøypose gratis". Ek ürün de kısaltıldı: "Legg til et pleiesett" (bump_headline
+   "Legg til denne også" kalıbında; "i bestillingen" iki satıra iniyordu), upsell ürünü "Sett med bambusskjeer". Yeniden taşarsa
+   ilk aday hediye "tøypose" → "pose".
+   Demo tutarları NOK: Intl.NumberFormat("nb-NO",{maximumFractionDigits:0}) rakamı + bölünmez boşluk + "kr" sonda ("699 kr";
+   binlik ayırıcı bölünmez boşluk: "1 398 kr"). 1 adet 699; 2 adet 1 398 → 1 258 (tasarruf 140); 3 adet 2 097 → 1 720 (tasarruf
+   377); ek ürün 99; upsell 149 → 119; oppkravsgebyr 49; hediye eşiği 1 300 kr (başta "601 kr"); toplam 1 476, ödenecek 1 525.
+   Hiçbir tutar on binin yazımını (boşluk, nokta ya da virgül ayırıcıyla) alt dizi olarak içermemeli (test-planlar-3). */
+const NB = {
+  "demo.zaman":"Tilbudet slutter om",
+  "demo.hediye":"Legg til for 601\u00a0kr til og få en tøypose gratis",
+  "fact.n4":"25\u00a0%",
+  "nav.feat":"Funksjoner",
+  "nav.how":"Slik fungerer det",
+  "nav.price":"Priser",
+  "nav.reviews":"Anmeldelser",
+  "nav.faq":"FAQ",
+  "nav.cta":"Installer gratis",
+  "hero.badge":"Nå i Shopify App Store",
+  "hero.rating":"<b>5,0</b> · 4 anmeldelser",
+  "hero.h1":"<span class=\"vurgu\">Større bestillinger</span> fra hver kunde som betaler ved levering.",
+  "hero.sub":"Mengderabatter, mersalg og gratis gaver på produktsiden. Oppkravsgebyr, regler som skjuler oppkrav, og bekreftelse av bestillingen på WhatsApp etter salget. Hver bestilling går fortsatt gjennom Shopifys egen kasse.",
+  "hero.cta1":"Installer gratis på Shopify",
+  "hero.cta2":"Se funksjonene",
+  "hero.g1":"Gratis opptil 60 ordrer i måneden",
+  "hero.g2":"Ingen etableringsgebyr",
+  "hero.g3":"Kundeopplysningene blir i Shopify-kassen",
+  "demo.c1":"Mengdetilbud",
+  "demo.c2":"Ordretillegg",
+  "demo.c3":"Mersalgsvindu",
+  "demo.c4":"Shopify-kassen",
+  "demo.c5":"Gebyr + WhatsApp-bekreftelse",
+  "demo.h":"Velg pakken din",
+  "demo.sub":"Betaling ved levering er tilgjengelig i kassen.",
+  "demo.k1":"1 stk.",
+  "demo.r1":"Spar 10 %",
+  "demo.k2":"2 stk.",
+  "demo.kazan":"Spar",
+  "demo.r2":"Spar 18 %",
+  "demo.k3":"3 stk.",
+  "demo.kazan2":"Spar",
+  "demo.ek":"Legg til et pleiesett",
+  "demo.ekAlt":"Spesialpris kun for denne bestillingen",
+  "demo.ara":"Delsum",
+  "demo.kargo":"Frakt beregnes i kassen.",
+  "demo.btn":"Gå videre til kassen",
+  "demo.trust":"Du fyller inn leveringsopplysningene i kassen.",
+  "demo.upH":"Ta med denne også, 20\u00a0% rabatt",
+  "demo.upP":"Spesialpris kun for denne bestillingen. Ett trykk legger den i handlekurven og tar deg til kassen.",
+  "demo.upT":"Tilbudet slutter om",
+  "demo.upU":"Sett med bambusskjeer",
+  "demo.upR":"Spar 20 %",
+  "demo.upY":"Ja, legg til",
+  "demo.upN":"Nei takk, gå til kassen",
+  "demo.co":"Shopify-kassen",
+  "demo.coIletisim":"Kontakt",
+  "demo.coTeslimat":"Levering",
+  "demo.coNot":"Kunden fyller inn opplysningene sine her, i Shopifys eget skjema.",
+  "demo.coOdeme":"Betaling",
+  "demo.coKart":"Kredittkort",
+  "demo.coKapida":"Oppkrav",
+  "demo.coKapidaNot":"Du betaler ved levering. Et gebyr for betaling ved levering legges til bestillingen.",
+  "demo.coToplam":"Totalt",
+  "demo.coBtn":"Fullfør bestillingen",
+  "demo.tyNo":"Bestilling #1042",
+  "demo.ty":"Takk!",
+  "demo.tyUcret":"Oppkravsgebyr",
+  "demo.tyToplam":"Totalt å betale ved levering",
+  "demo.tyBaslik":"Betaling ved levering",
+  "demo.tyMetin":"Du betaler for denne bestillingen når den leveres. Det er lagt til et oppkravsgebyr, så ha totalbeløpet klart til budet.",
+  "demo.waT":"Bekreft bestillingen på WhatsApp",
+  "demo.waP":"Bekreft med ett trykk, så kan vi gjøre bestillingen klar raskt.",
+  "demo.waB":"Bekreft på WhatsApp",
+  "demo.a1":"Produktside",
+  "demo.a2":"Mersalg",
+  "demo.a3":"Kasse",
+  "demo.a4":"Takkeside",
+  "fact.f1":"språk for blokken på produktsiden",
+  "fact.f2":"språk i panelet",
+  "fact.f3":"ordrer i måneden på Free-planen",
+  "fact.f4":"rabatt ved årlig betaling",
+  "how.eyebrow":"Slik fungerer det",
+  "how.title":"I gang i tre trinn. Ordreflyten din endres ikke.",
+  "how.sub":"Codship erstatter ikke kassen din. Den selger tilbudet på produktsiden og overlater bestillingen til Shopify.",
+  "how.s1t":"Installer fra Shopify App Store",
+  "how.s1p":"Installasjon med ett klikk. Gratis opptil 60 ordrer i måneden; betalte abonnementer legges til på Shopify-fakturaen din.",
+  "how.s2t":"Sett opp tilbudene dine",
+  "how.s2p":"Lag mengdetrinn, et ordretillegg og mersalgsvinduet i panelet; legg til blokken på produktsiden i temaredigeringsprogrammet. Ingen kode.",
+  "how.s3t":"Bestillingen fullføres i Shopify",
+  "how.s3p":"Kunden velger betaling ved levering i Shopify-kassen og legger inn bestillingen. Du følger leverte ordrer og innkrevde beløp i panelet.",
+  "feat.eyebrow":"Funksjoner",
+  "feat.title":"Alt en butikk med betaling ved levering trenger, i én app",
+  "feat.sub":"Kundene velger tilbudet på produktsiden og fullfører i Shopify-kassen. Du ser hvilke kampanjer som gir bestillinger som faktisk blir levert.",
+  "tab.t1":"Mengdetilbud",
+  "tab.t2":"Mersalg og downsell",
+  "tab.t3":"Takkeside",
+  "tab.t4":"Oppkravsgebyr",
+  "tab.t5":"Skjul med regler",
+  "tab.t6":"Analyse og A/B-test",
+  "tab.t7":"WhatsApp-bekreftelse",
+  "tab.p1h":"Pakkekort som gjør besparelsen tydelig",
+  "tab.p1p":"Kunden velger 1, 2 eller 3 stk., og hvert kort viser rabatten og hvor mye kunden sparer. Én knapp legger pakken i handlekurven og åpner Shopify-kassen.",
+  "tab.p1b1":"Trinnvise mengderabatter, rabattmerke og en sparelinje",
+  "tab.p1b2":"En tilleggsboks som ikke er forhåndsavkrysset (ordretillegg) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"Gratis gaver i pakker, nedtelling og egne farger <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"Tilby ett produkt til på vei til kassen",
+  "tab.p2p":"Når kunden trykker på kasseknappen, viser et vindu et rabattert produkt. Sier kunden nei, vises et andre, billigere tilbud (downsell). Et akseptert produkt går til kassen i samme handlekurv.",
+  "tab.p2b1":"Nedtelling og variantvelger",
+  "tab.p2b2":"Downsell etter et nei",
+  "tab.p2b3":"Handlekurvgave med fremdriftslinje",
+  "tab.p3h":"En ny sjanse etter bestillingen, på takkesiden",
+  "tab.p3p":"Når bestillingen er lagt inn, vises et spesialtilbud på takkesiden. Ett trykk legger produktet til i samme bestilling, og det betales ved levering sammen med den.",
+  "tab.p3b1":"Legges til i samme bestilling, ingen egen forsendelse",
+  "tab.p3b2":"Nedtelling for tilbudet",
+  "tab.p3b3":"Oppkravsgebyret og beløpet som skal betales, forklares på samme side",
+  "tab.url3":"Takkeside",
+  "tab.p4h":"Et gebyr på ubetalte oppkravsbestillinger",
+  "tab.p4p":"Angi et fast eller prosentvis gebyr. Det legges bare til ubetalte bestillinger med betaling ved levering, aldri til bestillinger betalt på nett. Kunden ser på takkesiden hva som skal betales til budet.",
+  "tab.p4b1":"Gratis over en ordretotal du velger",
+  "tab.p4b2":"Gebyret vises på takkesiden og i beskrivelsen av betalingsmåten",
+  "tab.p4b3":"Koble eventuelt oppkrav til et betalt fraktalternativ i Shopify",
+  "tab.p5h":"Skjul oppkrav der du ikke vil ha det",
+  "tab.p5p":"Oppkrav skjules i Shopify-kassen ut fra kolleksjoner i handlekurven, ordretotal, land, gavekort eller valgt fraktsats. Risikable bestillinger stoppes før de skjer.",
+  "tab.p5b1":"Laveste og høyeste ordretotal",
+  "tab.p5b2":"Produkt, kolleksjon, land, rabatt og mer",
+  "tab.p5b3":"Reglene kjøres i kassen på Shopifys egen infrastruktur",
+  "tab.p6h":"Se innkrevde penger, ikke bare ordrer",
+  "tab.p6p":"Annonseverktøyene teller ordrer; leveringen viser om pengene faktisk kom inn. Codship viser leverte ordrer, ordrer under levering, ventende og nektede ordrer, tilbudsinntekter og kampanjen hver ordre kom fra.",
+  "tab.p6b1":"Leveringsrate og innkrevd beløp per kampanje",
+  "tab.p6b2":"A/B-test to versjoner av blokken; vinneren kåres med 95\u00a0% sikkerhet",
+  "tab.p6b3":"Automatiske ordreetiketter på oppkravsbestillinger",
+  "tab.p7h":"Få bestillinger bekreftet på WhatsApp",
+  "tab.p7p":"Kunder som betaler ved levering, ser en knapp på takkesiden. Den åpner en ferdig melding til butikkens WhatsApp-nummer med ordrenummer, varer og beløpet som skal betales ved levering. En kunde som sender den, har bekreftet bestillingen.",
+  "tab.p7b1":"Falske bestillinger er lette å oppdage",
+  "tab.p7b2":"Du bestemmer teksten i meldingen og på knappen",
+  "tab.p7b3":"Inkludert i Free-planen",
+  "tab.url7":"Takkeside",
+  "dash.eyebrow":"Panel",
+  "dash.title":"Se hvilke tilbud som faktisk gir penger inn",
+  "dash.sub":"Innkrevde beløp, tilbudsinntekter, lagt til oppkravsgebyrer og leveringsrate. Panelet finnes på 36 språk.",
+  "dash.k1t":"Kundeopplysningene blir i Shopify",
+  "dash.k1p":"Blokken ber aldri om navn, telefonnummer eller adresse. Kundene fyller dem inn i Shopify-kassen; bestillingen vises som en vanlig Shopify-bestilling.",
+  "dash.k2t":"Serverhendelser for Meta og TikTok",
+  "dash.k2p":"Konverteringshendelser sendes også fra serveren, ikke bare fra nettleseren, så annonseverktøyet ditt ikke går glipp av bestillinger. <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"Live supportchat",
+  "dash.k3p":"Live supportchat i panelet på alle abonnementer, pluss prioritert kundestøtte på Pro.",
+  "int.eyebrow":"Fungerer med",
+  "int.title":"Bygget på Shopifys egne byggeklosser",
+  "int.sub":"Temaet, kassen og takkesiden tilhører Shopify; Codship kobles til dem i stedet for å erstatte dem.",
+  "int.e1t":"Temaredigering",
+  "int.e1p":"Blokken legges til på produktsiden som en appblokk og får temaets utseende.",
+  "int.e2t":"Shopify-kassen",
+  "int.e2p":"Kundeopplysninger og betaling blir i Shopify. Reglene for oppkrav kjøres i kassen på Shopifys infrastruktur.",
+  "int.e3t":"Takkeside",
+  "int.e3p":"Forklaringen av gebyret, tilbudet om å legge til i bestillingen og WhatsApp-knappen ligger på Shopifys takkeside.",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"Kjøpshendelsen sendes til Meta fra serveren. <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"Kjøpshendelsen sendes til TikTok fra serveren. <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"Kundene bekrefter bestillingen til butikkens WhatsApp-nummer med en ferdig melding.",
+  "int.lang":"Blokken åpnes på språket til nettbutikken din (36 språk, blant dem norsk, hindi, indonesisk, malayisk, russisk, ungarsk, kroatisk, slovakisk, slovensk og litauisk, samt arabisk, urdu og hebraisk fra høyre mot venstre); panelet finnes på 36 språk.",
+  "rev.eyebrow":"Anmeldelser",
+  "rev.title":"Hva butikkene sier",
+  "rev.score":"<b>5,0</b> · 4 anmeldelser i Shopify App Store",
+  "rev.five1":"5 av 5",
+  "rev.r1":"Tyrkia · 16. november 2026",
+  "rev.five2":"5 av 5",
+  "rev.r2":"Storbritannia · 14. november 2026",
+  "rev.five3":"5 av 5",
+  "rev.r3":"Tyrkia · 16. november 2026",
+  "rev.note":"Anmeldelsene vises nøyaktig slik de er skrevet i Shopify App Store (på tyrkisk).",
+  "rev.link":"Alle anmeldelser i App Store",
+  "price.eyebrow":"Priser",
+  "price.title":"Start gratis. Oppgrader når du vokser.",
+  "price.sub":"Faktureres av Shopify i USD og legges til på Shopify-fakturaen du allerede har. Ingen etableringsgebyr.",
+  "price.monthly":"Månedlig",
+  "price.yearly":"Årlig",
+  "price.save":"25\u00a0% rabatt",
+  "price.p0name":"Free",
+  "price.p0q":"60 ordrer i måneden",
+  "price.p0f1":"Mengdetilbud og pakkekort",
+  "price.p0f2":"Mersalg, downsell og tilbud på takkesiden",
+  "price.p0f3":"Handlekurvgave",
+  "price.p0f4":"Oppkravsgebyr og regler som begrenser oppkrav",
+  "price.p0f5":"Knapp for å bekrefte bestillingen på WhatsApp",
+  "price.p0f6":"Automatiske ordreetiketter, betalingsstatus",
+  "price.p0f7":"A/B-test og live supportchat",
+  "price.cta0":"Installer gratis",
+  "price.badge":"For butikker i vekst",
+  "price.mo":"/mnd.",
+  "price.yr":"/år",
+  "price.eq1":"Tilsvarer $7.50 i måneden",
+  "price.p1q":"420 ordrer i måneden",
+  "price.p1f1":"Alt i Free",
+  "price.p1f2":"Ordretillegg (tilleggsboks)",
+  "price.p1f3":"Gratis gaver i pakker og egne farger",
+  "price.p1f4":"Serverhendelser for Meta og TikTok",
+  "price.cta1":"Installer og velg Growth",
+  "price.mo2":"/mnd.",
+  "price.yr2":"/år",
+  "price.eq2":"Tilsvarer $21.00 i måneden",
+  "price.p2q":"Ubegrenset antall ordrer",
+  "price.p2f1":"Alt i Growth",
+  "price.p2f2":"Ingen tilleggskostnader",
+  "price.p2f3":"Prioritert kundestøtte",
+  "price.cta2":"Installer og velg Pro",
+  "price.note":"<b>Over månedsgrensen:</b> på månedlig Growth koster hver ordre etter 420 $0.05, maks $50 totalt. Pro har ingen ordregrense og ingen tilleggskostnader. Free og årsabonnementer tar aldri tilleggskostnader; når kvoten er brukt opp, skjules blokken til måneden er over, og kundene handler videre via den vanlige handlekurven og kassen.",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"Ofte stilte spørsmål",
+  "faq.q1":"Samler appen inn kundenes opplysninger?",
+  "faq.a1":"Nei. Blokken ber aldri om navn, telefonnummer, e-post eller adresse. Kundene fyller inn dette i Shopify-kassen, i Shopifys eget skjema. Appen lagrer bare ordrenummer, beløp, valgt tilbud og leveringsresultat for rapportene.",
+  "faq.q2":"Ser bestillingene fortsatt vanlige ut i Shopify?",
+  "faq.a2":"Ja. Kunden legger inn bestillingen i Shopify-kassen ved å velge betaling ved levering; Codship oppretter ikke bestillinger. De vises i ordrelisten, rapportene og ordrebehandlingen som alle andre bestillinger.",
+  "faq.q3":"Vises oppkravsgebyret i totalen i kassen?",
+  "faq.a3":"Shopify lar ikke apper endre totalbeløpet i kassen. Codship legger gebyret til oppkravsbestillingen som en egen linje noen sekunder etter at den er lagt inn; kunden ser gebyret i beskrivelsen av betalingsmåten og på takkesiden. Hvis du vil, kan du koble oppkrav til et betalt fraktalternativ du oppretter i Shopify; da vises gebyret i kassen som frakt.",
+  "faq.q4":"Hvor velges betaling ved levering?",
+  "faq.a4":"I Shopify-kassen. Du slår på den manuelle betalingsmåten «Cash on Delivery (COD)» i butikkens betalingsinnstillinger (Settings → Payments), og kunden velger den i kassen. Codship tar ikke imot betalinger.",
+  "faq.q5":"Må jeg kunne kode for å sette det opp?",
+  "faq.a5":"Nei. Installer fra App Store, sett opp tilbudene i panelet og legg til blokken på produktsiden i temaredigeringsprogrammet. Panelet viser deg trinnene.",
+  "faq.q6":"Hva skjer hvis jeg når grensen i abonnementet?",
+  "faq.a6":"På månedlig Growth fortsetter ordrene å gå gjennom for $0.05 per ordre, maks $50. Pro har ingen ordregrense. På Free og årlig Growth skjules blokken til måneden er over, og kundene fortsetter med den vanlige handlekurven og kassen. Uansett går du ikke glipp av noe salg.",
+  "faq.q7":"Finnes det en gratis prøveperiode?",
+  "faq.a7":"Betalte abonnementer har ingen prøveperiode; i stedet har Free-planen ingen tidsbegrensning og inkluderer alle kjernefunksjonene opptil 60 ordrer i måneden. Oppgrader til Growth eller Pro fra panelet når du er klar.",
+  "faq.q8":"Hvilke språk støttes?",
+  "faq.a8":"Panelet finnes på 36 språk; blokken kundene dine ser, finnes på 36, blant dem norsk, tyrkisk, hindi, indonesisk, malayisk, russisk, ungarsk, kroatisk, slovakisk, slovensk og litauisk, samt arabisk, urdu og hebraisk fra høyre mot venstre.",
+  "faq.q9":"Hvordan sier jeg opp?",
+  "faq.a9":"Avinstaller appen i Shopify-admin. Shopify sier opp abonnementet selv; du trenger ikke sende e-post, og det er ingen oppsigelsestid.",
+  "close.title":"Få mer ut av hver bestilling med betaling ved levering",
+  "close.sub":"Gratis opptil 60 ordrer i måneden. Ingen etableringsgebyr, ingen kode; ordreflyten blir i Shopify.",
+  "close.cta":"Installer gratis på Shopify",
+  "foot.tag":"Tilbud og mersalg for Shopify-butikker med betaling ved levering.",
+  "foot.product":"Produkt",
+  "foot.feat":"Funksjoner",
+  "foot.price":"Priser",
+  "foot.legal":"Juridisk",
+  "foot.l1":"Personvernerklæring",
+  "foot.l2":"Databehandleravtale (DPA)",
+  "foot.l3":"Slik behandler vi data",
+  "foot.l4":"Forespørsel om data",
+  "foot.contact":"Kontakt",
+  "foot.copy":"© 2026 Codship. Ikke tilknyttet eller godkjent av Shopify Inc. Shopify er et varemerke som tilhører Shopify Inc.",
+  "alt.blok":"Pakkekort, tilleggsboks og kasseknapp på produktsiden",
+  "alt.upsell":"Live forhåndsvisning av mersalgsvinduet: tilbudet og det andre tilbudet etter et nei",
+  "alt.hediye":"Handlekurvgave: før og etter grensen",
+  "alt.tesekkur":"Spesialtilbud til bestillingen på takkesiden",
+  "alt.ucret":"Innstillinger for oppkravsgebyr og forhåndsvisning av takkesiden i panelet",
+  "alt.ucretOn":"Oppkravsgebyr og beløp å betale på takkesiden",
+  "alt.kurallar":"Liste over regler som skjuler oppkrav",
+  "alt.analitik":"Analyse: innkrevde beløp, leveringsresultater, ordrer per dag",
+  "alt.kaynaklar":"Hvor ordrene kommer fra: leveringsrate per kilde",
+  "alt.whatsapp":"Knappen «Bekreft på WhatsApp» på takkesiden",
+  "alt.pano":"Codship-oversikten: ordrer, innkrevd, tilbudsinntekter, leveringsrate",
+  "alt.abtest":"A/B-test: to versjoner og vinneren",
+  "serit":["Mengdetilbud","Mersalg og downsell","Tilbud på takkesiden","Oppkravsgebyr","Skjul oppkrav med regler","WhatsApp-bekreftelse","A/B-test","Rapport over leveringsrate","Serverhendelser for Meta og TikTok","36 språk"]
+};
+
+/* İsveççe (05.12.2026; İsveççe konuşan satıcılar; metinde ülke adı geçmez, pazar anlatılmaz, "kapıda ödeme yaygın" gibi
+   bir iddia yok). Satıcıya samimi "du" (panel app/lib/i18n/sv.ts ve blok json'ları gibi: "Välj…", "Ställ in…"), alıcı "kund".
+   Soldan sağa, Latin yazı; dış font yok. Anahtarlar HU / en-kaynak ile aynı sırada. Rakamlar: ondalık virgül (puan 5,0), yüzde
+   bölünmez boşlukla (25 %, 95 %, 20 %; yalnız label_save rozetleri json'daki gibi düz boşluklu "Spara 10 %"), tarih
+   "16 november 2026", tırnak ”…”. Plan fiyatları öbür diller gibi `$7.50`, `$21.00`, `$0.05`, `$50`. Free / Growth / Pro
+   çevrilmez ("Free-abonnemanget").
+   Terim (sv.ts + blok json'ları): cash on delivery → genel "betalning vid leverans", yöntem adı ve sıfat "postförskott"
+   ("postförskottsbeställning", nav grubu "Postförskott", embed_kisa "Postförskott"); COD ücreti → "postförskottsavgift";
+   checkout → "kassan" / "Shopifys kassa"; thank-you page → "tacksidan"; bundle → "paket" (kart "paketkort"); quantity offers →
+   "mängderbjudanden" / "mängdrabatter"; hediye → "present" / "gåva"; gift by cart value → "varukorgsgåva"; upsell →
+   "merförsäljning" (pencere "erbjudandefönstret"); downsell → "downsell" (panel de böyle; ayrıca "billigare alternativ");
+   order bump → "order bump" (kutusu "kryssruta", add-on → "tillägg"); plan → "abonnemang"; uygulama paneli → "panelen"
+   (bölüm etiketi "Panel"; pano görseli "Codship-översikten", panelin ilk sayfası "Översikt"); Shopify admin → "Shopify-admin";
+   blok → "blocket"; theme editor → "temaredigeraren"; app block → "appblock"; teslim oranı → "leveransgrad"; tahsil edilen →
+   "inkasserat" / "inkasserade pengar"; gelir → "intäkter från erbjudanden"; geri sayım → "nedräkning"; ilerleme çubuğu →
+   "förloppsindikator"; etiket → "beställningstaggar"; server-side event → "serverhändelser" / "konverteringshändelser från
+   servern"; aşım ücreti → "extra avgifter" (sv.ts plan.feat.noOverage); canlı destek → "livechatt med support"; öncelikli destek
+   → "prioriterad support"; gift card → "presentkort"; kollektion → "kollektion"; A/B testi → "A/B-test"; ad manager →
+   "annonsverktyg"; kurulum ücreti → "startavgift"; kurye → "budet" (thankyou json'daki gibi).
+   faq.a4: Shopify menü adları İngilizce (Settings → Payments) ve yöntem adı ”Cash on Delivery (COD)”; "Postförskott" adlı
+   manuel yöntemi Codship'in tanıdığı İDDİA EDİLMEDİ (o tanıma başka işte ekleniyor). faq.a7: "provperiod" (deneme yok).
+   Dil adı: seçicide "Svenska", metin içinde "svenska"; int.lang / faq.a8 listesinin başında "svenska" (faq.a8'de "turkiska"nın
+   yanında), dash.sub sonunda "även på svenska". Yorum tarihlerindeki ülke adları (Turkiet, Storbritannien) yorumların gerçek
+   kaynağı, pazar anlatımı değil.
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/sv.json ve extensions/cod-thankyou/locales/sv.json
+   metinleri: demo.zaman / upT = paket_timer / upsell_timer başı "Erbjudandet slutar om"; h = headline; sub = subheadline (aynen);
+   k1 = paket_one "1 st."; k2/k3 = label_units "2 st." / "3 st."; r1/r2/upR = label_save BİREBİR ("Spara 10 %", "Spara 18 %",
+   "Spara 20 %", json'da düz boşluk); kazan/kazan2 = paket_saved'ın tutarsız kısmı "Spara" (kelime tutardan önce, EN gibi);
+   ara = label_total "Delsumma"; kargo = checkout_note'un ilk cümlesi "Frakten beräknas i kassan."; btn = button_text; trust =
+   trust_text; upH = upsell_headline ({discount} → 20 %, bölünmez boşluk); upP = upsell_text; upY/upN = upsell_accept /
+   upsell_decline; coKapida = embed_kisa "Postförskott"; coKapidaNot = ozet_trust ilk cümlesi + " " + fee_later; coBtn =
+   ozet_button'ın tutarsız hâli "Slutför beställningen"; tyUcret / tyToplam / tyBaslik = feeDefault / total / messageTitle;
+   tyMetin = messageTextFee tutarsız ("En postförskottsavgift har lagts till, så ha hela beloppet redo till budet");
+   waT/waP/waB = ty waTitle / waText / waButton; tasarruf sitede kısaltıldı: "Din totala fördel: {k}" (paket_summary
+   "Din totala fördel på den här beställningen: {k}"'in başı; 05.12 ölçümünde iki satırdı, ürün sahnesinde 2 px pay kalıyordu); hediye çubuğu = gift_bar aynen "Handla för {k} till och få
+   en tygkasse gratis", kazanınca gift_won "Du får en tygkasse gratis". demo.ek = bump_headline kalıbında "Lägg till ett
+   skötselkit samtidigt"; demo.ekAlt = upsell_text ilk cümlesi; upsell ürünü "Skedset i bambu". Kısaltma yapılmadı.
+   Demo tutarları SEK: Intl.NumberFormat("sv-SE",{maximumFractionDigits:0}) rakamı (binlik ayırıcı bölünmez boşluk) + bölünmez
+   boşluk + "kr" sonda: 1 adet 649 kr; 2 adet 1 298 → 1 168 kr (tasarruf 130); 3 adet 1 947 → 1 597 kr (tasarruf 350); ek ürün
+   99; upsell 149 → 119; postförskottsavgift 49; hediye eşiği 1 200 kr (başta "551 kr"); toplam 1 386, ödenecek 1 435.
+   Hiçbir tutar on binin yazımını alt dizi olarak içermez. */
+const SV = {
+  "demo.zaman":"Erbjudandet slutar om",
+  "demo.hediye":"Handla för 551\u00a0kr till och få en tygkasse gratis",
+  "fact.n4":"25\u00a0%",
+  "nav.feat":"Funktioner",
+  "nav.how":"Så fungerar det",
+  "nav.price":"Priser",
+  "nav.reviews":"Omdömen",
+  "nav.faq":"Frågor",
+  "nav.cta":"Installera gratis",
+  "hero.badge":"Finns i Shopify App Store",
+  "hero.rating":"<b>5,0</b> · 4 omdömen",
+  "hero.h1":"<span class=\"vurgu\">Större beställningar</span> från varje kund som betalar vid leverans.",
+  "hero.sub":"Mängdrabatter, merförsäljning och gratis presenter på produktsidan. Postförskottsavgift, regler som döljer postförskott och orderbekräftelse via WhatsApp efter köpet. Varje beställning går fortfarande via Shopifys egen kassa.",
+  "hero.cta1":"Installera gratis på Shopify",
+  "hero.cta2":"Utforska funktionerna",
+  "hero.g1":"Gratis upp till 60 beställningar i månaden",
+  "hero.g2":"Ingen startavgift",
+  "hero.g3":"Kunduppgifterna stannar i Shopifys kassa",
+  "demo.c1":"Mängderbjudande",
+  "demo.c2":"Order bump",
+  "demo.c3":"Erbjudandefönster",
+  "demo.c4":"Shopifys kassa",
+  "demo.c5":"Avgift + WhatsApp-bekräftelse",
+  "demo.h":"Välj ditt paket",
+  "demo.sub":"Betalning vid leverans finns i kassan.",
+  "demo.k1":"1 st.",
+  "demo.r1":"Spara 10 %",
+  "demo.k2":"2 st.",
+  "demo.kazan":"Spara",
+  "demo.r2":"Spara 18 %",
+  "demo.k3":"3 st.",
+  "demo.kazan2":"Spara",
+  "demo.ek":"Lägg till ett skötselkit samtidigt",
+  "demo.ekAlt":"Specialpris bara för den här beställningen",
+  "demo.ara":"Delsumma",
+  "demo.kargo":"Frakten beräknas i kassan.",
+  "demo.btn":"Fortsätt till kassan",
+  "demo.trust":"Du anger dina leveransuppgifter i kassan.",
+  "demo.upH":"Ta med den här också, 20\u00a0% rabatt",
+  "demo.upP":"Specialpris bara för den här beställningen. Ett tryck lägger den i varukorgen och tar dig till kassan.",
+  "demo.upT":"Erbjudandet slutar om",
+  "demo.upU":"Skedset i bambu",
+  "demo.upR":"Spara 20 %",
+  "demo.upY":"Ja, lägg till",
+  "demo.upN":"Nej tack, till kassan",
+  "demo.co":"Shopifys kassa",
+  "demo.coIletisim":"Kontakt",
+  "demo.coTeslimat":"Leverans",
+  "demo.coNot":"Kunden anger sina uppgifter här, i Shopifys eget formulär.",
+  "demo.coOdeme":"Betalning",
+  "demo.coKart":"Kreditkort",
+  "demo.coKapida":"Postförskott",
+  "demo.coKapidaNot":"Du betalar vid leverans. En avgift för postförskott läggs till din beställning.",
+  "demo.coToplam":"Totalt",
+  "demo.coBtn":"Slutför beställningen",
+  "demo.tyNo":"Beställning #1042",
+  "demo.ty":"Tack!",
+  "demo.tyUcret":"Postförskottsavgift",
+  "demo.tyToplam":"Totalt att betala vid leverans",
+  "demo.tyBaslik":"Betalning vid leverans",
+  "demo.tyMetin":"Du betalar för den här beställningen när den levereras. En postförskottsavgift har lagts till, så ha hela beloppet redo till budet.",
+  "demo.waT":"Bekräfta din beställning på WhatsApp",
+  "demo.waP":"Bekräfta med ett tryck så att vi kan förbereda din beställning snabbt.",
+  "demo.waB":"Bekräfta på WhatsApp",
+  "demo.a1":"Produktsida",
+  "demo.a2":"Merförsäljning",
+  "demo.a3":"Kassa",
+  "demo.a4":"Tacksida",
+  "fact.f1":"språk för blocket på produktsidan",
+  "fact.f2":"språk för panelen",
+  "fact.f3":"beställningar i månaden i Free-abonnemanget",
+  "fact.f4":"rabatt vid årsbetalning",
+  "how.eyebrow":"Så fungerar det",
+  "how.title":"Igång i tre steg. Ditt orderflöde ändras inte.",
+  "how.sub":"Codship ersätter inte din kassa. Appen säljer erbjudandet på produktsidan och lämnar över beställningen till Shopify.",
+  "how.s1t":"Installera från Shopify App Store",
+  "how.s1p":"Installation med ett klick. Gratis upp till 60 beställningar i månaden; betalabonnemang läggs till på din Shopify-faktura.",
+  "how.s2t":"Ställ in dina erbjudanden",
+  "how.s2p":"Bygg mängdnivåer, ett tillägg och erbjudandefönstret i panelen; lägg till blocket på produktsidan i temaredigeraren. Ingen kod.",
+  "how.s3t":"Beställningen slutförs i Shopify",
+  "how.s3p":"Kunden väljer betalning vid leverans i Shopifys kassa och lägger beställningen. Du följer levererade beställningar och inkasserade pengar i panelen.",
+  "feat.eyebrow":"Funktioner",
+  "feat.title":"Allt en butik med postförskott behöver, i en enda app",
+  "feat.sub":"Kunderna väljer erbjudandet på produktsidan och slutför köpet i Shopifys kassa. Du ser vilka kampanjer som ger beställningar som faktiskt levereras.",
+  "tab.t1":"Mängderbjudanden",
+  "tab.t2":"Merförsäljning och downsell",
+  "tab.t3":"Tacksida",
+  "tab.t4":"Postförskottsavgift",
+  "tab.t5":"Dölj med regler",
+  "tab.t6":"Analys och A/B-test",
+  "tab.t7":"WhatsApp-bekräftelse",
+  "tab.p1h":"Paketkort som gör besparingen tydlig",
+  "tab.p1p":"Kunden väljer 1, 2 eller 3 st., och varje kort visar rabatten och hur mycket kunden sparar. En knapp lägger paketet i varukorgen och öppnar Shopifys kassa.",
+  "tab.p1b1":"Stegvisa mängdrabatter, rabattmärke och en rad som visar besparingen",
+  "tab.p1b2":"En omarkerad kryssruta med ett tillägg (order bump) <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"Gratis presenter i paket, nedräkning och egna färger <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"Erbjud en produkt till på vägen till kassan",
+  "tab.p2p":"När kunden trycker på kassaknappen erbjuder ett fönster en rabatterad produkt. Tackar kunden nej visas ett andra, billigare erbjudande (downsell). En accepterad produkt följer med till kassan i samma varukorg.",
+  "tab.p2b1":"Nedräkning och val av variant",
+  "tab.p2b2":"Downsell efter ett nej",
+  "tab.p2b3":"Varukorgsgåva med förloppsindikator",
+  "tab.p3h":"En andra chans efter beställningen, på tacksidan",
+  "tab.p3p":"När beställningen är lagd visas ett specialerbjudande på tacksidan. Ett tryck lägger produkten i samma beställning, och den betalas vid leverans tillsammans med resten.",
+  "tab.p3b1":"Läggs i samma beställning, ingen separat försändelse",
+  "tab.p3b2":"Nedräkning för erbjudandet",
+  "tab.p3b3":"Postförskottsavgiften och beloppet att betala förklaras på samma sida",
+  "tab.url3":"Tacksida",
+  "tab.p4h":"En avgift på obetalda postförskottsbeställningar",
+  "tab.p4p":"Ställ in en fast eller procentuell avgift. Den läggs bara till på obetalda beställningar med postförskott, aldrig på beställningar som betalats online. Kunden ser på tacksidan vad som ska betalas till budet.",
+  "tab.p4b1":"Gratis över en ordersumma som du väljer",
+  "tab.p4b2":"Avgiften visas på tacksidan och i betalningsmetodens beskrivning",
+  "tab.p4b3":"Koppla vid behov postförskott till ett betalt fraktalternativ i Shopify",
+  "tab.p5h":"Dölj postförskott där du inte vill ha det",
+  "tab.p5p":"Postförskott döljs i Shopifys kassa utifrån kollektioner i varukorgen, ordersumma, land, presentkort eller valt fraktpris. Riskabla beställningar stoppas innan de görs.",
+  "tab.p5b1":"Lägsta och högsta ordersumma",
+  "tab.p5b2":"Produkt, kollektion, land, rabatt med mera",
+  "tab.p5b3":"Reglerna körs i kassan på Shopifys egen infrastruktur",
+  "tab.p6h":"Se inkasserade pengar, inte bara beställningar",
+  "tab.p6p":"Annonsverktygen räknar beställningar; leveransen visar om pengarna kom in. Codship visar levererade, pågående, väntande och nekade beställningar, intäkter från erbjudanden och vilken kampanj varje beställning kom från.",
+  "tab.p6b1":"Leveransgrad och inkasserade pengar per kampanj",
+  "tab.p6b2":"A/B-testa två versioner av blocket; vinnaren utses vid 95\u00a0% säkerhet",
+  "tab.p6b3":"Automatiska beställningstaggar på postförskottsbeställningar",
+  "tab.p7h":"Låt kunderna bekräfta beställningar på WhatsApp",
+  "tab.p7p":"Kunder som betalar vid leverans ser en knapp på tacksidan. Den öppnar ett färdigt meddelande till butikens WhatsApp-nummer med ordernummer, artiklar och belopp att betala vid leverans. En kund som skickar det har bekräftat beställningen.",
+  "tab.p7b1":"Falska beställningar är lätta att upptäcka",
+  "tab.p7b2":"Du bestämmer meddelandet och knapptexten",
+  "tab.p7b3":"Ingår i Free-abonnemanget",
+  "tab.url7":"Tacksida",
+  "dash.eyebrow":"Panel",
+  "dash.title":"Se vilka erbjudanden som faktiskt ger pengar",
+  "dash.sub":"Inkasserade pengar, intäkter från erbjudanden, tillagda postförskottsavgifter och leveransgrad. Panelen finns på 36 språk, även på svenska.",
+  "dash.k1t":"Kunduppgifterna stannar i Shopify",
+  "dash.k1p":"Blocket frågar aldrig efter namn, telefonnummer eller adress. Kunderna anger dem i Shopifys kassa; beställningen visas som en vanlig Shopify-beställning.",
+  "dash.k2t":"Serverhändelser för Meta och TikTok",
+  "dash.k2p":"Konverteringshändelser skickas även från servern, inte bara från webbläsaren, så att ditt annonsverktyg inte missar beställningar. <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"Livechatt med support",
+  "dash.k3p":"Livechatt med support i panelen i alla abonnemang, plus prioriterad support i Pro.",
+  "int.eyebrow":"Fungerar med",
+  "int.title":"Byggt på Shopifys egna byggstenar",
+  "int.sub":"Temat, kassan och tacksidan tillhör Shopify; Codship kopplas in i dem i stället för att ersätta dem.",
+  "int.e1t":"Temaredigeraren",
+  "int.e1p":"Blocket läggs till på produktsidan som ett appblock och får ditt temas utseende.",
+  "int.e2t":"Shopifys kassa",
+  "int.e2p":"Kunduppgifter och betalning stannar i Shopify. Reglerna för postförskott körs i kassan på Shopifys infrastruktur.",
+  "int.e3t":"Tacksida",
+  "int.e3p":"Förklaringen av avgiften, erbjudandet att lägga till i beställningen och WhatsApp-knappen finns på Shopifys tacksida.",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"Köphändelsen skickas till Meta från servern. <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"Köphändelsen skickas till TikTok från servern. <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"Kunderna bekräftar sin beställning till butikens WhatsApp-nummer med ett färdigt meddelande.",
+  "int.lang":"Blocket visas på din webbutiks språk (36 språk, bland annat svenska, hindi, indonesiska, malajiska, ryska, ungerska, kroatiska, slovakiska, slovenska och litauiska samt arabiska, urdu och hebreiska, som skrivs från höger till vänster); panelen finns på 36 språk.",
+  "rev.eyebrow":"Omdömen",
+  "rev.title":"Vad butikerna säger",
+  "rev.score":"<b>5,0</b> · 4 omdömen i Shopify App Store",
+  "rev.five1":"5 av 5",
+  "rev.r1":"Turkiet · 16 november 2026",
+  "rev.five2":"5 av 5",
+  "rev.r2":"Storbritannien · 14 november 2026",
+  "rev.five3":"5 av 5",
+  "rev.r3":"Turkiet · 16 november 2026",
+  "rev.note":"Omdömena visas exakt som de skrevs i Shopify App Store (på turkiska).",
+  "rev.link":"Alla omdömen i App Store",
+  "price.eyebrow":"Priser",
+  "price.title":"Börja gratis. Uppgradera när du växer.",
+  "price.sub":"Faktureras av Shopify i USD och läggs till på din befintliga Shopify-faktura. Ingen startavgift.",
+  "price.monthly":"Månadsvis",
+  "price.yearly":"Årsvis",
+  "price.save":"25\u00a0% rabatt",
+  "price.p0name":"Free",
+  "price.p0q":"60 beställningar i månaden",
+  "price.p0f1":"Mängderbjudanden och paketkort",
+  "price.p0f2":"Merförsäljning, downsell och erbjudande på tacksidan",
+  "price.p0f3":"Varukorgsgåva",
+  "price.p0f4":"Postförskottsavgift och regler för att begränsa postförskott",
+  "price.p0f5":"Knapp för orderbekräftelse på WhatsApp",
+  "price.p0f6":"Automatiska beställningstaggar, betalningsstatus",
+  "price.p0f7":"A/B-test och livechatt med support",
+  "price.cta0":"Installera gratis",
+  "price.badge":"För växande butiker",
+  "price.mo":"/mån",
+  "price.yr":"/år",
+  "price.eq1":"Motsvarar $7.50 i månaden",
+  "price.p1q":"420 beställningar i månaden",
+  "price.p1f1":"Allt i Free",
+  "price.p1f2":"Order bump (kryssruta med tillägg)",
+  "price.p1f3":"Gratis presenter i paket och egna färger",
+  "price.p1f4":"Serverhändelser för Meta och TikTok",
+  "price.cta1":"Installera och välj Growth",
+  "price.mo2":"/mån",
+  "price.yr2":"/år",
+  "price.eq2":"Motsvarar $21.00 i månaden",
+  "price.p2q":"Obegränsat antal beställningar",
+  "price.p2f1":"Allt i Growth",
+  "price.p2f2":"Inga extra avgifter",
+  "price.p2f3":"Prioriterad support",
+  "price.cta2":"Installera och välj Pro",
+  "price.note":"<b>Över din månadsgräns:</b> med Growth månadsvis kostar varje beställning efter den 420:e $0.05, högst $50 totalt. Pro har ingen ordergräns och inga extra avgifter. Free och årsabonnemang tar aldrig ut extra avgifter; när kvoten är slut döljs blocket till månadens slut och kunderna fortsätter handla via den vanliga varukorgen och kassan.",
+  "faq.eyebrow":"Frågor och svar",
+  "faq.title":"Vanliga frågor",
+  "faq.q1":"Samlar appen in mina kunders uppgifter?",
+  "faq.a1":"Nej. Blocket frågar aldrig efter namn, telefonnummer, e-post eller adress. Kunderna anger dem i Shopifys kassa, i Shopifys eget formulär. Appen sparar bara ordernummer, belopp, valt erbjudande och leveransutfall för rapporterna.",
+  "faq.q2":"Ser beställningarna ut som vanligt i Shopify?",
+  "faq.a2":"Ja. Kunden lägger beställningen i Shopifys kassa och väljer betalning vid leverans; Codship skapar inga beställningar. De visas i din orderlista, i rapporterna och i orderhanteringen precis som alla andra beställningar.",
+  "faq.q3":"Syns postförskottsavgiften i kassans totalbelopp?",
+  "faq.a3":"Shopify låter inte appar ändra totalbeloppet i kassan. Codship lägger till avgiften på postförskottsbeställningen som en separat rad några sekunder efter att den har lagts; kunden ser avgiften i betalningsmetodens beskrivning och på tacksidan. Om du hellre vill kan du koppla postförskott till ett betalt fraktalternativ som du skapar i Shopify; då visas avgiften i kassan som frakt.",
+  "faq.q4":"Var väljer kunden betalning vid leverans?",
+  "faq.a4":"I Shopifys kassa. Du aktiverar den manuella betalningsmetoden ”Cash on Delivery (COD)” i butikens betalningsinställningar (Settings → Payments), och kunden väljer den i kassan. Codship tar inte emot några betalningar.",
+  "faq.q5":"Behöver jag kunna koda för att komma igång?",
+  "faq.a5":"Nej. Installera från App Store, ställ in erbjudandena i panelen och lägg till blocket på produktsidan i temaredigeraren. Panelen guidar dig genom stegen.",
+  "faq.q6":"Vad händer om jag når gränsen i mitt abonnemang?",
+  "faq.a6":"Med Growth månadsvis fortsätter beställningarna att komma in för $0.05 styck, högst $50 totalt. Pro har ingen ordergräns. Med Free och Growth årsvis döljs blocket till månadens slut och kunderna fortsätter via den vanliga varukorgen och kassan. Oavsett vilket går ingen försäljning förlorad.",
+  "faq.q7":"Finns det en gratis provperiod?",
+  "faq.a7":"Betalabonnemangen har ingen provperiod; i stället har Free-abonnemanget ingen tidsgräns och innehåller alla grundfunktioner upp till 60 beställningar i månaden. Uppgradera till Growth eller Pro i panelen när du är redo.",
+  "faq.q8":"Vilka språk stöds?",
+  "faq.a8":"Panelen finns på 36 språk; blocket som dina kunder ser finns också på 36, bland annat svenska, turkiska, hindi, indonesiska, malajiska, ryska, ungerska, kroatiska, slovakiska, slovenska och litauiska samt arabiska, urdu och hebreiska, som skrivs från höger till vänster.",
+  "faq.q9":"Hur säger jag upp?",
+  "faq.a9":"Avinstallera appen i din Shopify-admin. Shopify säger upp abonnemanget automatiskt; du behöver inte mejla och det finns ingen uppsägningstid.",
+  "close.title":"Få ut mer av varje beställning med postförskott",
+  "close.sub":"Gratis upp till 60 beställningar i månaden. Ingen startavgift, ingen kod; ditt orderflöde stannar i Shopify.",
+  "close.cta":"Installera gratis på Shopify",
+  "foot.tag":"Erbjudanden och merförsäljning med postförskott för Shopify-butiker.",
+  "foot.product":"Produkt",
+  "foot.feat":"Funktioner",
+  "foot.price":"Priser",
+  "foot.legal":"Juridiskt",
+  "foot.l1":"Integritetspolicy",
+  "foot.l2":"Personuppgiftsbiträdesavtal (DPA)",
+  "foot.l3":"Så behandlar vi uppgifter",
+  "foot.l4":"Begäran om uppgifter",
+  "foot.contact":"Kontakt",
+  "foot.copy":"© 2026 Codship. Inte ansluten till eller godkänd av Shopify Inc. Shopify är ett varumärke som tillhör Shopify Inc.",
+  "alt.blok":"Paketkort, kryssruta för tillägg och kassaknapp på produktsidan",
+  "alt.upsell":"Liveförhandsvisning av erbjudandefönstret: erbjudandet och det andra erbjudandet efter ett nej",
+  "alt.hediye":"Varukorgsgåva: före och efter beloppsgränsen",
+  "alt.tesekkur":"Specialerbjudande till beställningen på tacksidan",
+  "alt.ucret":"Inställningar för postförskottsavgift och förhandsvisning av tacksidan i panelen",
+  "alt.ucretOn":"Postförskottsavgift och belopp att betala på tacksidan",
+  "alt.kurallar":"Lista över regler som döljer postförskott",
+  "alt.analitik":"Analys: inkasserade pengar, leveransutfall, beställningar per dag",
+  "alt.kaynaklar":"Var beställningarna kommer ifrån: leveransgrad per källa",
+  "alt.whatsapp":"Knappen ”Bekräfta på WhatsApp” på tacksidan",
+  "alt.pano":"Codship-översikten: beställningar, inkasserat, intäkter från erbjudanden, leveransgrad",
+  "alt.abtest":"A/B-test: två versioner och vinnaren",
+  "serit":["Mängderbjudanden","Merförsäljning och downsell","Erbjudande på tacksidan","Postförskottsavgift","Dölj postförskott med regler","WhatsApp-bekräftelse","A/B-test","Rapport om leveransgrad","Serverhändelser för Meta och TikTok","36 språk"]
+};
+
+/* Basitleştirilmiş Çince (zh-CN, 05.12.2026; satıcıya "您", müşteri "顾客" — panel app/lib/i18n/zh-CN.ts gibi; anakara terimleri,
+   Geleneksel Çince ZH_TW ayrı sözlük, karakter dönüşümü değil). Anahtarlar HU ile aynı sırada; eksik anahtarda üretici durur.
+   Yazı: tam genişlik noktalama ，。：？！（）, tırnak “…” (panel zh-CN.ts ve blok json gibi). Latin harf/rakam ile Çince arasında
+   panel gibi boşluk ("Shopify 结账", "60 笔订单", "A/B 测试"); "/月", "/年" boşluksuz. Başlık ve kısa etiketlerde nokta yok.
+   Terim (app/lib/i18n/zh-CN.ts): cash on delivery → "货到付款"; COD ücreti → "货到付款手续费"; checkout → "结账" ("Shopify 结账");
+   thank-you page → "感谢页面"; bundle → "套装" ("套装卡片"); quantity offers → "数量优惠"; plan → "套餐" ("Free 套餐");
+   upsell → "追加销售"; downsell → "降级推荐"; order bump → "订单加购" (kutusu "加购复选框"); add-on ürün → "加购商品";
+   popup → "弹窗"; gift by cart value → "满额赠品"; hediye → "赠品"/"免费赠品"; uygulama paneli → "后台" (Shopify admin →
+   "Shopify 后台", panel gibi); tema düzenleyici → "主题编辑器"; app block → "应用区块"; blok → "区块"; teslim oranı → "签收率";
+   tahsil edilen → "已收款"; teklif geliri → "优惠收入"; geri sayım → "倒计时"; ilerleme çubuğu → "进度条"; etiket → "订单标签";
+   server-side event → "服务器端（转化）事件"; aşım ücreti → "超额费用"; canlı destek → "在线客服聊天"/"在线聊天支持";
+   öncelikli destek → "优先支持"; güven düzeyi → "置信度"; kazanan → "胜出版本"; gift card → "礼品卡"; koleksiyon → "产品系列";
+   varyant → "规格"; ülke → "国家/地区"; mağaza → "店铺"; ürün sayfası → "商品页面"; ad manager → "广告管理工具".
+   Free / Growth / Pro, Shopify, App Store, WhatsApp, Meta Conversions API, TikTok Events API, A/B çevrilmez.
+   faq.a4: brifing gereği Shopify ayar adı İngilizce (Settings → Payments) ve yöntem adı “Cash on Delivery (COD)” (panel zh-CN.ts
+   da bu yöntem adını kullanıyor); yerel "货到付款" adlı manuel yöntemi Codship'in tanıdığı İDDİA EDİLMEDİ.
+   int.lang / faq.a8: kendi dili listenin başında "简体和繁体中文" (blokta zh-CN ve zh-TW ikisi de var); faq.a8'de "土耳其语" yanında.
+   Yorum tarihleri "2026年11月16日"; ülke adları (土耳其, 英国) yorumların gerçek kaynağı, pazar anlatımı değil. Puan "5.0".
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/zh-CN.json (cod_form) ve
+   extensions/cod-thankyou/locales/zh-CN.json metinleri: demo.zaman = paket_timer "距优惠结束还剩"; upT = upsell_timer başı "优惠剩余";
+   h = headline; sub = subheadline (aynen); k1 = paket_one "1 件"; k2/k3 = label_units "2 件"/"3 件"; r1/r2/upR = label_save
+   "省 10%"/"省 18%"/"省 20%" (blokta "省" ile yüzde arasında düz boşluk, birebir); kazan/kazan2 = paket_saved'ın tutarsız kısmı
+   "省" (kelime tutardan ÖNCE okunur: "省 ¥70" — HU gibi .d-kazan .kz{order:-1} listesine eklenmeli); ek = bump_headline
+   kalıbında "一起加购护理包"; ekAlt = upsell_text ilk cümlesi (noktasız); ara = label_total; kargo = checkout_note ilk cümlesi
+   (= ozet_shipping + 。); btn = button_text; trust = trust_text; upH = upsell_headline ({discount} → 20%); upP = upsell_text;
+   upY/upN = upsell_accept/decline; coKapida = embed_kisa; coKapidaNot = ozet_trust ilk cümlesi + fee_later (Çincede cümleler
+   arası boşluk yok); tyUcret/tyToplam/tyBaslik = feeDefault/total/messageTitle; tyMetin = messageTextFee tutarlar çıkarılıp
+   ("{{total}}" yerine "应付总额"); waT/waP/waB = ty waTitle/waText/waButton.
+   Ücret adı: blok json'u (fee_label/fee_later), teşekkür json'u ve panel üçü de "货到付款手续费" (05.12'de blok json'u
+   "服务费"ten hizalandı); demoda coKapidaNot'ta da "手续费".
+   Tasarruf satırı = paket_summary "本单总优惠：{k}"; hediye çubuğu = gift_bar aynen, hediye "帆布袋" (tote bag), blok {gift}'ten
+   önce boşluk bıraktığı için "再买 ¥331 即可免费获得 帆布袋"; kazanınca gift_won "您已获得免费赠品 帆布袋". upsell ürünü "竹勺套装".
+   Kısaltma yapılmadı (Çince metinler zaten kısa); taşma olursa ilk aday demo.c3 "追加销售弹窗" → "追加弹窗".
+   Demo tutarları CNY: "¥" önde, boşluksuz, ondalıksız, virgül binlik ayırıcı. 1 adet ¥349; 2 adet 698 → 628 (tasarruf 70);
+   3 adet 1,047 → 859 (tasarruf 188); ek ürün 69; upsell 99 → 79; 货到付款手续费 10; hediye eşiği ¥680 (başta ¥331);
+   toplam 776, ödenecek 786. Plan fiyatları öbür diller gibi `$7.50`, `$21.00`, `$0.05`, `$50`; yüzde boşluksuz "25%", "95%". */
+const ZH_CN = {
+  "demo.zaman":"距优惠结束还剩",
+  "demo.hediye":"再买 ¥331 即可免费获得 帆布袋",
+  "fact.n4":"25%",
+  "nav.feat":"功能",
+  "nav.how":"使用方法",
+  "nav.price":"价格",
+  "nav.reviews":"评价",
+  "nav.faq":"常见问题",
+  "nav.cta":"免费安装",
+  "hero.badge":"已上架 Shopify App Store",
+  "hero.rating":"<b>5.0</b> · 4 条评价",
+  "hero.h1":"让每一位货到付款顾客，都<span class=\"vurgu\">下更大的订单</span>",
+  "hero.sub":"商品页面上的数量折扣、追加销售和免费赠品；成交后的货到付款手续费、隐藏货到付款的规则和 WhatsApp 订单确认。每笔订单仍通过 Shopify 原生结账完成。",
+  "hero.cta1":"在 Shopify 上免费安装",
+  "hero.cta2":"了解功能",
+  "hero.g1":"每月 60 笔订单以内免费",
+  "hero.g2":"无安装费",
+  "hero.g3":"顾客数据留在 Shopify 结账中",
+  "demo.c1":"数量优惠",
+  "demo.c2":"订单加购",
+  "demo.c3":"追加销售弹窗",
+  "demo.c4":"Shopify 结账",
+  "demo.c5":"手续费 + WhatsApp 确认",
+  "demo.h":"选择您的套装",
+  "demo.sub":"结账时可选择货到付款。",
+  "demo.k1":"1 件",
+  "demo.r1":"省 10%",
+  "demo.k2":"2 件",
+  "demo.kazan":"省",
+  "demo.r2":"省 18%",
+  "demo.k3":"3 件",
+  "demo.kazan2":"省",
+  "demo.ek":"一起加购护理包",
+  "demo.ekAlt":"本订单专享价格",
+  "demo.ara":"小计",
+  "demo.kargo":"运费在结账时计算。",
+  "demo.btn":"继续结账",
+  "demo.trust":"您将在结账时填写收货信息。",
+  "demo.upH":"再加一件，立减 20%",
+  "demo.upP":"本订单专享价格。一键加入购物车并前往结账。",
+  "demo.upT":"优惠剩余",
+  "demo.upU":"竹勺套装",
+  "demo.upR":"省 20%",
+  "demo.upY":"好的，加入",
+  "demo.upN":"不用了，去结账",
+  "demo.co":"Shopify 结账",
+  "demo.coIletisim":"联系方式",
+  "demo.coTeslimat":"配送",
+  "demo.coNot":"顾客在这里通过 Shopify 自己的表单填写信息。",
+  "demo.coOdeme":"付款",
+  "demo.coKart":"信用卡",
+  "demo.coKapida":"货到付款",
+  "demo.coKapidaNot":"您在收货时付款。货到付款手续费将计入您的订单。",
+  "demo.coToplam":"合计",
+  "demo.coBtn":"完成订单",
+  "demo.tyNo":"订单 #1042",
+  "demo.ty":"谢谢您！",
+  "demo.tyUcret":"货到付款手续费",
+  "demo.tyToplam":"送达时应付总额",
+  "demo.tyBaslik":"货到付款",
+  "demo.tyMetin":"此订单将在送达时付款。已加收货到付款手续费，请为快递员准备好应付总额。",
+  "demo.waT":"通过 WhatsApp 确认订单",
+  "demo.waP":"一键确认，我们即可尽快为您备货。",
+  "demo.waB":"通过 WhatsApp 确认",
+  "demo.a1":"商品页面",
+  "demo.a2":"追加销售",
+  "demo.a3":"结账",
+  "demo.a4":"感谢页面",
+  "fact.f1":"商品页区块支持的语言",
+  "fact.f2":"后台支持的语言",
+  "fact.f3":"Free 套餐每月订单数",
+  "fact.f4":"按年付费优惠",
+  "how.eyebrow":"使用方法",
+  "how.title":"三步上线，订单流程不变",
+  "how.sub":"Codship 不会取代您的结账。它在商品页面推销优惠，再把订单交给 Shopify。",
+  "how.s1t":"从 Shopify App Store 安装",
+  "how.s1p":"一键安装。每月 60 笔订单以内免费；付费套餐计入您的 Shopify 账单。",
+  "how.s2t":"设置您的优惠",
+  "how.s2p":"在后台设置数量档位、加购商品和追加销售弹窗；在主题编辑器中把区块添加到商品页面。无需写代码。",
+  "how.s3t":"订单在 Shopify 中完成",
+  "how.s3p":"顾客在 Shopify 结账中选择货到付款并下单。您可以在后台跟踪已签收的订单和已收款。",
+  "feat.eyebrow":"功能",
+  "feat.title":"货到付款店铺所需的一切，尽在一个应用",
+  "feat.sub":"顾客在商品页面选择优惠，在 Shopify 结账中完成购买。您能看到哪些活动带来的订单真正签收。",
+  "tab.t1":"数量优惠",
+  "tab.t2":"追加销售与降级推荐",
+  "tab.t3":"感谢页面",
+  "tab.t4":"货到付款手续费",
+  "tab.t5":"按规则隐藏",
+  "tab.t6":"分析与 A/B 测试",
+  "tab.t7":"WhatsApp 确认",
+  "tab.p1h":"让优惠一目了然的套装卡片",
+  "tab.p1p":"顾客可选择 1 件、2 件或 3 件，每张卡片都清楚标出折扣和可省金额。一个按钮即可将套装加入购物车并打开 Shopify 结账。",
+  "tab.p1b1":"阶梯数量折扣、折扣徽章和节省金额提示",
+  "tab.p1b2":"默认不勾选的加购复选框（订单加购） <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"套装免费赠品、倒计时和自定义颜色 <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"在前往结账的路上，再推荐一件商品",
+  "tab.p2p":"顾客点击结账按钮时，弹窗会推荐一件折扣商品。如果顾客拒绝，会出现第二个更便宜的优惠（降级推荐）。接受的商品会随同一购物车进入结账。",
+  "tab.p2b1":"倒计时与规格选择",
+  "tab.p2b2":"拒绝后的降级推荐",
+  "tab.p2b3":"满额赠品，附进度条",
+  "tab.p3h":"下单后的第二次机会，就在感谢页面",
+  "tab.p3p":"订单完成后，感谢页面会显示一个专属优惠。一键即可将商品加入同一订单，并随订单在送达时一并付款。",
+  "tab.p3b1":"加入同一订单，无需另行发货",
+  "tab.p3b2":"优惠倒计时",
+  "tab.p3b3":"货到付款手续费和应付总额在同一页面说明",
+  "tab.url3":"感谢页面",
+  "tab.p4h":"为未付款的货到付款订单收取手续费",
+  "tab.p4p":"设置固定金额或按比例的手续费。它只会加到以货到付款下单且尚未付款的订单上，绝不会加到在线付款的订单上。顾客会在感谢页面看到需要付给快递员的金额。",
+  "tab.p4b1":"订单总额超过您设定的金额时免手续费",
+  "tab.p4b2":"手续费显示在感谢页面和付款方式说明中",
+  "tab.p4b3":"可选：将货到付款与 Shopify 中的付费配送方式关联",
+  "tab.p5h":"在您不想提供的地方隐藏货到付款",
+  "tab.p5p":"根据购物车中的产品系列、订单总额、国家/地区、礼品卡或所选运费，在 Shopify 结账中隐藏货到付款。高风险订单在发生之前就被拦下。",
+  "tab.p5b1":"最低和最高订单总额",
+  "tab.p5b2":"商品、产品系列、国家/地区、折扣等",
+  "tab.p5b3":"规则在结账中运行，依托 Shopify 自己的基础设施",
+  "tab.p6h":"看到实际收到的钱，而不只是订单",
+  "tab.p6p":"广告管理工具统计的是订单；签收才告诉您钱是否真正到账。Codship 显示已签收、运输中、等待结果和拒收的订单、优惠收入，以及每笔订单来自哪个活动。",
+  "tab.p6b1":"按活动查看签收率和已收款",
+  "tab.p6b2":"对区块的两个版本进行 A/B 测试；置信度达到 95% 时判定胜出版本",
+  "tab.p6b3":"自动为货到付款订单添加订单标签",
+  "tab.p7h":"让顾客通过 WhatsApp 确认订单",
+  "tab.p7p":"货到付款的顾客会在感谢页面看到一个按钮。点击后会打开一条发往您店铺 WhatsApp 号码的预填消息，包含订单号、商品和货到时应付的金额。发送这条消息的顾客即已确认订单。",
+  "tab.p7b1":"更容易识别虚假订单",
+  "tab.p7b2":"消息和按钮文字由您设置",
+  "tab.p7b3":"包含在 Free 套餐中",
+  "tab.url7":"感谢页面",
+  "dash.eyebrow":"后台",
+  "dash.title":"看清哪些优惠真正带来收款",
+  "dash.sub":"已收款、优惠收入、已添加的货到付款手续费和签收率。后台支持 36 种语言。",
+  "dash.k1t":"顾客信息留在 Shopify",
+  "dash.k1p":"区块从不索取姓名、电话或地址。顾客在 Shopify 结账中填写这些信息；订单会作为普通的 Shopify 订单出现。",
+  "dash.k2t":"Meta 和 TikTok 服务器端事件",
+  "dash.k2p":"转化事件不仅从浏览器发送，也会从服务器发送，这样您的广告管理工具就不会漏掉订单。 <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"在线聊天支持",
+  "dash.k3p":"所有套餐均可在后台使用在线客服聊天，Pro 套餐另享优先支持。",
+  "int.eyebrow":"集成",
+  "int.title":"基于 Shopify 原生组件构建",
+  "int.sub":"主题、结账和感谢页面都属于 Shopify；Codship 接入其中，而不是取而代之。",
+  "int.e1t":"主题编辑器",
+  "int.e1p":"区块以应用区块的形式添加到商品页面，并沿用您主题的外观。",
+  "int.e2t":"Shopify 结账",
+  "int.e2p":"顾客信息和付款都留在 Shopify。货到付款规则在结账中运行，依托 Shopify 的基础设施。",
+  "int.e3t":"感谢页面",
+  "int.e3p":"手续费说明、加入订单的优惠和 WhatsApp 按钮都位于 Shopify 的感谢页面。",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"购买事件从服务器发送到 Meta。 <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"购买事件从服务器发送到 TikTok。 <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"顾客通过一条预填消息，向您店铺的 WhatsApp 号码确认订单。",
+  "int.lang":"区块以您店铺前台的语言显示（共 36 种语言，包括简体和繁体中文、印地语、印尼语、马来语、俄语、匈牙利语、克罗地亚语、斯洛伐克语、斯洛文尼亚语、立陶宛语，以及从右向左书写的阿拉伯语、乌尔都语和希伯来语）；后台支持 36 种语言。",
+  "rev.eyebrow":"评价",
+  "rev.title":"商家怎么说",
+  "rev.score":"<b>5.0</b> · Shopify App Store 上的 4 条评价",
+  "rev.five1":"5 分（满分 5 分）",
+  "rev.r1":"土耳其 · 2026年11月16日",
+  "rev.five2":"5 分（满分 5 分）",
+  "rev.r2":"英国 · 2026年11月14日",
+  "rev.five3":"5 分（满分 5 分）",
+  "rev.r3":"土耳其 · 2026年11月16日",
+  "rev.note":"评价按 Shopify App Store 上的原文展示（土耳其语）。",
+  "rev.link":"在 App Store 查看全部评价",
+  "price.eyebrow":"价格",
+  "price.title":"免费开始，成长后再升级",
+  "price.sub":"由 Shopify 以美元计费，计入您现有的 Shopify 账单。无安装费。",
+  "price.monthly":"按月",
+  "price.yearly":"按年",
+  "price.save":"节省 25%",
+  "price.p0name":"Free",
+  "price.p0q":"每月 60 笔订单",
+  "price.p0f1":"数量优惠和套装卡片",
+  "price.p0f2":"追加销售、降级推荐和感谢页面优惠",
+  "price.p0f3":"满额赠品",
+  "price.p0f4":"货到付款手续费和限制规则",
+  "price.p0f5":"WhatsApp 订单确认按钮",
+  "price.p0f6":"自动订单标签、付款状态",
+  "price.p0f7":"A/B 测试和在线聊天支持",
+  "price.cta0":"免费安装",
+  "price.badge":"适合成长中的店铺",
+  "price.mo":"/月",
+  "price.yr":"/年",
+  "price.eq1":"折合每月 $7.50",
+  "price.p1q":"每月 420 笔订单",
+  "price.p1f1":"包含 Free 的全部功能",
+  "price.p1f2":"订单加购（加购复选框）",
+  "price.p1f3":"套装免费赠品和自定义颜色",
+  "price.p1f4":"Meta 和 TikTok 服务器端事件",
+  "price.cta1":"安装并选择 Growth",
+  "price.mo2":"/月",
+  "price.yr2":"/年",
+  "price.eq2":"折合每月 $21.00",
+  "price.p2q":"无限订单",
+  "price.p2f1":"包含 Growth 的全部功能",
+  "price.p2f2":"无超额费用",
+  "price.p2f3":"优先支持",
+  "price.cta2":"安装并选择 Pro",
+  "price.note":"<b>超出每月上限时：</b>按月付费的 Growth 套餐中，超过 420 笔后的每笔订单收费 $0.05，每月最多 $50。Pro 套餐没有订单上限，也没有超额费用。Free 和按年付费的套餐从不收取超额费用；额度用完后，区块将隐藏至月底，顾客继续通过普通的购物车和结账购物。",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"常见问题",
+  "faq.q1":"应用会收集我的顾客信息吗？",
+  "faq.a1":"不会。区块从不索取姓名、电话、电子邮件或地址。顾客在 Shopify 结账中，通过 Shopify 自己的表单填写这些信息。应用只保存订单号、金额、所选优惠和配送结果，用于生成报告。",
+  "faq.q2":"订单在 Shopify 中看起来还正常吗？",
+  "faq.a2":"是的。顾客在 Shopify 结账中选择货到付款并下单；Codship 不会创建订单。这些订单会像其他订单一样出现在您的订单列表、报告和发货流程中。",
+  "faq.q3":"货到付款手续费会显示在结账总额中吗？",
+  "faq.a3":"Shopify 不允许应用更改结账总额。Codship 会在货到付款订单下单几秒后，将手续费作为单独一行添加到订单中；顾客可在付款方式说明和感谢页面看到手续费。如果您愿意，也可以将货到付款与您在 Shopify 中创建的付费配送方式关联，这样手续费会在结账中作为运费显示。",
+  "faq.q4":"在哪里选择货到付款？",
+  "faq.a4":"在 Shopify 结账中。您在店铺的付款设置（Settings → Payments）中开启手动付款方式“Cash on Delivery (COD)”，顾客即可在结账时选择。Codship 不收取任何款项。",
+  "faq.q5":"设置时需要写代码吗？",
+  "faq.a5":"不需要。从 App Store 安装，在后台设置优惠，然后在主题编辑器中把区块添加到商品页面。后台会一步步引导您完成。",
+  "faq.q6":"达到套餐上限会怎样？",
+  "faq.a6":"按月付费的 Growth 套餐中，订单会继续进来，每笔 $0.05，每月最多 $50。Pro 套餐没有订单上限。在 Free 和按年付费的 Growth 套餐中，区块将隐藏至月底，顾客继续使用普通的购物车和结账。无论哪种情况，都不会损失任何销售。",
+  "faq.q7":"有免费试用期吗？",
+  "faq.a7":"付费套餐没有试用期；不过 Free 套餐不限时间，每月 60 笔订单以内包含全部核心功能。准备好后，可在后台升级到 Growth 或 Pro。",
+  "faq.q8":"支持哪些语言？",
+  "faq.a8":"后台支持 36 种语言；顾客看到的区块也支持 36 种语言，包括简体和繁体中文、土耳其语、印地语、印尼语、马来语、俄语、匈牙利语、克罗地亚语、斯洛伐克语、斯洛文尼亚语、立陶宛语，以及从右向左书写的阿拉伯语、乌尔都语和希伯来语。",
+  "faq.q9":"如何取消？",
+  "faq.a9":"在 Shopify 后台卸载应用即可。Shopify 会自动取消订阅；无需发送邮件，也没有通知期。",
+  "close.title":"让每一笔货到付款订单带来更多收入",
+  "close.sub":"每月 60 笔订单以内免费。无安装费、无需代码；您的订单流程仍留在 Shopify。",
+  "close.cta":"在 Shopify 上免费安装",
+  "foot.tag":"为 Shopify 店铺提供货到付款优惠和追加销售。",
+  "foot.product":"产品",
+  "foot.feat":"功能",
+  "foot.price":"价格",
+  "foot.legal":"法律信息",
+  "foot.l1":"隐私政策",
+  "foot.l2":"数据处理附录（DPA）",
+  "foot.l3":"我们如何处理数据",
+  "foot.l4":"数据请求",
+  "foot.contact":"联系我们",
+  "foot.copy":"© 2026 Codship。与 Shopify Inc. 无关联，也未获其认可。Shopify 是 Shopify Inc. 的商标。",
+  "alt.blok":"商品页面上的套装卡片、加购复选框和结账按钮",
+  "alt.upsell":"追加销售弹窗的实时预览：优惠以及拒绝后的第二个优惠",
+  "alt.hediye":"满额赠品：达到门槛前后",
+  "alt.tesekkur":"感谢页面上针对该订单的专属优惠",
+  "alt.ucret":"后台中的货到付款手续费设置和感谢页面预览",
+  "alt.ucretOn":"感谢页面上的货到付款手续费和应付总额",
+  "alt.kurallar":"隐藏货到付款的规则列表",
+  "alt.analitik":"分析：已收款、配送结果、每日订单",
+  "alt.kaynaklar":"订单来源：按来源统计的签收率",
+  "alt.whatsapp":"感谢页面上的“通过 WhatsApp 确认”按钮",
+  "alt.pano":"Codship 概览：订单、已收款、优惠收入、签收率",
+  "alt.abtest":"A/B 测试：两个版本和胜出版本",
+  "serit":["数量优惠","追加销售与降级推荐","感谢页面优惠","货到付款手续费","按规则隐藏货到付款","WhatsApp 确认","A/B 测试","签收率报告","Meta 和 TikTok 服务器端事件","36 种语言"]
+};
+
+/* Geleneksel Çince (zh-TW, 05.12.2026; satıcıya "您", müşteri "顧客" — panel app/lib/i18n/zh-TW.ts gibi; Tayvan terimleri,
+   ZH_CN'nin karakter dönüşümü DEĞİL). Anahtarlar HU ile aynı sırada; eksik anahtarda üretici durur.
+   Yazı: tam genişlik noktalama ，。：？！（）, tırnak 「…」 (panel zh-TW.ts ve blok json gibi). Latin harf/rakam ile Çince arasında
+   panel gibi boşluk ("Shopify 結帳", "60 筆訂單", "A/B 測試"); "/月", "/年" boşluksuz. Başlık ve kısa etiketlerde nokta yok.
+   Terim (app/lib/i18n/zh-TW.ts): cash on delivery → "貨到付款"; COD ücreti → "貨到付款手續費"; checkout → "結帳" ("Shopify 結帳");
+   thank-you page → "感謝頁面"; bundle → "組合" ("組合卡片"); quantity offers → "數量優惠"; plan → "方案" ("Free 方案");
+   aylık/yıllık → "月繳"/"年繳"; upsell → "加購推薦"; downsell → "降級推薦"; order bump → "訂單加購" (kutusu "加購核取方塊");
+   popup → "彈出視窗"; gift by cart value → "滿額贈品"; hediye → "贈品"/"免費贈品"; uygulama → "應用程式"; uygulama paneli →
+   "後台"; Shopify admin → "Shopify 管理介面" (panel gibi); tema düzenleyici → "佈景主題編輯器"; app block → "應用程式區塊";
+   blok → "區塊"; teslim oranı → "簽收率"; tahsil edilen → "已收款"; teklif geliri → "優惠營收"; geri sayım → "倒數計時";
+   ilerleme çubuğu → "進度條"; etiket → "訂單標籤"; server-side event → "伺服器端（轉換）事件"; aşım ücreti → "超額費用";
+   canlı destek → "線上客服聊天"; öncelikli destek → "優先支援"; güven düzeyi → "信心水準"; kazanan → "勝出版本";
+   gift card → "禮品卡"; koleksiyon → "商品系列"; varyant → "規格"; ülke → "國家/地區"; mağaza → "商店"; ürün sayfası →
+   "商品頁面"; kargo seçeneği → "運送方式"; bağlamak → "連動"; ad manager → "廣告管理工具"; rapor → "報表".
+   Free / Growth / Pro, Shopify, App Store, WhatsApp, Meta Conversions API, TikTok Events API, A/B çevrilmez.
+   faq.a4: brifing gereği Shopify ayar adı İngilizce (Settings → Payments) ve yöntem adı 「Cash on Delivery (COD)」 (panel zh-TW.ts
+   da bu yöntem adını kullanıyor); yerel "貨到付款" adlı manuel yöntemi Codship'in tanıdığı İDDİA EDİLMEDİ.
+   int.lang / faq.a8: kendi dili listenin başında "繁體與簡體中文" (blokta zh-TW ve zh-CN ikisi de var); faq.a8'de "土耳其語" yanında.
+   Yorum tarihleri "2026年11月16日"; ülke adları (土耳其, 英國) yorumların gerçek kaynağı, pazar anlatımı değil. Puan "5.0".
+   Demo telefonundaki yazılar gerçek bloğun extensions/cod-form/locales/zh-TW.json (cod_form) ve
+   extensions/cod-thankyou/locales/zh-TW.json metinleri: demo.zaman = paket_timer "距優惠結束還有"; upT = upsell_timer başı "優惠剩餘";
+   h = headline; sub = subheadline (aynen); k1 = paket_one "1 件"; k2/k3 = label_units "2 件"/"3 件"; r1/r2/upR = label_save
+   "省 10%"/"省 18%"/"省 20%" (blokta "省" ile yüzde arasında düz boşluk, birebir); kazan/kazan2 = paket_saved'ın tutarsız kısmı
+   "省" (kelime tutardan ÖNCE okunur: "省 NT$298" — HU gibi .d-kazan .kz{order:-1} listesine eklenmeli); ek = bump_headline
+   kalıbında "一起加購護理包"; ekAlt = upsell_text ilk cümlesi (noktasız); ara = label_total; kargo = checkout_note ilk cümlesi;
+   btn = button_text; trust = trust_text; upH = upsell_headline ({discount} → 20%); upP = upsell_text; upY/upN = upsell_accept/
+   decline; coKapida = embed_kisa; coKapidaNot = ozet_trust ilk cümlesi + fee_later (Çincede cümleler arası boşluk yok);
+   coToplam = ozet_total "總計"; tyUcret/tyToplam/tyBaslik = feeDefault/total/messageTitle; tyMetin = messageTextFee tutarlar
+   çıkarılıp ("{{total}}" yerine "應付總額"); waT/waP/waB = ty waTitle/waText/waButton.
+   Tasarruf satırı = paket_summary "本筆訂單總優惠：{k}"; hediye çubuğu = gift_bar aynen, hediye "帆布袋" (tote bag), blok {gift}'ten
+   önce boşluk bıraktığı için "再買 NT$1,310 即可免費獲得 帆布袋"; kazanınca gift_won "您已獲得免費贈品 帆布袋". upsell ürünü
+   "竹製湯匙組". Kısaltma yapılmadı (Çince metinler zaten kısa); taşma olursa ilk aday demo.c3 "加購推薦彈出視窗" → "加購推薦視窗".
+   Demo tutarları TWD: "NT$" önde, boşluksuz, ondalıksız, virgül binlik ayırıcı. 1 adet NT$1,490; 2 adet 2,980 → 2,682 (tasarruf 298);
+   3 adet 4,470 → 3,665 (tasarruf 805); ek ürün 290; upsell 390 → 312; 貨到付款手續費 30; hediye eşiği NT$2,800 (başta NT$1,310);
+   toplam 3,284, ödenecek 3,314. Plan fiyatları öbür diller gibi `$7.50`, `$21.00`, `$0.05`, `$50`; yüzde boşluksuz "25%", "95%"
+   (panel yıllık indirimi "75 折" diye de yazıyor; sitede "節省 25%", panelin dash.news.3.title'ı gibi). */
+const ZH_TW = {
+  "demo.zaman":"距優惠結束還有",
+  "demo.hediye":"再買 NT$1,310 即可免費獲得 帆布袋",
+  "fact.n4":"25%",
+  "nav.feat":"功能",
+  "nav.how":"使用方式",
+  "nav.price":"價格",
+  "nav.reviews":"評價",
+  "nav.faq":"常見問題",
+  "nav.cta":"免費安裝",
+  "hero.badge":"已在 Shopify App Store 上架",
+  "hero.rating":"<b>5.0</b> · 4 則評價",
+  "hero.h1":"讓每一位貨到付款顧客，都<span class=\"vurgu\">下更大的訂單</span>",
+  "hero.sub":"商品頁面上的數量折扣、加購推薦和免費贈品；成交後的貨到付款手續費、隱藏貨到付款的規則和 WhatsApp 訂單確認。每筆訂單仍透過 Shopify 原生結帳完成。",
+  "hero.cta1":"在 Shopify 上免費安裝",
+  "hero.cta2":"了解功能",
+  "hero.g1":"每月 60 筆訂單內免費",
+  "hero.g2":"無安裝費",
+  "hero.g3":"顧客資料留在 Shopify 結帳中",
+  "demo.c1":"數量優惠",
+  "demo.c2":"訂單加購",
+  "demo.c3":"加購推薦彈出視窗",
+  "demo.c4":"Shopify 結帳",
+  "demo.c5":"手續費 + WhatsApp 確認",
+  "demo.h":"選擇您的組合",
+  "demo.sub":"結帳時可選擇貨到付款。",
+  "demo.k1":"1 件",
+  "demo.r1":"省 10%",
+  "demo.k2":"2 件",
+  "demo.kazan":"省",
+  "demo.r2":"省 18%",
+  "demo.k3":"3 件",
+  "demo.kazan2":"省",
+  "demo.ek":"一起加購護理包",
+  "demo.ekAlt":"本訂單專屬價格",
+  "demo.ara":"小計",
+  "demo.kargo":"運費會在結帳時計算。",
+  "demo.btn":"繼續結帳",
+  "demo.trust":"您會在結帳時填寫收件資訊。",
+  "demo.upH":"再加一件，現折 20%",
+  "demo.upP":"本訂單專屬價格。一鍵加入購物車並前往結帳。",
+  "demo.upT":"優惠剩餘",
+  "demo.upU":"竹製湯匙組",
+  "demo.upR":"省 20%",
+  "demo.upY":"好，加入",
+  "demo.upN":"不用了，前往結帳",
+  "demo.co":"Shopify 結帳",
+  "demo.coIletisim":"聯絡資訊",
+  "demo.coTeslimat":"配送",
+  "demo.coNot":"顧客在這裡透過 Shopify 自己的表單填寫資料。",
+  "demo.coOdeme":"付款",
+  "demo.coKart":"信用卡",
+  "demo.coKapida":"貨到付款",
+  "demo.coKapidaNot":"您於收貨時付款。貨到付款手續費將加入您的訂單。",
+  "demo.coToplam":"總計",
+  "demo.coBtn":"完成訂單",
+  "demo.tyNo":"訂單 #1042",
+  "demo.ty":"謝謝您！",
+  "demo.tyUcret":"貨到付款手續費",
+  "demo.tyToplam":"送達時應付總額",
+  "demo.tyBaslik":"貨到付款",
+  "demo.tyMetin":"此訂單將於送達時付款。已加收貨到付款手續費，請為配送人員準備好應付總額。",
+  "demo.waT":"透過 WhatsApp 確認訂單",
+  "demo.waP":"一鍵確認，我們即可盡快為您備貨。",
+  "demo.waB":"透過 WhatsApp 確認",
+  "demo.a1":"商品頁面",
+  "demo.a2":"加購推薦",
+  "demo.a3":"結帳",
+  "demo.a4":"感謝頁面",
+  "fact.f1":"商品頁區塊支援的語言",
+  "fact.f2":"後台支援的語言",
+  "fact.f3":"Free 方案每月訂單數",
+  "fact.f4":"年繳優惠",
+  "how.eyebrow":"使用方式",
+  "how.title":"三步驟上線，訂單流程不變",
+  "how.sub":"Codship 不會取代您的結帳。它在商品頁面推銷優惠，再把訂單交給 Shopify。",
+  "how.s1t":"從 Shopify App Store 安裝",
+  "how.s1p":"一鍵安裝。每月 60 筆訂單內免費；付費方案會併入您的 Shopify 帳單。",
+  "how.s2t":"設定您的優惠",
+  "how.s2p":"在後台設定數量級距、加購商品和加購推薦彈出視窗；在佈景主題編輯器中將區塊新增到商品頁面。不需要寫程式。",
+  "how.s3t":"訂單在 Shopify 中完成",
+  "how.s3p":"顧客在 Shopify 結帳時選擇貨到付款並下單。您可以在後台追蹤已簽收的訂單和已收款。",
+  "feat.eyebrow":"功能",
+  "feat.title":"貨到付款商店需要的一切，都在一個應用程式裡",
+  "feat.sub":"顧客在商品頁面選擇優惠，並在 Shopify 結帳完成購買。您能看到哪些活動帶來真正簽收的訂單。",
+  "tab.t1":"數量優惠",
+  "tab.t2":"加購與降級推薦",
+  "tab.t3":"感謝頁面",
+  "tab.t4":"貨到付款手續費",
+  "tab.t5":"依規則隱藏",
+  "tab.t6":"分析與 A/B 測試",
+  "tab.t7":"WhatsApp 確認",
+  "tab.p1h":"讓優惠一目了然的組合卡片",
+  "tab.p1p":"顧客可選擇 1 件、2 件或 3 件，每張卡片都清楚標示折扣和可省金額。一個按鈕就能將組合加入購物車並開啟 Shopify 結帳。",
+  "tab.p1b1":"依數量分級的折扣、折扣標章和節省金額說明",
+  "tab.p1b2":"預設不勾選的加購核取方塊（訂單加購） <span class=\"plan-etiket\">Growth</span>",
+  "tab.p1b3":"組合免費贈品、倒數計時和自訂顏色 <span class=\"plan-etiket\">Growth</span>",
+  "tab.p2h":"在前往結帳的路上，再推薦一件商品",
+  "tab.p2p":"顧客點擊結帳按鈕時，彈出視窗會推薦一件折扣商品。如果顧客拒絕，會出現第二個更便宜的優惠（降級推薦）。接受的商品會隨同一個購物車進入結帳。",
+  "tab.p2b1":"倒數計時與規格選擇",
+  "tab.p2b2":"拒絕後的降級推薦",
+  "tab.p2b3":"滿額贈品，附進度條",
+  "tab.p3h":"下單後的第二次機會，就在感謝頁面",
+  "tab.p3p":"訂單成立後，感謝頁面會顯示一個專屬優惠。一鍵即可將商品加入同一筆訂單，並與訂單一起於送達時付款。",
+  "tab.p3b1":"加入同一筆訂單，不必另外出貨",
+  "tab.p3b2":"優惠倒數計時",
+  "tab.p3b3":"貨到付款手續費和應付總額在同一頁說明",
+  "tab.url3":"感謝頁面",
+  "tab.p4h":"為未付款的貨到付款訂單收取手續費",
+  "tab.p4p":"設定固定金額或百分比手續費。只會加到以貨到付款下單且尚未付款的訂單，絕不會加到線上付款的訂單。顧客會在感謝頁面看到要付給配送人員的金額。",
+  "tab.p4b1":"訂單總額超過您設定的金額時免手續費",
+  "tab.p4b2":"手續費會顯示在感謝頁面和付款方式說明中",
+  "tab.p4b3":"可選擇將貨到付款與 Shopify 中的付費運送方式連動",
+  "tab.p5h":"在您不想提供的地方隱藏貨到付款",
+  "tab.p5p":"依購物車中的商品系列、訂單總額、國家/地區、禮品卡或所選運費，在 Shopify 結帳中隱藏貨到付款。高風險訂單在發生前就會被擋下。",
+  "tab.p5b1":"最低與最高訂單總額",
+  "tab.p5b2":"商品、商品系列、國家/地區、折扣等",
+  "tab.p5b3":"規則在結帳中執行，運行於 Shopify 自己的基礎架構",
+  "tab.p6h":"看到實際收到的錢，而不只是訂單",
+  "tab.p6p":"廣告管理工具計算的是訂單；簽收才告訴您錢是否真的入帳。Codship 會顯示已簽收、運送中、等待結果和拒收的訂單、優惠營收，以及每筆訂單來自哪個活動。",
+  "tab.p6b1":"依活動查看簽收率和已收款",
+  "tab.p6b2":"對區塊的兩個版本進行 A/B 測試；信心水準達 95% 時判定勝出版本",
+  "tab.p6b3":"自動為貨到付款訂單加上訂單標籤",
+  "tab.p7h":"讓顧客透過 WhatsApp 確認訂單",
+  "tab.p7p":"貨到付款的顧客會在感謝頁面看到一個按鈕。點擊後會開啟一則傳送到您商店 WhatsApp 號碼的預填訊息，包含訂單編號、商品和送達時應付的金額。傳送這則訊息的顧客就已確認訂單。",
+  "tab.p7b1":"更容易辨識假訂單",
+  "tab.p7b2":"訊息和按鈕文字由您設定",
+  "tab.p7b3":"包含在 Free 方案中",
+  "tab.url7":"感謝頁面",
+  "dash.eyebrow":"後台",
+  "dash.title":"看清哪些優惠真正帶來收款",
+  "dash.sub":"已收款、優惠營收、已新增的貨到付款手續費和簽收率。後台支援 36 種語言。",
+  "dash.k1t":"顧客資料留在 Shopify",
+  "dash.k1p":"區塊從不要求姓名、電話或地址。顧客在 Shopify 結帳時填寫這些資料；訂單會以一般 Shopify 訂單的形式出現。",
+  "dash.k2t":"Meta 和 TikTok 伺服器端事件",
+  "dash.k2p":"轉換事件不只從瀏覽器傳送，也會從伺服器傳送，讓您的廣告管理工具不會漏掉訂單。 <span class=\"plan-etiket\">Growth</span>",
+  "dash.k3t":"線上客服聊天",
+  "dash.k3p":"所有方案都能在後台使用線上客服聊天，Pro 方案另享優先支援。",
+  "int.eyebrow":"整合",
+  "int.title":"以 Shopify 原生元件打造",
+  "int.sub":"佈景主題、結帳和感謝頁面都屬於 Shopify；Codship 接入其中，而不是取而代之。",
+  "int.e1t":"佈景主題編輯器",
+  "int.e1p":"區塊以應用程式區塊的形式新增到商品頁面，並沿用您佈景主題的外觀。",
+  "int.e2t":"Shopify 結帳",
+  "int.e2p":"顧客資料和付款都留在 Shopify。貨到付款規則在結帳中執行，運行於 Shopify 的基礎架構。",
+  "int.e3t":"感謝頁面",
+  "int.e3p":"手續費說明、加入訂單的優惠和 WhatsApp 按鈕都位於 Shopify 的感謝頁面。",
+  "int.e4t":"Meta Conversions API",
+  "int.e4p":"購買事件從伺服器傳送到 Meta。 <span class=\"plan-etiket\">Growth</span>",
+  "int.e5t":"TikTok Events API",
+  "int.e5p":"購買事件從伺服器傳送到 TikTok。 <span class=\"plan-etiket\">Growth</span>",
+  "int.e6t":"WhatsApp",
+  "int.e6p":"顧客透過一則預填訊息，向您商店的 WhatsApp 號碼確認訂單。",
+  "int.lang":"區塊會以您商店前台的語言顯示（共 36 種語言，包括繁體與簡體中文、印地語、印尼語、馬來語、俄語、匈牙利語、克羅埃西亞語、斯洛伐克語、斯洛維尼亞語、立陶宛語，以及由右至左書寫的阿拉伯語、烏爾都語和希伯來語）；後台支援 36 種語言。",
+  "rev.eyebrow":"評價",
+  "rev.title":"商家怎麼說",
+  "rev.score":"<b>5.0</b> · Shopify App Store 上的 4 則評價",
+  "rev.five1":"5 分（滿分 5 分）",
+  "rev.r1":"土耳其 · 2026年11月16日",
+  "rev.five2":"5 分（滿分 5 分）",
+  "rev.r2":"英國 · 2026年11月14日",
+  "rev.five3":"5 分（滿分 5 分）",
+  "rev.r3":"土耳其 · 2026年11月16日",
+  "rev.note":"評價依 Shopify App Store 上的原文呈現（土耳其語）。",
+  "rev.link":"在 App Store 查看所有評價",
+  "price.eyebrow":"價格",
+  "price.title":"免費開始，成長後再升級",
+  "price.sub":"由 Shopify 以美元計費，併入您現有的 Shopify 帳單。無安裝費。",
+  "price.monthly":"月繳",
+  "price.yearly":"年繳",
+  "price.save":"節省 25%",
+  "price.p0name":"Free",
+  "price.p0q":"每月 60 筆訂單",
+  "price.p0f1":"數量優惠和組合卡片",
+  "price.p0f2":"加購推薦、降級推薦和感謝頁面優惠",
+  "price.p0f3":"滿額贈品",
+  "price.p0f4":"貨到付款手續費和限制規則",
+  "price.p0f5":"WhatsApp 訂單確認按鈕",
+  "price.p0f6":"自動訂單標籤、付款狀態",
+  "price.p0f7":"A/B 測試和線上客服聊天",
+  "price.cta0":"免費安裝",
+  "price.badge":"適合成長中的商店",
+  "price.mo":"/月",
+  "price.yr":"/年",
+  "price.eq1":"相當於每月 $7.50",
+  "price.p1q":"每月 420 筆訂單",
+  "price.p1f1":"包含 Free 的所有功能",
+  "price.p1f2":"訂單加購（加購核取方塊）",
+  "price.p1f3":"組合免費贈品和自訂顏色",
+  "price.p1f4":"Meta 和 TikTok 伺服器端事件",
+  "price.cta1":"安裝並選擇 Growth",
+  "price.mo2":"/月",
+  "price.yr2":"/年",
+  "price.eq2":"相當於每月 $21.00",
+  "price.p2q":"訂單數量無上限",
+  "price.p2f1":"包含 Growth 的所有功能",
+  "price.p2f2":"無超額費用",
+  "price.p2f3":"優先支援",
+  "price.cta2":"安裝並選擇 Pro",
+  "price.note":"<b>超過每月上限時：</b>月繳的 Growth 方案中，超過 420 筆後每筆訂單收費 $0.05，每月最多 $50。Pro 方案沒有訂單上限，也沒有超額費用。Free 和年繳方案從不收取超額費用；額度用完後，區塊會隱藏至月底，顧客可繼續透過一般購物車和結帳購物。",
+  "faq.eyebrow":"FAQ",
+  "faq.title":"常見問題",
+  "faq.q1":"應用程式會收集我的顧客資料嗎？",
+  "faq.a1":"不會。區塊從不要求姓名、電話、電子郵件或地址。顧客是在 Shopify 結帳中，透過 Shopify 自己的表單填寫這些資料。應用程式只保留訂單編號、金額、所選優惠和配送結果，用於產生報表。",
+  "faq.q2":"訂單在 Shopify 中看起來還正常嗎？",
+  "faq.a2":"是的。顧客在 Shopify 結帳時選擇貨到付款並下單；Codship 不會建立訂單。這些訂單會像其他訂單一樣出現在您的訂單清單、報表和出貨流程中。",
+  "faq.q3":"貨到付款手續費會顯示在結帳總額中嗎？",
+  "faq.a3":"Shopify 不允許應用程式變更結帳總額。Codship 會在貨到付款訂單成立幾秒後，將手續費以單獨一行加入訂單；顧客可在付款方式說明和感謝頁面看到手續費。如果您偏好，也可以將貨到付款與您在 Shopify 中建立的付費運送方式連動，手續費就會在結帳中以運費顯示。",
+  "faq.q4":"在哪裡選擇貨到付款？",
+  "faq.a4":"在 Shopify 結帳中。您在商店的付款設定（Settings → Payments）中啟用手動付款方式「Cash on Delivery (COD)」，顧客就能在結帳時選擇。Codship 不會收取任何款項。",
+  "faq.q5":"設定時需要寫程式嗎？",
+  "faq.a5":"不需要。從 App Store 安裝，在後台設定優惠，再透過佈景主題編輯器將區塊新增到商品頁面。後台會逐步引導您完成。",
+  "faq.q6":"達到方案上限會怎樣？",
+  "faq.a6":"月繳的 Growth 方案中，訂單會繼續進來，每筆 $0.05，每月最多 $50。Pro 方案沒有訂單上限。在 Free 和年繳的 Growth 方案中，區塊會隱藏至月底，顧客可繼續使用一般購物車和結帳。無論哪種情況，都不會損失任何銷售。",
+  "faq.q7":"有免費試用期嗎？",
+  "faq.a7":"付費方案沒有試用期；不過 Free 方案沒有時間限制，每月 60 筆訂單內包含所有核心功能。準備好時，可在後台升級到 Growth 或 Pro。",
+  "faq.q8":"支援哪些語言？",
+  "faq.a8":"後台支援 36 種語言；顧客看到的區塊也支援 36 種語言，包括繁體與簡體中文、土耳其語、印地語、印尼語、馬來語、俄語、匈牙利語、克羅埃西亞語、斯洛伐克語、斯洛維尼亞語、立陶宛語，以及由右至左書寫的阿拉伯語、烏爾都語和希伯來語。",
+  "faq.q9":"如何取消？",
+  "faq.a9":"在 Shopify 管理介面解除安裝應用程式即可。Shopify 會自動取消訂閱；不需寄送電子郵件，也沒有預告期。",
+  "close.title":"讓每一筆貨到付款訂單帶來更多收入",
+  "close.sub":"每月 60 筆訂單內免費。無安裝費、不需寫程式；您的訂單流程仍留在 Shopify。",
+  "close.cta":"在 Shopify 上免費安裝",
+  "foot.tag":"為 Shopify 商店提供貨到付款優惠和加購推薦。",
+  "foot.product":"產品",
+  "foot.feat":"功能",
+  "foot.price":"價格",
+  "foot.legal":"法律資訊",
+  "foot.l1":"隱私權政策",
+  "foot.l2":"資料處理附錄（DPA）",
+  "foot.l3":"我們如何處理資料",
+  "foot.l4":"資料請求",
+  "foot.contact":"聯絡我們",
+  "foot.copy":"© 2026 Codship。與 Shopify Inc. 無關聯，亦未獲其背書。Shopify 是 Shopify Inc. 的商標。",
+  "alt.blok":"商品頁面上的組合卡片、加購核取方塊和結帳按鈕",
+  "alt.upsell":"加購推薦彈出視窗的即時預覽：優惠以及拒絕後的第二個優惠",
+  "alt.hediye":"滿額贈品：達到門檻前後",
+  "alt.tesekkur":"感謝頁面上針對該訂單的專屬優惠",
+  "alt.ucret":"後台中的貨到付款手續費設定和感謝頁面預覽",
+  "alt.ucretOn":"感謝頁面上的貨到付款手續費和應付總額",
+  "alt.kurallar":"隱藏貨到付款的規則清單",
+  "alt.analitik":"分析：已收款、配送結果、每日訂單",
+  "alt.kaynaklar":"訂單來源：依來源統計的簽收率",
+  "alt.whatsapp":"感謝頁面上的「透過 WhatsApp 確認」按鈕",
+  "alt.pano":"Codship 總覽：訂單、已收款、優惠營收、簽收率",
+  "alt.abtest":"A/B 測試：兩個版本和勝出版本",
+  "serit":["數量優惠","加購與降級推薦","感謝頁面優惠","貨到付款手續費","依規則隱藏貨到付款","WhatsApp 確認","A/B 測試","簽收率報表","Meta 和 TikTok 伺服器端事件","36 種語言"]
+};
+
 const MAGAZA = "https://apps.shopify.com/codship-cod-form-upsells";
 
 /* Sayfanın kendi dili HTML'de yazılı: kök sayfa (index.html) İngilizce,
    tr/index.html Türkçe, es/index.html İspanyolca, fr/index.html Fransızca,
    it/index.html İtalyanca, de/index.html Almanca, pl/index.html Lehçe, pt-br/index.html
    Brezilya Portekizcesi, pt-pt/index.html Avrupa Portekizcesi, nl/index.html Felemenkçe, cs/index.html Çekçe, vi/index.html Vietnamca, th/index.html Tayca, ja/index.html Japonca, ko/index.html Korece, ar/index.html Arapça (sağdan sola), ro/index.html Romence, el/index.html Yunanca, bg/index.html Bulgarca, ur/index.html Urduca (sağdan sola), hi/index.html Hintçe, id/index.html Endonezce, ms/index.html Malayca, ru/index.html Rusça, hu/index.html Macarca, hr/index.html Hırvatça, sk/index.html Slovakça,
-   sl/index.html Slovence, lt/index.html Litvanca, he/index.html İbranice (sağdan sola). Dil sayfaları
+   sl/index.html Slovence, lt/index.html Litvanca, he/index.html İbranice (sağdan sola), da/index.html Danca, fi/index.html Fince,
+   nb/index.html Norveççe (Bokmål), sv/index.html İsveççe, zh-cn/index.html Basitleştirilmiş Çince, zh-tw/index.html Geleneksel Çince. Dil sayfaları
    elle yazılmaz; bu dosyadan `node scripts/site-dil-sayfa.mjs` ile üretilir (README).
-   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA, KO, AR, RO, EL, BG, UR, HI, ID, MS, RU, HU, HR, SK, SL, LT ve HE sözlükleri
+   Öbür dillerin metni sözlükten gelir: TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA, KO, AR, RO, EL, BG, UR, HI, ID, MS, RU, HU, HR, SK, SL, LT, HE, DA, FI, NB, SV, ZH_CN ve ZH_TW sözlükleri
    yukarıda; dil sayfalarında İngilizce metin üretici tarafından
    EN_HAZIR'a gömülür. Dil anahtarı klasör adıyla aynı, küçük harf ("pt-br");
    <html lang>, hreflang ve App Store ?locale= için BCP 47 yazımı ("pt-BR") LANG_KOD'dan. */
-const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs", "vi", "th", "ja", "ko", "ar", "ro", "el", "bg", "ur", "hi", "id", "ms", "ru", "hu", "hr", "sk", "sl", "lt", "he"];
+const DILLER = ["tr", "en", "es", "fr", "it", "de", "pl", "pt-br", "pt-pt", "nl", "cs", "vi", "th", "ja", "ko", "ar", "ro", "el", "bg", "ur", "hi", "id", "ms", "ru", "hu", "hr", "sk", "sl", "lt", "he", "da", "fi", "nb", "sv", "zh-cn", "zh-tw"];
 /* Sağdan sola yazılan diller: <html dir="rtl"> (CSS'teki "sağdan sola" bölümü bununla çalışır). */
 const RTL_DILLER = ["ar", "ur", "he"];
-const LANG_KOD = { "pt-br": "pt-BR", "pt-pt": "pt-PT" };
+const LANG_KOD = { "pt-br": "pt-BR", "pt-pt": "pt-PT", "zh-cn": "zh-CN", "zh-tw": "zh-TW" };
 const langKod = d => LANG_KOD[d] || d;
 /* Dil seçicideki kısa kod (görünen hap). */
 const DIL_ETIKET = { "pt-br": "PT-BR", "pt-pt": "PT-PT" };
@@ -9387,8 +11154,8 @@ const EN_HAZIR = {"nav.feat":"Features","nav.how":"How it works","nav.price":"Pr
 const TOPLANAN = {};
 document.querySelectorAll("[data-t]").forEach(el => { TOPLANAN[el.dataset.t] = el.innerHTML; });
 document.querySelectorAll("[data-alt]").forEach(el => { TOPLANAN[el.dataset.alt] = el.alt; });
-const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS, vi: VI, th: TH, ja: JA, ko: KO, ar: AR, ro: RO, el: EL, bg: BG, ur: UR, hi: HI, id: ID, ms: MS, ru: RU, hu: HU, hr: HR, sk: SK, sl: SL, lt: LT, he: HE };
-const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit, vi: VI.serit, th: TH.serit, ja: JA.serit, ko: KO.serit, ar: AR.serit, ro: RO.serit, el: EL.serit, bg: BG.serit, ur: UR.serit, hi: HI.serit, id: ID.serit, ms: MS.serit, ru: RU.serit, hu: HU.serit, hr: HR.serit, sk: SK.serit, sl: SL.serit, lt: LT.serit, he: HE.serit };
+const SOZLUK = { tr: TR, en: EN_HAZIR || TOPLANAN, es: ES, fr: FR, it: IT, de: DE, pl: PL, "pt-br": PT_BR, "pt-pt": PT_PT, nl: NL, cs: CS, vi: VI, th: TH, ja: JA, ko: KO, ar: AR, ro: RO, el: EL, bg: BG, ur: UR, hi: HI, id: ID, ms: MS, ru: RU, hu: HU, hr: HR, sk: SK, sl: SL, lt: LT, he: HE, da: DA, fi: FI, nb: NB, sv: SV, "zh-cn": ZH_CN, "zh-tw": ZH_TW };
+const SERIT = { tr: TR.serit, en: SERIT_EN, es: ES.serit, fr: FR.serit, it: IT.serit, de: DE.serit, pl: PL.serit, "pt-br": PT_BR.serit, "pt-pt": PT_PT.serit, nl: NL.serit, cs: CS.serit, vi: VI.serit, th: TH.serit, ja: JA.serit, ko: KO.serit, ar: AR.serit, ro: RO.serit, el: EL.serit, bg: BG.serit, ur: UR.serit, hi: HI.serit, id: ID.serit, ms: MS.serit, ru: RU.serit, hu: HU.serit, hr: HR.serit, sk: SK.serit, sl: SL.serit, lt: LT.serit, he: HE.serit, da: DA.serit, fi: FI.serit, nb: NB.serit, sv: SV.serit, "zh-cn": ZH_CN.serit, "zh-tw": ZH_TW.serit };
 
 const SAYFA_BASLIK = {
   en: "Codship — COD fees, quantity offers and upsells for Shopify",
@@ -9420,7 +11187,13 @@ const SAYFA_BASLIK = {
   sk: "Codship — Dobierka v Shopify: množstevné zľavy a doplnkové ponuky",
   sl: "Codship — Plačilo po povzetju v Shopifyju: količinski popusti in dodatne ponudbe",
   lt: "Codship — Išperkamasis mokestis Shopify: kiekio pasiūlymai ir papildomi pasiūlymai",
-  he: "Codship — תשלום במזומן לשליח ב-Shopify: מבצעי כמות והצעות נוספות"
+  he: "Codship — תשלום במזומן לשליח ב-Shopify: מבצעי כמות והצעות נוספות",
+  da: "Codship — Efterkrav på Shopify: mængdetilbud og upsells",
+  fi: "Codship — Postiennakko Shopifyssa: määräalennukset ja upsellit",
+  nb: "Codship — Betaling ved levering på Shopify: mengdetilbud og mersalg",
+  sv: "Codship — Postförskott på Shopify: mängderbjudanden och merförsäljning",
+  "zh-cn": "Codship — Shopify 货到付款：数量优惠和追加销售",
+  "zh-tw": "Codship — Shopify 貨到付款：數量優惠與加購推薦"
 };
 
 /* ── demo tutarları ─────────────────────────────────────────
@@ -9477,6 +11250,20 @@ const SAYFA_BASLIK = {
    İbranicede ILS: "₪" önde, boşluksuz, Batı rakamı, ondalıksız (₪149; İsrail mağazalarındaki yazım, rakam kısmı
    Intl.NumberFormat("he-IL")); rakamlar İngilizce demonun oranlarıyla (1 adet 149, 2 adet 298 → 268, 3 adet 447 × 0,82 = 366,54 → 367,
    ek ürün 29, upsell 39 → 31, עמלת תשלום לשליח 15, hediye eşiği ₪280, başta "₪131").
+   Dancada DKK: Intl.NumberFormat("da-DK") rakamı (nokta binlik ayırıcı, ondalıksız) + bölünmez boşluk + "kr." (499 kr., 1.046 kr.;
+   da-DK para biçimiyle aynı yazım); rakamlar İngilizce demonun oranlarıyla (1 adet 499, 2 adet 998 → 898, 3 adet 1.497 × 0,82 = 1.227,54
+   → 1.228, ek ürün 69, upsell 99 → 79, efterkravsgebyr 29, hediye eşiği 950 kr., başta "451 kr.").
+   Fincede EUR: İngilizceyle aynı rakamlar, virgül ondalık, € sonda ve bölünmez boşlukla (69,99 €; fi-FI para biçimi), hediye eşiği 130 €.
+   Norveççede NOK ve İsveççede SEK: nb-NO / sv-SE rakamı (bölünmez boşluk binlik ayırıcı, ondalıksız) + bölünmez boşluk + "kr" (iki dilin
+   Intl para biçimi de "kr"yi sona koyar): nb 1 adet 699, 2 adet 1 398 → 1 258, 3 adet 2 097 × 0,82 = 1 719,54 → 1 720, ek ürün 99, upsell
+   149 → 119, oppkravsgebyr 49, hediye eşiği 1 300 kr (başta "601 kr"); sv 1 adet 649, 2 adet 1 298 → 1 168, 3 adet 1 947 × 0,82 = 1 596,54
+   → 1 597, ek ürün 99, upsell 149 → 119, postförskottsavgift 49, hediye eşiği 1 200 kr (başta "551 kr").
+   Basitleştirilmiş Çincede CNY: "¥" önde, boşluksuz, ondalıksız, virgül binlik ayırıcı (¥349; Çin e-ticaretindeki yazım, rakam kısmı
+   Intl.NumberFormat("zh-CN")); 1 adet 349, 2 adet 698 → 628, 3 adet 1,047 × 0,82 = 858,54 → 859, ek ürün 69, upsell 99 → 79, 货到付款手续费 10,
+   hediye eşiği ¥680 (başta "¥331"). Geleneksel Çincede TWD: "NT$" önde, boşluksuz, ondalıksız, virgül binlik ayırıcı (NT$1,490; Tayvan
+   mağazalarındaki yazım, rakam kısmı Intl.NumberFormat("zh-TW")); 1 adet 1,490, 2 adet 2,980 → 2,682, 3 adet 4,470 × 0,82 = 3,665,4 → 3,665,
+   ek ürün 290, upsell 390 → 312, 貨到付款手續費 30, hediye eşiği NT$2,800 (başta "NT$1,310"). Altı dilde de hiçbir tutar on binin yazımını
+   alt dizi olarak içermiyor (test-planlar-3 yasağı).
    Hesaplar: 2 adet %10, 3 adet %18 indirim, upsell %20. */
 const TUTAR = {
   tr:{p0:699.90,p1:1259.82,o1:1399.80,s1:139.98,p2:1721.75,o2:2099.70,s2:377.95,ek:99.90,up:119.20,upo:149.00,ucret:150.00},
@@ -9510,6 +11297,12 @@ TUTAR.sk = { ...TUTAR.en };
 TUTAR.sl = { ...TUTAR.en };
 TUTAR.lt = { ...TUTAR.en };
 TUTAR.he = {p0:149,p1:268,o1:298,s1:30,p2:367,o2:447,s2:80,ek:29,up:31,upo:39,ucret:15};
+TUTAR.da = {p0:499,p1:898,o1:998,s1:100,p2:1228,o2:1497,s2:269,ek:69,up:79,upo:99,ucret:29};
+TUTAR.fi = { ...TUTAR.en };
+TUTAR.nb = {p0:699,p1:1258,o1:1398,s1:140,p2:1720,o2:2097,s2:377,ek:99,up:119,upo:149,ucret:49};
+TUTAR.sv = {p0:649,p1:1168,o1:1298,s1:130,p2:1597,o2:1947,s2:350,ek:99,up:119,upo:149,ucret:49};
+TUTAR["zh-cn"] = {p0:349,p1:628,o1:698,s1:70,p2:859,o2:1047,s2:188,ek:69,up:79,upo:99,ucret:10};
+TUTAR["zh-tw"] = {p0:1490,p1:2682,o1:2980,s1:298,p2:3665,o2:4470,s2:805,ek:290,up:312,upo:390,ucret:30};
 for (const d of DILLER) {
   const t = TUTAR[d];
   t.top = +(t.p1 + t.ek + t.up).toFixed(2);
@@ -9554,14 +11347,24 @@ const bicimSL = new Intl.NumberFormat("sl-SI",{minimumFractionDigits:2,maximumFr
 const bicimLT = new Intl.NumberFormat("lt-LT",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
 /* İbranice: ILS, "₪" önde ve boşluksuz, Batı rakamı, ondalıksız (₪149). */
 const bicimHE = new Intl.NumberFormat("he-IL",{maximumFractionDigits:0});
-const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : dil === "vi" ? bicimVI.format(n) + "\u00a0₫" : dil === "th" ? "฿" + bicimTH.format(n) : dil === "ja" ? "¥" + bicimJA.format(n) : dil === "ko" ? "₩" + bicimKO.format(n) : dil === "ar" ? bicimAR.format(n) + "\u00a0ج.م." : dil === "ro" ? bicimRO.format(n) + "\u00a0lei" : dil === "el" ? bicimEL.format(n) + "\u00a0€" : dil === "bg" ? bicimBG.format(n) + "\u00a0€" : dil === "ur" ? "Rs\u00a0" + bicimUR.format(n) : dil === "hi" ? "₹" + bicimHI.format(n) : dil === "id" ? "Rp" + bicimID.format(n) : dil === "ms" ? "RM" + bicimMS.format(n) : dil === "ru" ? bicimRU.format(n) + "\u00a0₸" : dil === "hu" ? bicimHU.format(n) + "\u00a0Ft" : dil === "hr" ? bicimHR.format(n) + "\u00a0€" : dil === "sk" ? bicimSK.format(n) + "\u00a0€" : dil === "sl" ? bicimSL.format(n) + "\u00a0€" : dil === "lt" ? bicimLT.format(n) + "\u00a0€" : dil === "he" ? "₪" + bicimHE.format(n) : bicimTR.format(n) + " ₺";
+/* Danca: DKK, da-DK rakamı (nokta binlik ayırıcı, ondalıksız) + bölünmez boşluk + "kr." (499 kr., 1.046 kr.). */
+const bicimDA = new Intl.NumberFormat("da-DK",{maximumFractionDigits:0});
+/* Fince: EUR, fi-FI para biçimiyle aynı yazım (69,99 €). */
+const bicimFI = new Intl.NumberFormat("fi-FI",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
+/* Norveççe NOK ve İsveççe SEK: nb-NO / sv-SE rakamı (bölünmez boşluk binlik ayırıcı, ondalıksız) + bölünmez boşluk + "kr" (699 kr, 1 476 kr). */
+const bicimNB = new Intl.NumberFormat("nb-NO",{maximumFractionDigits:0});
+const bicimSV = new Intl.NumberFormat("sv-SE",{maximumFractionDigits:0});
+/* Basitleştirilmiş Çince CNY "¥" önde (¥349), Geleneksel Çince TWD "NT$" önde (NT$1,490); boşluksuz, ondalıksız, virgül binlik ayırıcı. */
+const bicimZHCN = new Intl.NumberFormat("zh-CN",{maximumFractionDigits:0});
+const bicimZHTW = new Intl.NumberFormat("zh-TW",{maximumFractionDigits:0});
+const para = n => dil === "en" ? "$" + bicimEN.format(n) : dil === "es" ? bicimES.format(n) + " €" : dil === "fr" ? bicimFR.format(n) + "\u00a0€" : dil === "it" ? bicimIT.format(n) + "\u00a0€" : dil === "de" ? bicimDE.format(n) + "\u00a0€" : dil === "pl" ? bicimPL.format(n) + "\u00a0zł" : dil === "pt-br" ? "R$\u00a0" + bicimPT.format(n) : dil === "pt-pt" ? bicimPT.format(n) + "\u00a0€" : dil === "nl" ? "€\u00a0" + bicimNL.format(n) : dil === "cs" ? bicimCS.format(n) + "\u00a0Kč" : dil === "vi" ? bicimVI.format(n) + "\u00a0₫" : dil === "th" ? "฿" + bicimTH.format(n) : dil === "ja" ? "¥" + bicimJA.format(n) : dil === "ko" ? "₩" + bicimKO.format(n) : dil === "ar" ? bicimAR.format(n) + "\u00a0ج.م." : dil === "ro" ? bicimRO.format(n) + "\u00a0lei" : dil === "el" ? bicimEL.format(n) + "\u00a0€" : dil === "bg" ? bicimBG.format(n) + "\u00a0€" : dil === "ur" ? "Rs\u00a0" + bicimUR.format(n) : dil === "hi" ? "₹" + bicimHI.format(n) : dil === "id" ? "Rp" + bicimID.format(n) : dil === "ms" ? "RM" + bicimMS.format(n) : dil === "ru" ? bicimRU.format(n) + "\u00a0₸" : dil === "hu" ? bicimHU.format(n) + "\u00a0Ft" : dil === "hr" ? bicimHR.format(n) + "\u00a0€" : dil === "sk" ? bicimSK.format(n) + "\u00a0€" : dil === "sl" ? bicimSL.format(n) + "\u00a0€" : dil === "lt" ? bicimLT.format(n) + "\u00a0€" : dil === "he" ? "₪" + bicimHE.format(n) : dil === "da" ? bicimDA.format(n) + "\u00a0kr." : dil === "fi" ? bicimFI.format(n) + "\u00a0€" : dil === "nb" ? bicimNB.format(n) + "\u00a0kr" : dil === "sv" ? bicimSV.format(n) + "\u00a0kr" : dil === "zh-cn" ? "¥" + bicimZHCN.format(n) : dil === "zh-tw" ? "NT$" + bicimZHTW.format(n) : bicimTR.format(n) + " ₺";
 function tutarlariBas(){
   document.querySelectorAll("[data-tutar]").forEach(el => { el.textContent = para(TUTAR[dil][el.dataset.tutar]); });
   araGoster(araDeger);
   tasarrufGoster();
 }
 
-/* Dil değişince ara toplam yeni para biriminde aynı duruma çevrilir (01.12.2026): ₺, ₫, ฿, ¥, ₩, ج.م., lei, Rs, ₹, Rp, RM, ₸, Ft ve ₪ rakamları
+/* Dil değişince ara toplam yeni para biriminde aynı duruma çevrilir (01.12.2026): ₺, ₫, ฿, ¥, ₩, ج.م., lei, Rs, ₹, Rp, RM, ₸, Ft, ₪, kr., kr, ¥ (CNY) ve NT$ rakamları
    İngilizceden farklı; çevrilmezse kökte tarayıcı dili tr/vi iken "70 ₫" gibi İngilizce rakam basılıyordu. */
 function araCevir(eski, yeni){
   const a = TUTAR[eski], b = TUTAR[yeni], durumlar = [["p0"], ["p1"], ["p2"], ["p0","ek"], ["p1","ek"], ["p2","ek"]];
@@ -9582,7 +11385,7 @@ function dilUygula(d, kaydet){
   if (RTL_DILLER.includes(d)) document.documentElement.dir = "rtl"; else document.documentElement.removeAttribute("dir");
   document.title = SAYFA_BASLIK[d];
   /* Ekran görüntüleri de dile uyar: İngilizce takım gorsel/, Türkçe gorsel/tr/,
-     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/, Vietnamca gorsel/vi/, Tayca gorsel/th/, Japonca gorsel/ja/ (01.12.2026), Korece gorsel/ko/, Arapça gorsel/ar/ (03.12.2026), Romence gorsel/ro/, Yunanca gorsel/el/, Bulgarca gorsel/bg/, Urduca gorsel/ur/, Hintçe gorsel/hi/, Endonezce gorsel/id/, Malayca gorsel/ms/, Rusça gorsel/ru/, Macarca gorsel/hu/, Hırvatça gorsel/hr/, Slovakça gorsel/sk/, Slovence gorsel/sl/, Litvanca gorsel/lt/, İbranice gorsel/he/ (05.12.2026). */
+     İspanyolca gorsel/es/ (29.11.2026), Fransızca gorsel/fr/, İtalyanca gorsel/it/, Almanca gorsel/de/ (30.11.2026), Lehçe gorsel/pl/, Portekizce gorsel/pt-br/ ve gorsel/pt-pt/, Felemenkçe gorsel/nl/, Çekçe gorsel/cs/, Vietnamca gorsel/vi/, Tayca gorsel/th/, Japonca gorsel/ja/ (01.12.2026), Korece gorsel/ko/, Arapça gorsel/ar/ (03.12.2026), Romence gorsel/ro/, Yunanca gorsel/el/, Bulgarca gorsel/bg/, Urduca gorsel/ur/, Hintçe gorsel/hi/, Endonezce gorsel/id/, Malayca gorsel/ms/, Rusça gorsel/ru/, Macarca gorsel/hu/, Hırvatça gorsel/hr/, Slovakça gorsel/sk/, Slovence gorsel/sl/, Litvanca gorsel/lt/, İbranice gorsel/he/, Danca gorsel/da/, Fince gorsel/fi/, Norveççe gorsel/nb/, İsveççe gorsel/sv/, Basitleştirilmiş Çince gorsel/zh-cn/, Geleneksel Çince gorsel/zh-tw/ (05.12.2026). */
   document.querySelectorAll("[data-gorsel]").forEach(img => {
     img.src = KOK + (d === "en" ? "gorsel/" : "gorsel/" + d + "/") + img.dataset.gorsel;
     const a = s[img.dataset.alt];
@@ -9590,7 +11393,8 @@ function dilUygula(d, kaydet){
   });
   /* App Store bağlantıları: Türkçede ?locale=tr, İspanyolcada ?locale=es, Fransızcada ?locale=fr, İtalyancada ?locale=it,
      Almancada ?locale=de, Lehçede ?locale=pl, Portekizcede ?locale=pt-BR / ?locale=pt-PT, Felemenkçede ?locale=nl, Çekçede ?locale=cs, Vietnamcada ?locale=vi, Taycada ?locale=th, Japoncada ?locale=ja, Korecede ?locale=ko, Arapçada ?locale=ar, Romencede ?locale=ro, Yunancada ?locale=el, Bulgarcada ?locale=bg, Urducada ?locale=ur, Hintçede ?locale=hi, Endonezcede ?locale=id, Malaycada ?locale=ms, Rusçada ?locale=ru, Macarcada ?locale=hu, Hırvatçada ?locale=hr, Slovakçada ?locale=sk,
-     Slovencede ?locale=sl, Litvancada ?locale=lt, İbranicede ?locale=he */
+     Slovencede ?locale=sl, Litvancada ?locale=lt, İbranicede ?locale=he, Dancada ?locale=da,
+     Fincede ?locale=fi, Norveççede ?locale=nb, İsveççede ?locale=sv, Çincede ?locale=zh-CN / ?locale=zh-TW */
   const ek = d === "en" ? "" : "?locale=" + langKod(d);
   document.querySelectorAll("a.magaza").forEach(a => { a.href = MAGAZA + ek; });
   document.querySelectorAll("a.magaza-yorum").forEach(a => { a.href = MAGAZA + "/reviews" + ek; });
@@ -9622,7 +11426,7 @@ let araDeger = TUTAR[SAYFA_DILI].p0;
 let sureSn = 897;
 /* Sepet tutarına göre hediye çubuğu (gerçek bloktaki gift_bar / gift_won metinleri). */
 /* Paket tasarruf özeti (gerçek bloktaki paket_summary). */
-const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}`, vi: k => `Tổng tiết kiệm: ${k}`, th: k => `ยอดประหยัดรวม: ${k}`, ja: k => `お得額合計：${k}`, ko: k => `이번 주문의 총 혜택: ${k}`, ar: k => `إجمالي ما توفّره في هذا الطلب: ${k}`, ro: k => `Economia ta totală: ${k}`, el: k => `Συνολικό όφελος: ${k}`, bg: k => `Общо спестявате с тази поръчка: ${k}`, ur: k => `اس آرڈر پر آپ کی کل بچت: ${k}`, hi: k => `इस ऑर्डर पर आपकी कुल बचत: ${k}`, id: k => `Total hemat Anda di pesanan ini: ${k}`, ms: k => `Penjimatan anda untuk pesanan ini: ${k}`, ru: k => `Ваша общая выгода по этому заказу: ${k}`, hu: k => `Teljes megtakarításod: ${k}`, hr: k => `Vaša ukupna ušteda na ovoj narudžbi: ${k}`, sk: k => `Celková úspora: ${k}`, sl: k => `Vaš skupni prihranek pri tem naročilu: ${k}`, lt: k => `Jūsų bendra nauda šiame užsakyme: ${k}`, he: k => `סך החיסכון שלך בהזמנה זו: ${k}` };
+const TASARRUF = { tr: k => `Bu siparişte ${k} tasarruf ediyorsunuz`, en: k => `You save ${k} on this order`, es: k => `Ahorras ${k} en este pedido`, fr: k => `Vous économisez ${k} sur cette commande`, it: k => `Risparmi ${k} su questo ordine`, de: k => `Dein Gesamtvorteil bei dieser Bestellung: ${k}`, pl: k => `Łączna korzyść w tym zamówieniu: ${k}`, "pt-br": k => `Seu benefício total neste pedido: ${k}`, "pt-pt": k => `Benefício total nesta encomenda: ${k}`, nl: k => `Je totale voordeel op deze bestelling: ${k}`, cs: k => `Celková úspora: ${k}`, vi: k => `Tổng tiết kiệm: ${k}`, th: k => `ยอดประหยัดรวม: ${k}`, ja: k => `お得額合計：${k}`, ko: k => `이번 주문의 총 혜택: ${k}`, ar: k => `إجمالي ما توفّره في هذا الطلب: ${k}`, ro: k => `Economia ta totală: ${k}`, el: k => `Συνολικό όφελος: ${k}`, bg: k => `Общо спестявате с тази поръчка: ${k}`, ur: k => `اس آرڈر پر آپ کی کل بچت: ${k}`, hi: k => `इस ऑर्डर पर आपकी कुल बचत: ${k}`, id: k => `Total hemat Anda di pesanan ini: ${k}`, ms: k => `Penjimatan anda untuk pesanan ini: ${k}`, ru: k => `Ваша общая выгода по этому заказу: ${k}`, hu: k => `Teljes megtakarításod: ${k}`, hr: k => `Vaša ukupna ušteda na ovoj narudžbi: ${k}`, sk: k => `Celková úspora: ${k}`, sl: k => `Vaš skupni prihranek pri tem naročilu: ${k}`, lt: k => `Jūsų bendra nauda šiame užsakyme: ${k}`, he: k => `סך החיסכון שלך בהזמנה זו: ${k}`, da: k => `Din samlede fordel på denne ordre: ${k}`, fi: k => `Kokonaisetusi tässä tilauksessa: ${k}`, nb: k => `Din samlede fordel: ${k}`, sv: k => `Din totala fördel: ${k}`, "zh-cn": k => `本单总优惠：${k}`, "zh-tw": k => `本筆訂單總優惠：${k}` };
 let seciliKart = 0;
 function tasarrufGoster(){
   const el = document.getElementById("d-tasarruf");
@@ -9659,7 +11463,13 @@ const HEDIYE = {
   sk: { esik: 130, bar: k => `Nakúpte ešte za ${k} a získate darček: taška`, won: "Získali ste darček zadarmo: taška" },
   sl: { esik: 130, bar: k => `Še ${k} do darila: platnena torba`, won: "Vaše darilo: platnena torba" },
   lt: { esik: 130, bar: k => `Pridėkite dar už ${k} – dovana: drobinis krepšys`, won: "Jūsų dovana: drobinis krepšys" },
-  he: { esik: 280, bar: k => `עוד ${k} למתנה חינם: תיק בד`, won: "זכית במתנה חינם: תיק בד" }
+  he: { esik: 280, bar: k => `עוד ${k} למתנה חינם: תיק בד`, won: "זכית במתנה חינם: תיק בד" },
+  da: { esik: 950, bar: k => `Tilføj for ${k} mere, og få en mulepose gratis`, won: "Du får en mulepose gratis" },
+  fi: { esik: 130, bar: k => `Lisää vielä ${k} edestä, niin saat kangaskassin kaupan päälle`, won: "Saat kangaskassin kaupan päälle" },
+  nb: { esik: 1300, bar: k => `Legg til for ${k} til og få en tøypose gratis`, won: "Du får en tøypose gratis" },
+  sv: { esik: 1200, bar: k => `Handla för ${k} till och få en tygkasse gratis`, won: "Du får en tygkasse gratis" },
+  "zh-cn": { esik: 680, bar: k => `再买 ${k} 即可免费获得 帆布袋`, won: "您已获得免费赠品 帆布袋" },
+  "zh-tw": { esik: 2800, bar: k => `再買 ${k} 即可免費獲得 帆布袋`, won: "您已獲得免費贈品 帆布袋" }
 };
 function araGoster(n){
   araDeger = n; araEl.textContent = para(n);
@@ -9839,8 +11649,8 @@ function say(el){
     const k = Math.min(1,(now - t0)/sure), e = 1 - Math.pow(1-k,3), v = Math.round(hedef*e);
     /* Türkçede yüzde işareti önde (%25), İngilizcede sonda (25%), İspanyolcada boşlukla (25 %),
        Fransızcada, Almancada ve Çekçede bölünmez boşlukla (25 %), İtalyancada, Lehçede, Portekizcede, Felemenkçede, Vietnamcada, Taycada, Japoncada, Korecede ve Arapçada İngilizce gibi boşluksuz (25%; Arapçada Batı rakamıyla); Hırvatçada, Slovakçada, Slovencede ve Litvancada
-       bölünmez boşlukla (25 %), Macarcada ve İbranicede boşluksuz (25%). */
-    el.textContent = yuzde ? (dil === "tr" ? "%" + v : dil === "es" ? v + " %" : (dil === "fr" || dil === "de" || dil === "cs" || dil === "hr" || dil === "sk" || dil === "sl" || dil === "lt") ? v + "\u00a0%" : v + "%") : v;
+       bölünmez boşlukla (25 %), Macarcada ve İbranicede boşluksuz (25%); Dancada, Fincede, Norveççede ve İsveççede bölünmez boşlukla (25 %), Çincede boşluksuz (25%). */
+    el.textContent = yuzde ? (dil === "tr" ? "%" + v : dil === "es" ? v + " %" : (dil === "fr" || dil === "de" || dil === "cs" || dil === "hr" || dil === "sk" || dil === "sl" || dil === "lt" || dil === "da" || dil === "fi" || dil === "nb" || dil === "sv") ? v + "\u00a0%" : v + "%") : v;
     if (k < 1) requestAnimationFrame(adim);
   };
   requestAnimationFrame(adim);
@@ -9883,14 +11693,16 @@ addEventListener("scroll", barKontrol, { passive: true });
 /* ── ilk dil ── */
 let secili = null;
 try { secili = localStorage.getItem("codship-dil"); } catch(e){}
-/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/, cs/, vi/, th/, ja/, ko/, ar/, ro/, el/, bg/, ur/, hi/, id/, ms/, ru/, hu/, hr/, sk/, sl/, lt/ ve he/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
+/* tr/, es/, fr/, it/, de/, pl/, pt-br/, pt-pt/, nl/, cs/, vi/, th/, ja/, ko/, ar/, ro/, el/, bg/, ur/, hi/, id/, ms/, ru/, hu/, hr/, sk/, sl/, lt/, he/, da/, fi/, nb/, sv/, zh-cn/ ve zh-tw/ adresleri her zaman kendi dilinde açılır (reklam ve arama oraya
    o dilde diye gelir). Kökte: önce ziyaretçinin seçimi, yoksa tarayıcı dili (pt-PT → Avrupa
    Portekizcesi, öbür pt / pt-BR → Brezilya Portekizcesi; ro, ro-RO, ro-MD → Romence; el, el-GR, el-CY → Yunanca; bg, bg-BG → Bulgarca; ur, ur-PK, ur-IN → Urduca; hi, hi-IN → Hintçe; id, id-ID ve eski Android kodu in / in-ID → Endonezce; ms, ms-MY, ms-BN, ms-SG → Malayca; ru, ru-RU, ru-KZ, ru-BY, ru-UA … → Rusça; hu, hu-HU → Macarca; hr, hr-HR, hr-BA → Hırvatça; sk, sk-SK → Slovakça;
-   sl, sl-SI → Slovence; lt, lt-LT → Litvanca; he, he-IL ve eski kod iw / iw-IL → İbranice). */
+   sl, sl-SI → Slovence; lt, lt-LT → Litvanca; he, he-IL ve eski kod iw / iw-IL → İbranice; da, da-DK → Danca; fi, fi-FI → Fince (Filipince "fil" hariç); nb, nb-NO, no, no-NO, nn, nn-NO → Norveççe (Bokmål
+   sayfası; Nynorsk sayfası yok); sv, sv-SE, sv-FI → İsveççe; zh-Hant, zh-TW, zh-HK, zh-MO → Geleneksel Çince; zh-Hans, zh-CN, zh-SG, zh-MY ve
+   yalın zh → Basitleştirilmiş Çince). */
 if (SAYFA_DILI !== "en") secili = SAYFA_DILI;
 else if (!DILLER.includes(secili)) {
   const tarayici = (navigator.language || "en").toLowerCase();
-  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : tarayici.startsWith("vi") ? "vi" : tarayici.startsWith("th") ? "th" : tarayici.startsWith("ja") ? "ja" : tarayici.startsWith("ko") ? "ko" : tarayici.startsWith("ar") ? "ar" : tarayici.startsWith("ro") ? "ro" : tarayici.startsWith("el") ? "el" : tarayici.startsWith("bg") ? "bg" : tarayici.startsWith("ur") ? "ur" : tarayici.startsWith("hi") ? "hi" : (tarayici.startsWith("id") || tarayici === "in" || tarayici.startsWith("in-")) ? "id" : tarayici.startsWith("ms") ? "ms" : tarayici.startsWith("ru") ? "ru" : tarayici.startsWith("hu") ? "hu" : tarayici.startsWith("hr") ? "hr" : tarayici.startsWith("sk") ? "sk" : tarayici.startsWith("sl") ? "sl" : tarayici.startsWith("lt") ? "lt" : (tarayici.startsWith("he") || tarayici === "iw" || tarayici.startsWith("iw-")) ? "he" : "en";
+  secili = tarayici.startsWith("tr") ? "tr" : tarayici.startsWith("es") ? "es" : tarayici.startsWith("fr") ? "fr" : tarayici.startsWith("it") ? "it" : tarayici.startsWith("de") ? "de" : tarayici.startsWith("pl") ? "pl" : tarayici.startsWith("pt-pt") ? "pt-pt" : tarayici.startsWith("pt") ? "pt-br" : tarayici.startsWith("nl") ? "nl" : tarayici.startsWith("cs") ? "cs" : tarayici.startsWith("vi") ? "vi" : tarayici.startsWith("th") ? "th" : tarayici.startsWith("ja") ? "ja" : tarayici.startsWith("ko") ? "ko" : tarayici.startsWith("ar") ? "ar" : tarayici.startsWith("ro") ? "ro" : tarayici.startsWith("el") ? "el" : tarayici.startsWith("bg") ? "bg" : tarayici.startsWith("ur") ? "ur" : tarayici.startsWith("hi") ? "hi" : (tarayici.startsWith("id") || tarayici === "in" || tarayici.startsWith("in-")) ? "id" : tarayici.startsWith("ms") ? "ms" : tarayici.startsWith("ru") ? "ru" : tarayici.startsWith("hu") ? "hu" : tarayici.startsWith("hr") ? "hr" : tarayici.startsWith("sk") ? "sk" : tarayici.startsWith("sl") ? "sl" : tarayici.startsWith("lt") ? "lt" : (tarayici.startsWith("he") || tarayici === "iw" || tarayici.startsWith("iw-")) ? "he" : /^da(-|$)/.test(tarayici) ? "da" : /^fi(-|$)/.test(tarayici) ? "fi" : /^(nb|no|nn)(-|$)/.test(tarayici) ? "nb" : /^sv(-|$)/.test(tarayici) ? "sv" : /^zh(-|$)/.test(tarayici) ? (/^zh-(hant|tw|hk|mo)(-|$)/.test(tarayici) ? "zh-tw" : "zh-cn") : "en";
 }
 dilSec.addEventListener("change", () => dilUygula(dilSec.value, true));
 
