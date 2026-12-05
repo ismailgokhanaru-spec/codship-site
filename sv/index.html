@@ -1492,7 +1492,7 @@
       </details>
       <details class="gorun">
         <summary data-t="faq.q4">Var väljer kunden betalning vid leverans?</summary>
-        <p data-t="faq.a4">I Shopifys kassa. Du aktiverar den manuella betalningsmetoden ”Cash on Delivery (COD)” i butikens betalningsinställningar (Settings → Payments), och kunden väljer den i kassan. Codship tar inte emot några betalningar.</p>
+        <p data-t="faq.a4">I Shopifys kassa. Du aktiverar den manuella betalningsmetoden ”Cash on Delivery (COD)” i butikens betalningsinställningar (Settings → Payments) eller skapar en manuell betalningsmetod med namnet ”Postförskott” eller ”Betalning vid leverans”, som Codship också känner igen; sedan väljer kunden den i kassan. Codship tar inte emot några betalningar.</p>
       </details>
       <details class="gorun">
         <summary data-t="faq.q5">Behöver jag kunna koda för att komma igång?</summary>
@@ -9644,7 +9644,7 @@ const DA = {
   "faq.q3":"Vises efterkravsgebyret i totalen i checkout?",
   "faq.a3":"Shopify lader ikke apps ændre totalen i checkout. Codship lægger gebyret til efterkravsordren som en separat linje få sekunder efter, at den er afgivet; kunden ser gebyret i betalingsmetodens beskrivelse og på takkesiden. Hvis du foretrækker det, kan du knytte efterkrav til en betalt forsendelsespris, som du opretter i Shopify; gebyret vises så i checkout som fragt.",
   "faq.q4":"Hvor vælges efterkrav?",
-  "faq.a4":"I Shopify-checkout. Du slår den manuelle betalingsmetode »Cash on Delivery (COD)« til i din butiks betalingsindstillinger (Settings → Payments), og kunden vælger den i checkout. Codship modtager ingen betalinger.",
+  "faq.a4":"I Shopify-checkout. Du slår den manuelle betalingsmetode »Cash on Delivery (COD)« til i din butiks betalingsindstillinger (Settings → Payments) eller opretter en manuel betalingsmetode med navnet »Efterkrav« eller »Betaling ved levering«, som Codship også genkender; derefter vælger kunden den i checkout. Codship modtager ingen betalinger.",
   "faq.q5":"Skal jeg kunne kode for at sætte det op?",
   "faq.a5":"Nej. Installér fra App Store, opsæt tilbud i panelet, og tilføj blokken til din produktside i temaeditoren. Panelet guider dig gennem trinnene.",
   "faq.q6":"Hvad sker der, hvis jeg når mit abonnements grænse?",
@@ -9935,7 +9935,7 @@ const FI = {
   "faq.q3":"Näkyykö postiennakkomaksu kassan loppusummassa?",
   "faq.a3":"Shopify ei anna sovellusten muuttaa kassan loppusummaa. Codship lisää maksun postiennakkotilaukseen erillisenä rivinä muutama sekunti tilauksen tekemisen jälkeen; asiakas näkee maksun maksutavan kuvauksessa ja kiitossivulla. Halutessasi voit kytkeä postiennakon maksulliseen toimitustapaan, jonka luot Shopifyssa; silloin maksu näkyy kassalla toimituskuluna.",
   "faq.q4":"Missä postiennakko valitaan?",
-  "faq.a4":"Shopifyn kassalla. Otat kauppasi maksuasetuksissa (Settings → Payments) käyttöön manuaalisen maksutavan ”Cash on Delivery (COD)”, ja asiakas valitsee sen kassalla. Codship ei vastaanota maksuja.",
+  "faq.a4":"Shopifyn kassalla. Otat kauppasi maksuasetuksissa (Settings → Payments) käyttöön manuaalisen maksutavan ”Cash on Delivery (COD)” tai luot manuaalisen maksutavan nimeltä ”Postiennakko” tai ”Maksu toimituksen yhteydessä”, jonka Codship myös tunnistaa; asiakas valitsee sen sitten kassalla. Codship ei vastaanota maksuja.",
   "faq.q5":"Tarvitseeko käyttöönottoon koodausta?",
   "faq.a5":"Ei. Asenna App Storesta, määritä tarjoukset hallintapaneelissa ja lisää lohko tuotesivullesi teemaeditorissa. Hallintapaneeli opastaa sinut vaihe vaiheelta.",
   "faq.q6":"Mitä tapahtuu, jos kuukauden tilausraja tulee täyteen?",
@@ -10226,7 +10226,7 @@ const NB = {
   "faq.q3":"Vises oppkravsgebyret i totalen i kassen?",
   "faq.a3":"Shopify lar ikke apper endre totalbeløpet i kassen. Codship legger gebyret til oppkravsbestillingen som en egen linje noen sekunder etter at den er lagt inn; kunden ser gebyret i beskrivelsen av betalingsmåten og på takkesiden. Hvis du vil, kan du koble oppkrav til et betalt fraktalternativ du oppretter i Shopify; da vises gebyret i kassen som frakt.",
   "faq.q4":"Hvor velges betaling ved levering?",
-  "faq.a4":"I Shopify-kassen. Du slår på den manuelle betalingsmåten «Cash on Delivery (COD)» i butikkens betalingsinnstillinger (Settings → Payments), og kunden velger den i kassen. Codship tar ikke imot betalinger.",
+  "faq.a4":"I Shopify-kassen. Du slår på den manuelle betalingsmåten «Cash on Delivery (COD)» i butikkens betalingsinnstillinger (Settings → Payments) eller oppretter en manuell betalingsmåte med navnet «Oppkrav» eller «Betaling ved levering», som Codship også gjenkjenner; deretter velger kunden den i kassen. Codship tar ikke imot betalinger.",
   "faq.q5":"Må jeg kunne kode for å sette det opp?",
   "faq.a5":"Nei. Installer fra App Store, sett opp tilbudene i panelet og legg til blokken på produktsiden i temaredigeringsprogrammet. Panelet viser deg trinnene.",
   "faq.q6":"Hva skjer hvis jeg når grensen i abonnementet?",
@@ -10516,7 +10516,7 @@ const SV = {
   "faq.q3":"Syns postförskottsavgiften i kassans totalbelopp?",
   "faq.a3":"Shopify låter inte appar ändra totalbeloppet i kassan. Codship lägger till avgiften på postförskottsbeställningen som en separat rad några sekunder efter att den har lagts; kunden ser avgiften i betalningsmetodens beskrivning och på tacksidan. Om du hellre vill kan du koppla postförskott till ett betalt fraktalternativ som du skapar i Shopify; då visas avgiften i kassan som frakt.",
   "faq.q4":"Var väljer kunden betalning vid leverans?",
-  "faq.a4":"I Shopifys kassa. Du aktiverar den manuella betalningsmetoden ”Cash on Delivery (COD)” i butikens betalningsinställningar (Settings → Payments), och kunden väljer den i kassan. Codship tar inte emot några betalningar.",
+  "faq.a4":"I Shopifys kassa. Du aktiverar den manuella betalningsmetoden ”Cash on Delivery (COD)” i butikens betalningsinställningar (Settings → Payments) eller skapar en manuell betalningsmetod med namnet ”Postförskott” eller ”Betalning vid leverans”, som Codship också känner igen; sedan väljer kunden den i kassan. Codship tar inte emot några betalningar.",
   "faq.q5":"Behöver jag kunna koda för att komma igång?",
   "faq.a5":"Nej. Installera från App Store, ställ in erbjudandena i panelen och lägg till blocket på produktsidan i temaredigeraren. Panelen guidar dig genom stegen.",
   "faq.q6":"Vad händer om jag når gränsen i mitt abonnemang?",
@@ -10801,7 +10801,7 @@ const ZH_CN = {
   "faq.q3":"货到付款手续费会显示在结账总额中吗？",
   "faq.a3":"Shopify 不允许应用更改结账总额。Codship 会在货到付款订单下单几秒后，将手续费作为单独一行添加到订单中；顾客可在付款方式说明和感谢页面看到手续费。如果您愿意，也可以将货到付款与您在 Shopify 中创建的付费配送方式关联，这样手续费会在结账中作为运费显示。",
   "faq.q4":"在哪里选择货到付款？",
-  "faq.a4":"在 Shopify 结账中。您在店铺的付款设置（Settings → Payments）中开启手动付款方式“Cash on Delivery (COD)”，顾客即可在结账时选择。Codship 不收取任何款项。",
+  "faq.a4":"在 Shopify 结账中。您在店铺的付款设置（Settings → Payments）中开启手动付款方式“Cash on Delivery (COD)”，或创建一个名为“货到付款”的手动付款方式（Codship 同样能识别），顾客即可在结账时选择。Codship 不收取任何款项。",
   "faq.q5":"设置时需要写代码吗？",
   "faq.a5":"不需要。从 App Store 安装，在后台设置优惠，然后在主题编辑器中把区块添加到商品页面。后台会一步步引导您完成。",
   "faq.q6":"达到套餐上限会怎样？",
@@ -11086,7 +11086,7 @@ const ZH_TW = {
   "faq.q3":"貨到付款手續費會顯示在結帳總額中嗎？",
   "faq.a3":"Shopify 不允許應用程式變更結帳總額。Codship 會在貨到付款訂單成立幾秒後，將手續費以單獨一行加入訂單；顧客可在付款方式說明和感謝頁面看到手續費。如果您偏好，也可以將貨到付款與您在 Shopify 中建立的付費運送方式連動，手續費就會在結帳中以運費顯示。",
   "faq.q4":"在哪裡選擇貨到付款？",
-  "faq.a4":"在 Shopify 結帳中。您在商店的付款設定（Settings → Payments）中啟用手動付款方式「Cash on Delivery (COD)」，顧客就能在結帳時選擇。Codship 不會收取任何款項。",
+  "faq.a4":"在 Shopify 結帳中。您在商店的付款設定（Settings → Payments）中啟用手動付款方式「Cash on Delivery (COD)」，或建立一個名為「貨到付款」或「取貨付款」的手動付款方式（Codship 同樣能辨識），顧客就能在結帳時選擇。Codship 不會收取任何款項。",
   "faq.q5":"設定時需要寫程式嗎？",
   "faq.a5":"不需要。從 App Store 安裝，在後台設定優惠，再透過佈景主題編輯器將區塊新增到商品頁面。後台會逐步引導您完成。",
   "faq.q6":"達到方案上限會怎樣？",

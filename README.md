@@ -816,10 +816,11 @@ HTML'i okuduğu için Türkçe sayfanın da metni HTML'de olmalı; bu yüzden `t
   kapıda ödeme nadir: metinde "yaygın / popüler" iddiası yok. Dil adı seçicide "Dansk", "Suomi", "Norsk", "Svenska", "简体中文", "繁體中文"
   (blok dil listesinde bu diller zaten vardı: "Svenska", "Dansk", "Norsk", "Suomi", "中文" — liste değişmedi). Plan fiyatları öbür diller
   gibi `$7.50`.
-  **`faq.a4`'te yerel yöntem adı iddiası yok:** altı dilde yalnız Settings → Payments ve manuel "Cash on Delivery (COD)" yöntemi
-  (DE/CS/JA gibi). "Efterkrav", "Postiennakko", "Oppkrav", "Postförskott", "货到付款" adlı manuel yöntemin tanınması 05.12.2026'da ayrı
-  işte ekleniyor (`app/lib/cod-fee.ts` bu sırada bu adları içermiyordu); tanıma yayına çıkınca `faq.a4`'e HU/HR gibi "… ya da Codship'in
-  de tanıdığı «…» adlı manuel yöntem" eklenebilir — eklemeden önce koddan doğrula.
+  **`faq.a4`'te yerel yöntem adı (06.12.2026):** HU/HR gibi "manuel "Cash on Delivery (COD)" yöntemini açarsınız ya da Codship'in de
+  tanıdığı «…» adlı manuel yöntem oluşturursunuz". Adlar yalnız tanıma listesinden (`app/lib/cod-fee.ts` `COD_ANAHTARLARI` /
+  `HAM_ANAHTARLAR`, `extensions/cod-limit` aynı; commit 9837a3d, sürüm 102 ile yayında): da »Efterkrav« / »Betaling ved levering«,
+  fi ”Postiennakko” / ”Maksu toimituksen yhteydessä”, nb «Oppkrav» / «Betaling ved levering», sv ”Postförskott” / ”Betalning vid
+  leverans”, zh-CN “货到付款”, zh-TW「貨到付款」/「取貨付款」. Ad eklerken önce listede olduğunu doğrula.
   **Demo telefonu** gerçek bloğun `extensions/cod-form/locales/<dil>.json` ve `extensions/cod-thankyou/locales/<dil>.json` metinleri (05.12
   hâli; bu dosyalar **değiştirilmedi**). Rozetler `label_save` ile birebir (json'daki düz boşlukla): da/nb "Spar 10 %", fi "Säästä 10 %",
   sv "Spara 10 %", zh "省 10%" (18/20 aynı kalıp). `paket_saved` altı dilde de yazı önde ("Spar …", "Säästä …", "省 …") → `.d-kazan .kz`
