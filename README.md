@@ -1,6 +1,6 @@
 # cod-ship.com — tanıtım sayfası
 
-On yedi sayfa, derleme yok, dış kaynak yok (CDN font/JS yok):
+On sekiz sayfa, derleme yok, dış kaynak yok (CDN font/JS yok):
 
 | Adres | Dosya | Dil | Nasıl yazılır |
 |---|---|---|---|
@@ -21,11 +21,12 @@ On yedi sayfa, derleme yok, dış kaynak yok (CDN font/JS yok):
 | `cod-ship.com/ko/` | `ko/index.html` | Korece (Güney Kore, 합니다/하세요, "당신" yok) | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
 | `cod-ship.com/ar/` | `ar/index.html` | Arapça, **sağdan sola** (Modern Standart; Mısır, Fas, Cezayir, Körfez; satıcıya "أنت") | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
 | `cod-ship.com/ro/` | `ro/index.html` | Romence (Romanya + Moldova, satıcıya "tu") | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
+| `cod-ship.com/el/` | `el/index.html` | Yunanca (Yunanistan + Kıbrıs, satıcıya kibar çoğul "σας") | **üretilir**: `node scripts/site-dil-sayfa.mjs` |
 
 Görseller `gorsel/` (İngilizce takım), `gorsel/tr/` (Türkçe takım), `gorsel/es/` (İspanyolca takım,
 29.11.2026), `gorsel/fr/` (Fransızca takım, 30.11.2026), `gorsel/it/` (İtalyanca takım, 30.11.2026), `gorsel/de/` (Almanca takım,
 30.11.2026), `gorsel/pl/` (Lehçe takım, 01.12.2026), `gorsel/pt-br/` ve `gorsel/pt-pt/` (Portekizce takımlar, 01.12.2026)
-`gorsel/nl/` (Felemenkçe takım, 01.12.2026), `gorsel/cs/` (Çekçe takım, 01.12.2026), `gorsel/vi/` (Vietnamca takım, 01.12.2026), `gorsel/th/` (Tayca takım, 01.12.2026), `gorsel/ja/` (Japonca takım, 01.12.2026) `gorsel/ko/` (Korece takım, 03.12.2026) `gorsel/ar/` (Arapça takım, 03.12.2026) ve `gorsel/ro/` (Romence takım, 05.12.2026; başka ajan üretiyor — sayfa KO ile aynı dosya adlarına bakar) altında. `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/` ve `ro/` sayfaları ve dil seçicideki karşılıkları
+`gorsel/nl/` (Felemenkçe takım, 01.12.2026), `gorsel/cs/` (Çekçe takım, 01.12.2026), `gorsel/vi/` (Vietnamca takım, 01.12.2026), `gorsel/th/` (Tayca takım, 01.12.2026), `gorsel/ja/` (Japonca takım, 01.12.2026) `gorsel/ko/` (Korece takım, 03.12.2026) `gorsel/ar/` (Arapça takım, 03.12.2026), `gorsel/ro/` (Romence takım, 05.12.2026) ve `gorsel/el/` (Yunanca takım, 05.12.2026; başka ajan üretiyor — sayfa RO ile aynı dosya adlarına bakar) altında. `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/`, `ro/` ve `el/` sayfaları ve dil seçicideki karşılıkları
 kendi klasörünü, `og:image` o klasördeki `og-kapak.jpg`'yi kullanır.
 Üretim: `python3 scripts/tanitim-gorsel.py --site [--dil=es|fr|it|de|pl|pt-br|pt-pt|nl|cs|vi|th|ja|ko]` (s-*.webp ve og-kapak.jpg da bununla; aşağıdaki tablo).
 Tasarımın rakip incelemesi: `docs/site-rakip-inceleme.md` (24.11.2026).
@@ -38,9 +39,9 @@ Türkçe karşılıklar dosyanın sonundaki `const TR = { … }` sözlüğünde.
 HTML'i okuduğu için Türkçe sayfanın da metni HTML'de olmalı; bu yüzden `tr/index.html`
 üretilir (Türkçe HTML + `lang="tr"` + İngilizce metin `EN_HAZIR` içinde gömülü).
 
-- **İngilizce metni değiştirirsen TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA, KO, AR ve RO sözlüklerini de değiştir**, sonra
-  `node scripts/site-dil-sayfa.mjs` çalıştır (tr + es + fr + it + de + pl + pt-br + pt-pt + nl + cs + vi + th + ja + ko + ar + ro; tek dil: `… site-dil-sayfa.mjs de`).
-  `tr/`, `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/` ve `ro/index.html`'i elle düzenleme. Dil sözlükleri her sayfaya
+- **İngilizce metni değiştirirsen TR, ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA, KO, AR, RO ve EL sözlüklerini de değiştir**, sonra
+  `node scripts/site-dil-sayfa.mjs` çalıştır (tr + es + fr + it + de + pl + pt-br + pt-pt + nl + cs + vi + th + ja + ko + ar + ro + el; tek dil: `… site-dil-sayfa.mjs de`).
+  `tr/`, `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/`, `ro/` ve `el/index.html`'i elle düzenleme. Dil sözlükleri her sayfaya
   gömülü olduğu için bir sözlüğü değiştirince **bütün** dil sayfaları yeniden üretilir (tek dili üretmek `--kontrol`'ü bozar). Güncellik denetimi:
   `node scripts/site-dil-sayfa.mjs --kontrol` (güncel olmayan varsa 1 ile çıkar).
 - İspanyolca sözlük `const ES = { … }`, `SERIT_EN` satırının **altında** (TR sözlüğü
@@ -412,6 +413,61 @@ HTML'i okuduğu için Türkçe sayfanın da metni HTML'de olmalı; bu yüzden `t
   RO=EN kalan anahtarlar bilerek: `price.p0name` (Free), `int.e4t`/`int.e5t`/`int.e6t` (ürün adları), `demo.ara` (Subtotal),
   `demo.coIletisim` / `foot.contact` (Contact), `demo.coToplam` (Total), `faq.eyebrow` (FAQ), `fact.n4` (25%).
   Eksik anahtar denetimi: yukarıdaki ES komutunda `const ES = {` yerine `const RO = {`.
+- Yunanca sözlük `const EL = { … }`, RO'nun **altında** (05.12.2026; Yunanistan + Kıbrıs, Modern Yunanca; satıcıya kibar çoğul
+  "σας" / "Επιλέξτε", alıcı "ο πελάτης"). İmla: monotonik tonos; soru işareti **";"**, noktalı virgül yerine **"·"** (ano teleia); tırnak
+  «…»; ondalık virgül (puan 5,0); yüzde boşluksuz (10%, 25%). Büyük harfli yerlerde tonos yok: sözlükte elle büyük harf yazılmadı;
+  CSS `text-transform:uppercase` olan başlıklarda (`.ust-yazi`, plan adı, altbilgi başlığı) Chrome `lang="el"` ile tonosu kendisi
+  düşürüyor (ölçüldü: "Πίνακας διαχείρισης" büyük harfte tonossuz "ΠΙΝΑΚΑΣ ΔΙΑΧΕΙΡΙΣΗΣ" genişliğinde, 171 px; tonoslu 175 px olurdu).
+  Terimler: cash on delivery → **"αντικαταβολή"** ("πληρώνει με αντικαταβολή", "παραγγελία με αντικαταβολή"); COD ücreti → **"χρέωση
+  αντικαταβολής"**; checkout → **"σελίδα ολοκλήρωσης αγοράς"** (kısa "ολοκλήρωση αγοράς"); thank-you → **"σελίδα ευχαριστίας"**; bundle →
+  "πακέτο" / "κάρτες πακέτων"; hediye → "δώρο"; upsell → **"πρόσθετη προσφορά"**; downsell → **"εναλλακτική προσφορά"**; order bump →
+  **"προσθήκη στην παραγγελία"**; add-on → **"πρόσθετο προϊόν"**; plan → "πρόγραμμα" ("το πρόγραμμα Free"; Free/Growth/Pro çevrilmez);
+  uygulama paneli → "πίνακας διαχείρισης"; theme editor → "επεξεργαστής θεμάτων"; app block → "μπλοκ εφαρμογής"; teslim oranı →
+  "ποσοστό παραδόσεων"; tahsil edilen → "εισπράξεις"; geri sayım → "αντίστροφη μέτρηση"; "συμβάντα διακομιστή"; "χρεώσεις υπέρβασης";
+  "υποστήριξη μέσω ζωντανής συνομιλίας"; "υποστήριξη προτεραιότητας"; gift card → "δωροκάρτα"; manuel yöntem → "μη αυτόματη μέθοδος".
+  **Panel Yunanca** (05.12.2026: `app/lib/i18n/el.ts`): `dash.sub` "… σε 23 γλώσσες, μεταξύ των οποίων και τα ελληνικά", `faq.a8`
+  "… 23 γλώσσες και το μπλοκ … σε 24, μεταξύ των οποίων τα ελληνικά και τα αραβικά …". `faq.a4`: "Cash on Delivery (COD)" ya da
+  «Αντικαταβολή» / «Πληρωμή κατά την παράδοση» adlı manuel yöntem (tanıma: `app/lib/cod-fee.ts` + `extensions/cod-limit` HAM_ANAHTARLAR
+  "αντικαταβολ", "την παράδοσ"/"την παραδοσ"; 05.12'de bu tanıma başka ajanın çalışma ağacında, henüz commit'siz).
+  Demo telefonu gerçek bloğun `extensions/cod-form/locales/el.json` ve `extensions/cod-thankyou/locales/el.json` metinleri (03:14 hâli):
+  "Επιλέξτε το πακέτο σας", "1 τεμάχιο", `label_units` "2 τεμ." / "3 τεμ.", `label_save` "Έκπτωση 10%", `paket_saved` "Κερδίζετε [amount]"
+  (kelime önde → `order:-1` listesine el eklendi), "Συνέχεια στην ολοκλήρωση αγοράς", "Η προσφορά λήγει σε", `upsell_headline`
+  "Προσθέστε και αυτό, με έκπτωση 20%" ("έκπτωση" ile "20%" arası bölünmez boşluk; yoksa "20%" tek başına alt satıra düşüyordu),
+  `upsell_text`, "Ναι, προσθήκη", "Όχι, ευχαριστώ, συνέχεια στην ολοκλήρωση αγοράς", kasada "Αντικαταβολή" + `fee_later`; teşekkür
+  "Χρέωση αντικαταβολής", "Ποσό πληρωμής κατά την παραλαβή", "Πληρωμή με αντικαταβολή", `messageTextFee` (tutarsız), "Επιβεβαιώστε την
+  παραγγελία σας στο WhatsApp", "Επιβεβαίωση στο WhatsApp". Bu iki dosya değişirse demo metinlerini yeniden eşitle.
+  Sığdırmak için kısaltılanlar (ölçümle; ilk hâlinde ürün sahnesi 320–1280 px'te 24–47 px taşıyordu): `subheadline` / `checkout_note` /
+  `trust_text`'teki "στην ολοκλήρωση αγοράς" → "στην πληρωμή" ("Η αντικαταβολή είναι διαθέσιμη στην πληρωμή.", "Τα έξοδα αποστολής
+  υπολογίζονται στην πληρωμή.", "Τα στοιχεία παράδοσης τα δίνετε στην πληρωμή." — her biri iki satırdı); hediye `gift_bar` "ακόμη"sız ve
+  hediye adı kısa: "Προσθέστε 60,01 € και κερδίστε δώρο: τσάντα" / "Κερδίσατε δώρο: τσάντα"; tasarruf `paket_summary` → "Συνολικό όφελος: …"
+  (tam hâli iki satır); ek ürün "Προσθέστε σετ περιποίησης"; upsell ürünü "Κουτάλια μπαμπού" (uzun "Κουτάλια από μπαμπού" rozete yapışıyordu) ve rozeti "-20%". Menüde SSS RO gibi kısa: "Ερωτήσεις".
+  **Demo tutarları EUR**: İngilizceyle aynı rakamlar (`TUTAR.el = { ...TUTAR.en }`, üreticide `ES_SAYI`), virgül ondalık, € sonda ve
+  bölünmez boşlukla (69,99 €; `Intl.NumberFormat("el-GR", {style:"currency", currency:"EUR"})` ile aynı yazım; sayfada
+  `{minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false}` + `"\u00a0€"`). Hediye eşiği 130 € (başta "60,01 €").
+  "10.000"/"10,000" yok (`test-planlar-3.mjs`). Plan fiyatları öbür diller gibi `$7.50`. Yunancaya özel CSS yok (yalnız `order:-1` listesi).
+  Görseller `gorsel/el/` (RO ile aynı dosya adları; başka ajan üretiyor — 05.12 03:20'de klasör henüz yoktu).
+  Ölçüm (05.12.2026, başsız Chrome): demo telefonu 320/375/1280 px'te 7 durumda kırpılan metin yok, rozet metne binmiyor; ürün sahnesinde
+  boş pay en sıkışıkta 14–18 px (RO ile aynı), 1 adette 34–42 px; kasa 83–96 px, teşekkür 133–153 px; upsell penceresinin altında 14–16 px;
+  hediye ve tasarruf tek satır. Sayfa geneli taşma taraması RO ile aynı (yalnız bilerek kayan sekmeler/gizli öğeler), yatay kaydırma yok.
+  Üst bar 300–1400 px arası 1 px adımla (el, kök, de, ro; 18 dilli seçiciyle): taşma, binme, yatay kaydırma yok; menü ve düğme metinleri
+  tek satır. Tarayıcı dili el / el-GR / el-CY → Yunanca, en-US → İngilizce; kökte en → el → ar → el → ro → en geçişi doğru (lang, dir,
+  tutar, görsel klasörü, ?locale=el).
+  **Dil sayıları (05.12.2026, Yunanca ile):** blok ve teşekkür sayfası **24** dil (`extensions/cod-form/locales` ve
+  `extensions/cod-thankyou/locales`, el dahil), panel **23** dil (`app/lib/i18n/index.ts` LOCALES, el dahil). Bütün dillerde güncellendi:
+  sayaçlar (`data-sayac="24"` / `"23"`), `dash.sub`, `int.lang`, `faq.a8`, şeritlerin son öğesi ("24 languages" …) ve blok dil listesine
+  "Ελληνικά". Lehçe `fact.f2` "języków" → "języki" (23 = 2–4 ile biten; 22'de de "języki" olmalıydı). Çekçe "jazyků" (23/24) kaldı.
+  Öbür diller değişmedi: kök, ko, pl, ro, ar sayfaları eski hâlleriyle öğe öğe karşılaştırıldı; farklar yalnız şerit genişliği (1 px,
+  "24") ve dil listesine eklenen öğe (320/375 px'te liste bir satır uzuyor, +43 px, altındaki bölümler kayıyor).
+  EL=EN kalan anahtarlar bilerek: `price.p0name` (Free), `int.e4t`/`int.e5t`/`int.e6t` (ürün adları), `faq.eyebrow` (FAQ), `fact.n4` (25%).
+  Eksik anahtar denetimi: yukarıdaki ES komutunda `const ES = {` yerine `const EL = {`.
+- **Demo rozetleri = bloğun `label_save`'i** (05.12.2026): kart rozetleri (`demo.r1`/`demo.r2`, 10% / 18%) ve upsell penceresi rozeti
+  (`demo.upR`, 20%; gerçek blokta da pencere rozeti `label_save` — `cod-upsell.liquid` "save") her dilde
+  `extensions/cod-form/locales/<dil>.json` → `label_save`'in `[percent]` doldurulmuş hâli, boşluk dahil birebir (fr/de/cs/es json'da düz
+  boşluk). Değişenler: en "Save 20%", it "Risparmi il 10/18/20%", ro "Reducere 10/18/20%", upsell rozeti es/fr/de/pl/pt-br/pt-pt/nl/cs/vi/th/ar/el.
+  Uzun rozet ürün adına binmesin diye `.d-urun .d-rozet` artık bloktaki `.cod-up__badge` gibi akışta (sağda, `flex:none`), ad sütunu
+  `flex:1` ve gerekirse alt satıra iner, fiyatlar `inline-block` (eski fiyat sığmazsa alt satır); `.d-rozet` `white-space:nowrap`.
+  Ölçüm: 18 sayfa × 320/375/1280 × 7 durum temiz (378/378), pencere altı 14–16 px. Denetim: her sözlükte r1/r2/upR =
+  label_save.replace("[percent]", "10"/"18"/"20"). json değişirse burayı da eşitle.
 - Anahtarların tamamının Türkçesi var mı (boş dizi basmalı):
   ```
   node -e 'const s=require("fs").readFileSync("site/index.html","utf8");const k=[...s.matchAll(/data-(?:t|alt)="([^"]+)"/g)].map(m=>m[1]);const tr=s.slice(s.indexOf("const TR = {"),s.indexOf("const SERIT_EN"));const e=new Set([...tr.matchAll(/"([a-z]+\.[A-Za-z0-9]+)"\s*:/g)].map(m=>m[1]));console.log([...new Set(k)].filter(x=>!e.has(x)))'
@@ -425,29 +481,29 @@ HTML'i okuduğu için Türkçe sayfanın da metni HTML'de olmalı; bu yüzden `t
   dil seçiciden dil seçince yazılır), yoksa tarayıcı dili `tr` ile başlıyorsa Türkçe, `es` ile
   başlıyorsa İspanyolca, `fr` ile başlıyorsa Fransızca, `it` ile başlıyorsa İtalyanca, `de` ile başlıyorsa Almanca, `pl` ile
   başlıyorsa Lehçe, `pt-PT` ise Avrupa Portekizcesi, öbür `pt` (`pt`, `pt-BR` …) Brezilya Portekizcesi, `nl` ile
-  başlıyorsa (`nl-NL`, `nl-BE`) Felemenkçe, `cs` ile başlıyorsa Çekçe, `vi` ile başlıyorsa Vietnamca, `th` ile başlıyorsa Tayca, `ja` ile başlıyorsa Japonca, `ko` ile başlıyorsa Korece, `ar` ile başlıyorsa Arapça, `ro` ile başlıyorsa (`ro-RO`, `ro-MD`) Romence, değilse İngilizce.
-  `tr/`, `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/` ve `ro/` adresleri her zaman kendi dilinde açılır.
+  başlıyorsa (`nl-NL`, `nl-BE`) Felemenkçe, `cs` ile başlıyorsa Çekçe, `vi` ile başlıyorsa Vietnamca, `th` ile başlıyorsa Tayca, `ja` ile başlıyorsa Japonca, `ko` ile başlıyorsa Korece, `ar` ile başlıyorsa Arapça, `ro` ile başlıyorsa (`ro-RO`, `ro-MD`) Romence, `el` ile başlıyorsa (`el-GR`, `el-CY`) Yunanca, değilse İngilizce.
+  `tr/`, `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/`, `ro/` ve `el/` adresleri her zaman kendi dilinde açılır.
 - **Dil seçici açılır liste** (01.12.2026; dokuz düğme 320/375 px'e sığmıyordu): görünen hap küre simgesi + seçili dilin
-  kısa kodu (TR, EN … PL, PT-BR, PT-PT, NL, CS, VI, TH, JA, KO, AR, RO) + ok; üstünde görünmez yerel `<select id="dil-sec">` durur, tıklama/dokunma/klavye
+  kısa kodu (TR, EN … PL, PT-BR, PT-PT, NL, CS, VI, TH, JA, KO, AR, RO, EL) + ok; üstünde görünmez yerel `<select id="dil-sec">` durur, tıklama/dokunma/klavye
   doğrudan ona gider, liste tarayıcının ve telefonun kendi menüsüyle açılır ve dil adlarını kendi dillerinde tam yazar
-  ("Português (Brasil)", "Português (Portugal)", "Nederlands", "Čeština", "Tiếng Việt", "ไทย", "日本語", "한국어", "العربية", "Română"). Tab ile odaklanır (yeşil odak halkası), ok tuşlarıyla dil değişir.
-  On yedi sayfada aynı; üretici o dilin `<option>`'ına `selected`, haptaki koda o dili yazar. Yeni dil eklerken yalnız bir
-  `<option>` eklenir. On dilde (NL dahil, 01.12.2026) on sayfada 300–1400 px arası 1 px adımla ölçüldü (CS, VI, TH, JA, KO, AR ve RO sayfaları da aynı aralıkta ölçüldü): bar taşmıyor, öğeler üst üste binmiyor, yatay
+  ("Português (Brasil)", "Português (Portugal)", "Nederlands", "Čeština", "Tiếng Việt", "ไทย", "日本語", "한국어", "العربية", "Română", "Ελληνικά"). Tab ile odaklanır (yeşil odak halkası), ok tuşlarıyla dil değişir.
+  On sekiz sayfada aynı; üretici o dilin `<option>`'ına `selected`, haptaki koda o dili yazar. Yeni dil eklerken yalnız bir
+  `<option>` eklenir. On dilde (NL dahil, 01.12.2026) on sayfada 300–1400 px arası 1 px adımla ölçüldü (CS, VI, TH, JA, KO, AR, RO ve EL sayfaları da aynı aralıkta ölçüldü): bar taşmıyor, öğeler üst üste binmiyor, yatay
   kaydırma yok (CSS kuralları: menü 980 px altında gizli, "Install free" 540 px altında gizli, 480/412 px'te bar sıkışık).
-- `<head>`: on yedi sayfada `canonical` (kendi adresi) ve `hreflang` en / tr / es / fr / it / de / pl / pt-BR / pt-PT / nl / cs / vi / th / ja / ko / ar / ro /
-  x-default=en; `og:locale` sayfanın dili, öbürleri `og:locale:alternate` (pt_BR, pt_PT, nl_NL, cs_CZ, vi_VN, th_TH, ja_JP, ko_KR, ar_AR — Facebook'un Arapça kodu; ülkeli ar_EG listesinde yok, ro_RO). Türkçe, İspanyolca, Fransızca,
-  İtalyanca, Almanca, Lehçe, iki Portekizce, Felemenkçe, Çekçe, Vietnamca, Tayca, Japonca, Korece, Arapça ve Romence
+- `<head>`: on sekiz sayfada `canonical` (kendi adresi) ve `hreflang` en / tr / es / fr / it / de / pl / pt-BR / pt-PT / nl / cs / vi / th / ja / ko / ar / ro / el /
+  x-default=en; `og:locale` sayfanın dili, öbürleri `og:locale:alternate` (pt_BR, pt_PT, nl_NL, cs_CZ, vi_VN, th_TH, ja_JP, ko_KR, ar_AR — Facebook'un Arapça kodu; ülkeli ar_EG listesinde yok, ro_RO, el_GR). Türkçe, İspanyolca, Fransızca,
+  İtalyanca, Almanca, Lehçe, iki Portekizce, Felemenkçe, Çekçe, Vietnamca, Tayca, Japonca, Korece, Arapça, Romence ve Yunanca
   `title`/`description`/`og` metinleri üreticideki (`scripts/site-dil-sayfa.mjs`) `DILLER.*.META`'da.
 - Dili değişen başka şeyler: App Store bağlantıları (`a.magaza`, `a.magaza-yorum`;
-  Türkçede `?locale=tr`, İspanyolcada `?locale=es`, Fransızcada `?locale=fr`, İtalyancada `?locale=it`, Almancada `?locale=de`, Lehçede `?locale=pl`, Portekizcede `?locale=pt-BR` / `?locale=pt-PT`, Felemenkçede `?locale=nl`, Çekçede `?locale=cs`, Vietnamcada `?locale=vi`, Taycada `?locale=th`, Japoncada `?locale=ja`, Korecede `?locale=ko`, Arapçada `?locale=ar`, Romencede `?locale=ro`), demo tutarları
-  (`TUTAR`: Türkçede ₺ ve virgül, İngilizcede $, İspanyolca, Fransızca, İtalyanca, Almanca ve PT-PT'de €, Felemenkçede € önde (€ 69,99), Lehçede zł, Çekçede Kč (69,99 Kč), PT-BR'de R$, Vietnamcada ₫ ve kendi rakamları (350.000 ₫), Taycada ฿ önde ve kendi rakamları (฿1,350), Japoncada ¥ önde ve kendi rakamları (¥4,980), Korecede ₩ önde ve kendi rakamları (₩49,000), Arapçada EGP, Batı rakamı, ج.م. sonda (1,490 ج.م.), Romencede RON, "lei" sonda (149,90 lei)), şerit (`SERIT_EN` / `TR.serit` /
-  `ES.serit` / `FR.serit` / `IT.serit` / `DE.serit` / `PL.serit` / `PT_BR.serit` / `PT_PT.serit` / `NL.serit` / `CS.serit` / `VI.serit` / `TH.serit` / `JA.serit` / `KO.serit` / `AR.serit` / `RO.serit`), yüzde yazımı (25% / %25 / 25 % / 25 % bölünmez boşlukla / İtalyancada
-  25% / Almancada 25 % bölünmez boşlukla / Lehçede, Portekizcede, Felemenkçede, Vietnamcada, Taycada, Japoncada, Korecede, Arapçada ve Romencede 25% / Çekçede 25 % bölünmez boşlukla).
+  Türkçede `?locale=tr`, İspanyolcada `?locale=es`, Fransızcada `?locale=fr`, İtalyancada `?locale=it`, Almancada `?locale=de`, Lehçede `?locale=pl`, Portekizcede `?locale=pt-BR` / `?locale=pt-PT`, Felemenkçede `?locale=nl`, Çekçede `?locale=cs`, Vietnamcada `?locale=vi`, Taycada `?locale=th`, Japoncada `?locale=ja`, Korecede `?locale=ko`, Arapçada `?locale=ar`, Romencede `?locale=ro`, Yunancada `?locale=el`), demo tutarları
+  (`TUTAR`: Türkçede ₺ ve virgül, İngilizcede $, İspanyolca, Fransızca, İtalyanca, Almanca ve PT-PT'de €, Felemenkçede € önde (€ 69,99), Lehçede zł, Çekçede Kč (69,99 Kč), PT-BR'de R$, Vietnamcada ₫ ve kendi rakamları (350.000 ₫), Taycada ฿ önde ve kendi rakamları (฿1,350), Japoncada ¥ önde ve kendi rakamları (¥4,980), Korecede ₩ önde ve kendi rakamları (₩49,000), Arapçada EGP, Batı rakamı, ج.م. sonda (1,490 ج.م.), Romencede RON, "lei" sonda (149,90 lei), Yunancada €, İngilizceyle aynı rakamlar, virgül ve sonda bölünmez boşlukla (69,99 €)), şerit (`SERIT_EN` / `TR.serit` /
+  `ES.serit` / `FR.serit` / `IT.serit` / `DE.serit` / `PL.serit` / `PT_BR.serit` / `PT_PT.serit` / `NL.serit` / `CS.serit` / `VI.serit` / `TH.serit` / `JA.serit` / `KO.serit` / `AR.serit` / `RO.serit` / `EL.serit`), yüzde yazımı (25% / %25 / 25 % / 25 % bölünmez boşlukla / İtalyancada
+  25% / Almancada 25 % bölünmez boşlukla / Lehçede, Portekizcede, Felemenkçede, Vietnamcada, Taycada, Japoncada, Korecede, Arapçada, Romencede ve Yunancada 25% / Çekçede 25 % bölünmez boşlukla).
 - Yorum metinleri (`<p lang="tr">`) `data-t` taşımaz: her dilde olduğu gibi (Türkçe) kalır.
 
 **Görseller de dile göre değişir.** `<img data-gorsel="s-blok.webp" data-alt="alt.blok">`:
-dil değişince `src` `gorsel/` ↔ `gorsel/tr/` ↔ `gorsel/es/` ↔ `gorsel/fr/` ↔ `gorsel/it/` ↔ `gorsel/de/` ↔ `gorsel/pl/` ↔ `gorsel/pt-br/` ↔ `gorsel/pt-pt/` ↔ `gorsel/nl/` ↔ `gorsel/cs/` ↔ `gorsel/vi/` ↔ `gorsel/th/` ↔ `gorsel/ja/` ↔ `gorsel/ko/` ↔ `gorsel/ar/` ↔ `gorsel/ro/`
-arasında, `alt` sözlükten değişir. Görsel eklersen **on yedi klasörde de** aynı dosya adı bulunmalı.
+dil değişince `src` `gorsel/` ↔ `gorsel/tr/` ↔ `gorsel/es/` ↔ `gorsel/fr/` ↔ `gorsel/it/` ↔ `gorsel/de/` ↔ `gorsel/pl/` ↔ `gorsel/pt-br/` ↔ `gorsel/pt-pt/` ↔ `gorsel/nl/` ↔ `gorsel/cs/` ↔ `gorsel/vi/` ↔ `gorsel/th/` ↔ `gorsel/ja/` ↔ `gorsel/ko/` ↔ `gorsel/ar/` ↔ `gorsel/ro/` ↔ `gorsel/el/`
+arasında, `alt` sözlükten değişir. Görsel eklersen **on sekiz klasörde de** aynı dosya adı bulunmalı.
 
 | Dosya (`s-*.webp`) | Kaynak (`docs/app-store-gorseller/yeni-2026-11-22/kaynak/`) |
 |---|---|
@@ -514,14 +570,14 @@ durur, altında "Türkçe yazıldı" notu var.
 
 Yeni yorum gelince: aynı `<article class="yorum">` kalıbıyla ekle, hero rozetindeki ve bölüm
 başlığındaki "5.0 · 3 reviews" sayısını (EN HTML + TR sözlük: `hero.rating`, `rev.score`) güncelle,
-`tr/`, `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/` ve `ro/` sayfalarını yeniden üret (ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA, KO, AR ve RO sözlüklerinde de `hero.rating`, `rev.score`). Built for Shopify rozeti **yok**; koyma.
+`tr/`, `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/`, `ro/` ve `el/` sayfalarını yeniden üret (ES, FR, IT, DE, PL, PT_BR, PT_PT, NL, CS, VI, TH, JA, KO, AR, RO ve EL sözlüklerinde de `hero.rating`, `rev.score`). Built for Shopify rozeti **yok**; koyma.
 
 ## Bağlantılar
 
 | Yer | Adres |
 |---|---|
-| Kurulum düğmeleri | `https://apps.shopify.com/codship-cod-form-upsells` (TR: `?locale=tr`, ES: `?locale=es`, FR: `?locale=fr`, IT: `?locale=it`, DE: `?locale=de`, PL: `?locale=pl`, PT-BR: `?locale=pt-BR`, PT-PT: `?locale=pt-PT`, NL: `?locale=nl`, CS: `?locale=cs`, VI: `?locale=vi`, TH: `?locale=th`, JA: `?locale=ja`, KO: `?locale=ko`, AR: `?locale=ar`, RO: `?locale=ro`) |
-| Yorum bağlantıları | `…/codship-cod-form-upsells/reviews` (TR: `?locale=tr`, ES: `?locale=es`, FR: `?locale=fr`, IT: `?locale=it`, DE: `?locale=de`, PL: `?locale=pl`, PT-BR: `?locale=pt-BR`, PT-PT: `?locale=pt-PT`, NL: `?locale=nl`, CS: `?locale=cs`, VI: `?locale=vi`, TH: `?locale=th`, JA: `?locale=ja`, KO: `?locale=ko`, AR: `?locale=ar`, RO: `?locale=ro`) |
+| Kurulum düğmeleri | `https://apps.shopify.com/codship-cod-form-upsells` (TR: `?locale=tr`, ES: `?locale=es`, FR: `?locale=fr`, IT: `?locale=it`, DE: `?locale=de`, PL: `?locale=pl`, PT-BR: `?locale=pt-BR`, PT-PT: `?locale=pt-PT`, NL: `?locale=nl`, CS: `?locale=cs`, VI: `?locale=vi`, TH: `?locale=th`, JA: `?locale=ja`, KO: `?locale=ko`, AR: `?locale=ar`, RO: `?locale=ro`, EL: `?locale=el`) |
+| Yorum bağlantıları | `…/codship-cod-form-upsells/reviews` (TR: `?locale=tr`, ES: `?locale=es`, FR: `?locale=fr`, IT: `?locale=it`, DE: `?locale=de`, PL: `?locale=pl`, PT-BR: `?locale=pt-BR`, PT-PT: `?locale=pt-PT`, NL: `?locale=nl`, CS: `?locale=cs`, VI: `?locale=vi`, TH: `?locale=th`, JA: `?locale=ja`, KO: `?locale=ko`, AR: `?locale=ar`, RO: `?locale=ro`, EL: `?locale=el`) |
 | Yasal | `https://app.cod-ship.com/{gizlilik,dpa,veri-isleme,veri-talebi}` (24.11'de 200) |
 
 App Store'daki demo mağaza bağlantısı süreli şifre-atlama jetonu taşıdığı için siteye konmadı.
@@ -532,7 +588,7 @@ App Store'daki demo mağaza bağlantısı süreli şifre-atlama jetonu taşıdı
 cd site && python3 -m http.server 8765
 ```
 
-Sonra `http://127.0.0.1:8765/`, `/tr/`, `/es/`, `/fr/`, `/it/`, `/de/`, `/pl/`, `/pt-br/`, `/pt-pt/`, `/nl/`, `/cs/`, `/vi/`, `/th/`, `/ja/`, `/ko/`, `/ar/` ve `/ro/`. `file://` ile açma (göreli yollar).
+Sonra `http://127.0.0.1:8765/`, `/tr/`, `/es/`, `/fr/`, `/it/`, `/de/`, `/pl/`, `/pt-br/`, `/pt-pt/`, `/nl/`, `/cs/`, `/vi/`, `/th/`, `/ja/`, `/ko/`, `/ar/`, `/ro/` ve `/el/`. `file://` ile açma (göreli yollar).
 Önizleme görüntüleri: `docs/site-yeni-onizleme/`.
 
 ## Neden Remix uygulamasının içinde değil
@@ -542,7 +598,7 @@ sürümünü gerektirmesin diye ayrı tutuldu.
 
 ## Yayına alırken
 
-Statik barındırmanın herhangi biri yeter. `tr/`, `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/` ve `ro/` klasörleri (ve `gorsel/fr/`, `gorsel/it/`, `gorsel/de/`, `gorsel/pl/`, `gorsel/pt-br/`, `gorsel/pt-pt/`, `gorsel/nl/`, `gorsel/cs/`, `gorsel/vi/`, `gorsel/th/`, `gorsel/ja/`, `gorsel/ko/`, `gorsel/ar/`, `gorsel/ro/`) de yüklenmeli. `cod-ship.com` GoDaddy'de;
+Statik barındırmanın herhangi biri yeter. `tr/`, `es/`, `fr/`, `it/`, `de/`, `pl/`, `pt-br/`, `pt-pt/`, `nl/`, `cs/`, `vi/`, `th/`, `ja/`, `ko/`, `ar/`, `ro/` ve `el/` klasörleri (ve `gorsel/fr/`, `gorsel/it/`, `gorsel/de/`, `gorsel/pl/`, `gorsel/pt-br/`, `gorsel/pt-pt/`, `gorsel/nl/`, `gorsel/cs/`, `gorsel/vi/`, `gorsel/th/`, `gorsel/ja/`, `gorsel/ko/`, `gorsel/ar/`, `gorsel/ro/`, `gorsel/el/`) de yüklenmeli. `cod-ship.com` GoDaddy'de;
 DNS'te **MX/SPF/DKIM kayıtlarına dokunma** — mail oradan geçiyor. Yayın Gökhan onayıyla.
 
 ## Bilerek yapmadıklarımız
