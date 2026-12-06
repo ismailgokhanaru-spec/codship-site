@@ -11741,5 +11741,20 @@ if (azHareket) {
   window.addEventListener("resize", olc);
 })();
 </script>
+<script>
+/* Destek sohbeti (Crisp) — 07.12.2026, Gökhan "siteye ekle". Panelle aynı çalışma alanı (app/lib/destek.ts
+   VARSAYILAN_CRISP_KIMLIGI). Dil: sayfanın lang'ı, iki harf (Crisp ISO 639-1 bekliyor; panel de böyle).
+   Gizlilik: app.cod-ship.com/privacy 5. bölüm (Crisp maddesi). */
+window.$crisp = [];
+window.CRISP_WEBSITE_ID = "241026f4-0c04-403a-a8b5-49bdfd6faecd";
+window.CRISP_RUNTIME_CONFIG = { locale: (document.documentElement.lang || "en").split("-")[0] };
+window.$crisp.push(["set", "session:segments", [["cod-ship.com"]]]);
+(function () {
+  var b = document.createElement("script");
+  b.src = "https://client.crisp.chat/l.js";
+  b.async = true;
+  document.head.appendChild(b);
+})();
+</script>
 </body>
 </html>
